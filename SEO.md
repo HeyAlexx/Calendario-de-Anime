@@ -1,6 +1,6 @@
 # SEO de Anime Calendar by Code Alex
 
-Estado comprobado: 2026-12-12. Migración e identidad oficial preparadas y probadas localmente. El destino aprobado es GitHub → Cloudflare → `https://anime.codealex.com/`. Esta configuración no acredita despliegue, DNS o TLS operativos; no se ha publicado esta actualización ni registrado propiedades en buscadores desde esta tarea.
+Estado comprobado: 2026-12-13. Web publicada en Cloudflare Pages con dominio y HTTPS activos, Search Console verificado y sitemap correcto. El apartado final distingue las comprobaciones públicas actuales de las mediciones locales históricas.
 
 ## Arquitectura y mantenimiento
 
@@ -35,7 +35,7 @@ Para añadir otra temporada, crear un JSON con `year`, `season`, `entries` y, si
 }
 ```
 
-`SITE_URL` admite solo el origen aprobado, sin ruta, parámetros ni credenciales. `BASE_PATH` es vacío para el subdominio de producción. No se ha añadido CNAME ni realizado cambios de DNS. Los canonicals, `og:url`, URLs de JSON-LD y las dos URLs del sitemap apuntan al destino aprobado; el 404 sigue sin canonical y con noindex.
+`SITE_URL` admite solo el origen aprobado, sin ruta, parámetros ni credenciales. `BASE_PATH` es vacío para el subdominio de producción. Se creó únicamente el CNAME del subdominio `anime`, tras asociarlo desde Pages Custom domains. Los canonicals, `og:url`, URLs de JSON-LD y las dos URLs del sitemap apuntan al destino aprobado; el 404 sigue sin canonical y con noindex.
 
 Mientras `SITE_URL` esté vacío:
 
@@ -75,7 +75,7 @@ Se genera JSON-LD desde los mismos registros:
 
 Las pruebas locales comprueban JSON válido, conteos, tipos, alcance de sinopsis, escape de HTML/JSON-LD y URLs cuando se configura un origen. **No equivalen a validación externa de vocabulario o elegibilidad de Google.**
 
-Pendiente: ejecutar [Schema Markup Validator](https://validator.schema.org/) y, donde corresponda, [Rich Results Test](https://search.google.com/test/rich-results). Ambos sitios abrieron durante la comprobación anterior, pero la automatización del navegador no permitió introducir el código; no se obtuvo un resultado externo. No se ha verificado un alojamiento público operativo de esta versión. Usar el modo código sobre el HTML generado o probar la URL después del despliegue autorizado. Un esquema válido no implica que Google ofrezca un resultado enriquecido para el catálogo. [Políticas de datos estructurados](https://developers.google.com/search/docs/appearance/structured-data/sd-policies).
+Pendiente: ejecutar [Schema Markup Validator](https://validator.schema.org/) y, donde corresponda, [Rich Results Test](https://search.google.com/test/rich-results). Ambos sitios abrieron durante la comprobación anterior, pero la automatización del navegador no permitió introducir el código; no se obtuvo un resultado externo. El alojamiento público ya está operativo; estos validadores externos siguen pendientes. Usar el modo código sobre el HTML generado o probar la URL después del despliegue autorizado. Un esquema válido no implica que Google ofrezca un resultado enriquecido para el catálogo. [Políticas de datos estructurados](https://developers.google.com/search/docs/appearance/structured-data/sd-policies).
 
 ## Rendimiento y comprobaciones
 
@@ -93,7 +93,7 @@ Lighthouse 13.8.0, Chrome headless, HTTP local con gzip, configuración estánda
 
 Se cumplen los objetivos orientativos en estas ejecuciones. Una primera medición móvil sin compresión tuvo LCP 2,647 s; el servidor de vista previa incorpora gzip y se añadió precarga de la portada principal. El alojamiento final deberá ofrecer compresión HTTP y volver a medirse. Las portadas remotas pueden cambiar de disponibilidad o latencia.
 
-No hay medición de INP de usuarios reales ni datos CrUX para esta versión no publicada. TBT es una métrica de laboratorio distinta y no demuestra INP ≤ 200 ms. Los objetivos de LCP ≤ 2,5 s, CLS ≤ 0,1 e INP ≤ 200 ms deben comprobarse también después de publicar, con suficientes datos reales. [Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals).
+No hay medición de INP de usuarios reales ni datos CrUX para esta versión. TBT es una métrica de laboratorio distinta y no demuestra INP ≤ 200 ms. Los objetivos de LCP ≤ 2,5 s, CLS ≤ 0,1 e INP ≤ 200 ms deben comprobarse también después de publicar, con suficientes datos reales. [Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals).
 
 Comprobaciones ejecutadas:
 
@@ -128,12 +128,34 @@ Lighthouse local con gzip, mismo perfil móvil y preset escritorio:
 
 La primera medición móvil mostró tareas largas clasificadas principalmente como «Other/Unattributable»; no se estableció una causa concluyente ni se modificaron scripts o configuración ambiental para mejorar la nota. Se conservan ambas mediciones. El resultado varía entre ejecuciones y debe repetirse sobre el alojamiento real. No hay medición de INP de usuarios reales. La imagen social no se descarga como imagen de contenido de la página; el logo utiliza únicamente la variante seleccionada por `picture` y la densidad de pantalla.
 
-## Registro en buscadores, después de publicar
+## Registro y seguimiento en buscadores
 
-1. Confirmar alojamiento y dominio. Configurar `SITE_URL` y `BASE_PATH`, generar y revisar canonicals, imagen social absoluta, sitemap, recursos y respuestas HTTP sobre el sitio público. El sitemap solo debe listar índice y temporadas existentes; `lastmod` solo usa la fecha real indicada en datos. [Sitemaps de Google](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
-2. En [Google Search Console](https://search.google.com/search-console/), añadir una propiedad de dominio si se controla su DNS y completar el TXT real suministrado por Google. En GitHub Pages bajo una ruta, usar la propiedad de prefijo de URL exacta y un método disponible, como archivo HTML o metaetiqueta proporcionada por el servicio. No intentar verificar DNS de `github.io`. No se han inventado ni añadido códigos. [Tipos de propiedad](https://support.google.com/webmasters/answer/34592), [verificación](https://support.google.com/webmasters/answer/9008080).
-3. Enviar la URL absoluta y real de `sitemap.xml`. Inspeccionar índice y temporada, ejecutar prueba de URL publicada y solicitar indexación si está disponible. Revisar cobertura/indexación, rastreo, canonical elegida y experiencia de página. El envío no garantiza inclusión ni posición.
-4. En [Bing Webmaster Tools](https://www.bing.com/webmasters/), añadir el sitio e importar una propiedad ya verificada de Search Console o completar el método XML, metaetiqueta o DNS que ofrezca Bing y se pueda controlar. Enviar el sitemap e inspeccionar las URLs. [Verificar sitio](https://www.bing.com/webmasters/help/add-and-verify-site-12184f8b), [sitemaps](https://www.bing.com/webmasters/help/Sitemaps-3b5cf6ed).
-5. Repetir las auditorías sobre el alojamiento real; observar errores de rastreo, recursos externos y Core Web Vitals con suficiente tráfico. No se utiliza la Indexing API de Google para este catálogo general.
+Search Console está verificado para el prefijo exacto `https://anime.codealex.com/` mediante la metaetiqueta real proporcionada por Google. No retirar esa etiqueta al actualizar la plantilla. El sitemap enviado es `https://anime.codealex.com/sitemap.xml`; su estado y la prueba en vivo se detallan a continuación. Revisar después cobertura, canonical elegida y Core Web Vitals cuando existan datos suficientes. No se utiliza Indexing API para este catálogo.
 
-Referencias adicionales aplicadas: [Search Essentials](https://developers.google.com/search/docs/essentials), [SEO y JavaScript](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), [URLs canónicas](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls). La indexación depende del buscador y no constituye un resultado ya obtenido.
+Bing Webmaster Tools queda opcional y pendiente: se puede importar la propiedad verificada o usar un método ofrecido por Bing. No se añadieron tokens ficticios. Los validadores externos de esquema también siguen pendientes; la inspección de Google detectó un breadcrumb válido, lo que no valida todos los tipos del JSON-LD ni garantiza resultados enriquecidos.
+
+## Estado de producción — 2026-12-13
+
+Publicado en **https://anime.codealex.com/** mediante el plugin de Cloudflare. Proyecto Pages `anime-calendar`, hostname asignado `anime-calendar-4wv.pages.dev`, GitHub `HeyAlexx/Calendario-de-Anime`, producción `main`, Node 22, comando `node scripts/build.mjs` y salida `dist/`. Se verificó un despliegue automático real por `github:push`, además del despliegue inicial.
+
+Pages y DNS permiten lectura y escritura. Primero se asoció el dominio desde Custom domains; después se creó exclusivamente el CNAME `anime` hacia el hostname asignado, con proxy de Cloudflare. Dominio y certificado activos, HTTPS válido sin excepciones. El dominio raíz, el proyecto existente `cvwebsite` y los registros de otros servicios se conservaron.
+
+Bulk Redirects redirige únicamente `anime-calendar-4wv.pages.dev` con 301 a `anime.codealex.com`, conservando ruta y parámetros. `include_subdomains` está desactivado: las previews continúan respondiendo 200 sin redirección, con noindex en HTML y encabezados y sin URLs en su sitemap. La regla de redirección anterior de la cuenta se conservó. Rama de comprobación: `preview/deployment-check`.
+
+Se verificaron índice y calendario 200, ruta inexistente 404 real, sitemap XML con dos URLs, robots público, canonicals/OG/Twitter/JSON-LD de producción y carga de los recursos locales. Los 30 archivos servidos coinciden byte a byte con el build; `_headers` es el archivo adicional de configuración de Pages. Documentos privados, datos fuente y generador responden 404. Compresión Brotli observada y caché predeterminada con revalidación; no se añadieron reglas de caché prolongada. Web Analytics sigue opcional, sin habilitar seguimiento.
+
+Durante la propagación DNS se validó la web fijando en las herramientas de prueba la IP publicada por 1.1.1.1, manteniendo el hostname, SNI y validación normal del certificado. Posteriormente, curl con el DNS normal del equipo devolvió **200 y verificación TLS 0**. No se cambió la configuración DNS del equipo.
+
+Google Search Console: propiedad de prefijo **https://anime.codealex.com/** verificada mediante la etiqueta HTML real suministrada por Google, conservada en `templates/layout.html`. Sitemap enviado y mostrado como **Correcto**, con **2 páginas descubiertas**. La prueba publicada del calendario mostró **La URL está disponible para Google / La página se puede indexar**, con un elemento válido de rutas de exploración. Google aceptó **Solicitar indexación** y confirmó la incorporación a la cola de rastreo prioritaria. Esto no acredita inclusión efectiva en resultados; el estado anterior era descubierta, actualmente sin indexar. Bing y los validadores externos de esquema siguen pendientes.
+
+Nueve pruebas Node aprobadas. Navegador público: 68 fichas y sinopsis completas sin JavaScript, 68 portadas cargadas, respaldo comprobado, tema, lectura, panel y movimiento reducido funcionales. Índice, calendario y error en ambos temas y seis anchos 320–1920 px sin overflow; axe no detectó infracciones del subconjunto WCAG 2/2.1 AA evaluado. Los datos, interactividad, motor ambiental, controles y Anime.js mantienen los hashes anteriores. No se redujo la densidad ni se cambió la interfaz.
+
+Lighthouse 13.8.0 sobre Cloudflare, Chrome headless, perfiles estándar, manteniendo ambas mediciones móviles:
+
+| Ejecución | Rendimiento | Accesibilidad | Buenas prácticas | SEO | LCP | CLS | TBT |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Móvil inicial | 82 | 100 | 100 | 100 | 2,862 s | 0 | 525 ms |
+| Móvil, repetición aislada | 94 | 100 | 100 | 100 | 2,845 s | 0,000786 | 143 ms |
+| Escritorio | 95 | 100 | 100 | 100 | 1,041 s | 0,000150 | 151 ms |
+
+El LCP móvil supera todavía el objetivo de 2,5 s; queda como optimización pendiente. Son mediciones de laboratorio variables, sin datos de INP de usuarios reales ni CrUX. La repetición no invalida el resultado inicial. Estas comprobaciones no certifican accesibilidad universal ni rendimiento en todos los dispositivos.

@@ -6,12 +6,12 @@ El generador ya escribe en `dist/` al ejecutar el comando acordado. No seleccion
 
 ## Configuración exacta del proyecto
 
-En Cloudflare, Workers & Pages → Create application → continuar a **Pages** → Import an existing Git repository. Conectar únicamente el repositorio necesario y completar personalmente cualquier autorización de GitHub solicitada.
+Proyecto ya creado y operativo: **anime-calendar**. Los pasos siguientes documentan su configuración para mantenimiento. En Cloudflare, Workers & Pages → Create application → continuar a **Pages** → Import an existing Git repository. Conectar únicamente el repositorio necesario y completar personalmente cualquier autorización de GitHub solicitada.
 
 | Campo | Valor |
 |---|---|
 | Repositorio | `HeyAlexx/Calendario-de-Anime` |
-| Nombre sugerido del proyecto | `anime-calendar`, si está disponible |
+| Nombre del proyecto | `anime-calendar` |
 | Rama de producción | `main` |
 | Framework preset | `None` |
 | Root directory | raíz del repositorio, vacío o `/` según el formulario |
@@ -61,7 +61,7 @@ La salida de producción también incorpora reglas de noindex limitadas a los ho
 4. No cambiar los nameservers, el dominio raíz, MX, TXT ni registros de otros servicios de `codealex.com`. Revisar cualquier conflicto existente en `anime` antes de sustituirlo.
 5. Esperar a que Custom domains indique dominio activo y certificado válido. Verificar acceso HTTPS sin excepciones de certificado ni advertencias del navegador.
 
-No crear primero un CNAME aislado: el dominio debe asociarse desde Pages. No se han modificado registros DNS desde esta preparación. [Dominios personalizados](https://developers.cloudflare.com/pages/configuration/custom-domains/).
+No crear primero un CNAME aislado: el dominio debe asociarse desde Pages. En el despliegue se creó únicamente el CNAME `anime` tras asociar el dominio desde Pages. [Dominios personalizados](https://developers.cloudflare.com/pages/configuration/custom-domains/).
 
 ## Redirección del hostname alternativo de producción
 
@@ -104,8 +104,28 @@ Probar además hostname alternativo, conservación de ruta/query y preview sin r
 
 En Search Console, verificar la propiedad real mediante el método que facilite Google, enviar `https://anime.codealex.com/sitemap.xml` e inspeccionar índice y calendario. No añadir códigos ficticios ni utilizar Indexing API para el catálogo. Detalles y límites en [SEO.md](SEO.md).
 
-## Estado real de esta preparación
+## Estado de producción — 2026-12-13
 
-2026-12-12: `node scripts/build.mjs` produce `dist/` con 31 archivos; nueve pruebas Node aprobadas y navegador con 68 fichas/sinopsis sin JS, recursos, controles y temas correctos. Cero errores JS y cero infracciones axe detectadas del subconjunto evaluado. HTML, CSS y scripts de ejecución son idénticos a la versión de marca validada; no se alteró el diseño.
+Publicado en **https://anime.codealex.com/** mediante el plugin de Cloudflare. Proyecto Pages `anime-calendar`, hostname asignado `anime-calendar-4wv.pages.dev`, GitHub `HeyAlexx/Calendario-de-Anime`, producción `main`, Node 22, comando `node scripts/build.mjs` y salida `dist/`. Se verificó un despliegue automático real por `github:push`, además del despliegue inicial.
 
-Tras reiniciar, el plugin de Cloudflare está disponible y autenticado. Se verificaron acceso a Pages, zona activa de `codealex.com` y permisos DNS de lectura y edición. No existía registro para `anime.codealex.com`; el proyecto que sirve el dominio raíz se conserva. Esta versión deja el build preparado para conectar el proyecto de Pages. **Despliegue público, certificado, redirección, compresión e indexabilidad en Search Console quedan pendientes de validación.** No se han modificado otros servicios del dominio.
+Pages y DNS permiten lectura y escritura. Primero se asoció el dominio desde Custom domains; después se creó exclusivamente el CNAME `anime` hacia el hostname asignado, con proxy de Cloudflare. Dominio y certificado activos, HTTPS válido sin excepciones. El dominio raíz, el proyecto existente `cvwebsite` y los registros de otros servicios se conservaron.
+
+Bulk Redirects redirige únicamente `anime-calendar-4wv.pages.dev` con 301 a `anime.codealex.com`, conservando ruta y parámetros. `include_subdomains` está desactivado: las previews continúan respondiendo 200 sin redirección, con noindex en HTML y encabezados y sin URLs en su sitemap. La regla de redirección anterior de la cuenta se conservó. Rama de comprobación: `preview/deployment-check`.
+
+Se verificaron índice y calendario 200, ruta inexistente 404 real, sitemap XML con dos URLs, robots público, canonicals/OG/Twitter/JSON-LD de producción y carga de los recursos locales. Los 30 archivos servidos coinciden byte a byte con el build; `_headers` es el archivo adicional de configuración de Pages. Documentos privados, datos fuente y generador responden 404. Compresión Brotli observada y caché predeterminada con revalidación; no se añadieron reglas de caché prolongada. Web Analytics sigue opcional, sin habilitar seguimiento.
+
+Durante la propagación DNS se validó la web fijando en las herramientas de prueba la IP publicada por 1.1.1.1, manteniendo el hostname, SNI y validación normal del certificado. Posteriormente, curl con el DNS normal del equipo devolvió **200 y verificación TLS 0**. No se cambió la configuración DNS del equipo.
+
+Google Search Console: propiedad de prefijo **https://anime.codealex.com/** verificada mediante la etiqueta HTML real suministrada por Google, conservada en `templates/layout.html`. Sitemap enviado y mostrado como **Correcto**, con **2 páginas descubiertas**. La prueba publicada del calendario mostró **La URL está disponible para Google / La página se puede indexar**, con un elemento válido de rutas de exploración. Google aceptó **Solicitar indexación** y confirmó la incorporación a la cola de rastreo prioritaria. Esto no acredita inclusión efectiva en resultados; el estado anterior era descubierta, actualmente sin indexar. Bing y los validadores externos de esquema siguen pendientes.
+
+Nueve pruebas Node aprobadas. Navegador público: 68 fichas y sinopsis completas sin JavaScript, 68 portadas cargadas, respaldo comprobado, tema, lectura, panel y movimiento reducido funcionales. Índice, calendario y error en ambos temas y seis anchos 320–1920 px sin overflow; axe no detectó infracciones del subconjunto WCAG 2/2.1 AA evaluado. Los datos, interactividad, motor ambiental, controles y Anime.js mantienen los hashes anteriores. No se redujo la densidad ni se cambió la interfaz.
+
+Lighthouse 13.8.0 sobre Cloudflare, Chrome headless, perfiles estándar, manteniendo ambas mediciones móviles:
+
+| Ejecución | Rendimiento | Accesibilidad | Buenas prácticas | SEO | LCP | CLS | TBT |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Móvil inicial | 82 | 100 | 100 | 100 | 2,862 s | 0 | 525 ms |
+| Móvil, repetición aislada | 94 | 100 | 100 | 100 | 2,845 s | 0,000786 | 143 ms |
+| Escritorio | 95 | 100 | 100 | 100 | 1,041 s | 0,000150 | 151 ms |
+
+El LCP móvil supera todavía el objetivo de 2,5 s; queda como optimización pendiente. Son mediciones de laboratorio variables, sin datos de INP de usuarios reales ni CrUX. La repetición no invalida el resultado inicial. Estas comprobaciones no certifican accesibilidad universal ni rendimiento en todos los dispositivos.

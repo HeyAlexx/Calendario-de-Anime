@@ -2,6 +2,8 @@
 
 **Anime Calendar · by Code Alex**
 
+🌐 **[Abrir Anime Calendar](https://anime.codealex.com/)**
+
 Calendario visual de estrenos de anime por temporada, desarrollado con **HTML, CSS y JavaScript vanilla**. Una página estática para consultar portadas, fechas y sinopsis, con tema claro/oscuro y un ambiente estacional personalizable.
 
 ![Calendario de anime en tema oscuro](docs/images/calendario.png)
@@ -38,11 +40,13 @@ Usa Node.js 22, indicado en `.node-version` (verificado con 22.22). El build gen
 - `/2027/invierno/`: las 68 fichas actuales.
 - `/404.html`: página de error con enlace al índice.
 
-`site.config.json` centraliza `SITE_URL` (solo el origen, sin ruta) y `BASE_PATH` (vacío o la ruta del proyecto). El destino de producción aprobado es `https://anime.codealex.com`, con `BASE_PATH: ""`, para Cloudflare conectado al repositorio. Los metadatos y el sitemap se generan para ese destino; esta configuración no confirma un despliegue, DNS ni HTTPS operativos.
+`site.config.json` configura `SITE_URL: "https://anime.codealex.com"` y `BASE_PATH: ""`. La web está publicada en **Cloudflare Pages**, proyecto `anime-calendar`, conectado a este repositorio: cada push a **main** ejecuta **`node scripts/build.mjs`** con Node 22 y publica únicamente **`dist/`**. No requiere paquetes ni secretos de build.
 
-Cloudflare Pages debe conectar `HeyAlexx/Calendario-de-Anime`, rama **main**, preset **None**, comando **`node scripts/build.mjs`** y directorio público **`dist`**. La raíz del repositorio contiene fuentes y documentación, y no debe publicarse como carpeta estática. No hay instalación de paquetes ni secretos de build. La conexión de la cuenta Cloudflare, dominio y certificado siguen pendientes de verificación.
+El dominio tiene HTTPS activo. El hostname alternativo `anime-calendar-4wv.pages.dev` redirige con 301 al dominio definitivo conservando rutas y parámetros. Las previews se mantienen separadas, sin redirección y con noindex. No se usa GitHub Pages.
 
-Las previews de ramas distintas de `main` generan noindex, conservando canonical de producción y sin sitemap para enviar. La salida incorpora `_headers` para evitar indexar hostnames de Pages. No hay GitHub Pages ni redirecciones a hostnames inventados. Consulta [DEPLOYMENT.md](DEPLOYMENT.md) para conectar GitHub, Custom domains, DNS, HTTPS, redirección 301 y validación; [SEO.md](SEO.md) documenta metadatos e indexación.
+Google Search Console está verificado mediante la etiqueta HTML real de la plantilla. El sitemap figura como «Correcto», con dos páginas descubiertas; el calendario superó la prueba de indexabilidad y Google aceptó la solicitud de indexación. La aparición en resultados depende del buscador. Conserva la etiqueta de verificación.
+
+Consulta [DEPLOYMENT.md](DEPLOYMENT.md) para la configuración y validación pública; [SEO.md](SEO.md) documenta metadatos, mediciones y pendientes.
 
 ## Identidad gráfica
 
@@ -130,7 +134,7 @@ DEPLOYMENT.md              Configuración de Cloudflare y validación pública
 
 Ejecuta `node --test tests/build.test.mjs`: nueve pruebas verifican generación, datos, rutas, escape, esquema, repetibilidad, exclusión de archivos privados y protección de previews. Se comprobó la salida `dist/` en navegador, sin JavaScript y con tema, «Leer más», panel y movimiento reducido. Las pruebas anteriores del motor cubren diez controles, persistencia y cuatro estaciones; sus archivos no cambiaron. Axe no detectó infracciones del subconjunto WCAG 2/2.1 AA evaluado en ambos temas y seis anchos entre 320 y 1920 px.
 
-Tras integrar la marca: Lighthouse 13.8.0 local con gzip dio rendimiento 97 en móvil y 99 en escritorio; accesibilidad, buenas prácticas y SEO, 100 en ambos. LCP móvil 2,37 s y escritorio 0,92 s. Una primera ejecución móvil dio 86, con mayor bloqueo del hilo principal; se conserva documentada junto a la repetición aislada. Son mediciones de laboratorio condicionadas al equipo, la red y el alojamiento. Detalles y comprobaciones externas pendientes en [SEO.md](SEO.md).
+Lighthouse 13.8.0 sobre Cloudflare: rendimiento 94 en la repetición móvil y 95 en escritorio; accesibilidad, buenas prácticas y SEO, 100. La medición móvil inicial dio 82 y se conserva en el informe. LCP móvil 2,84 s, todavía por encima del objetivo de 2,5 s; escritorio 1,04 s. No hay datos INP de usuarios reales. Resultados comprobados el 2026-12-13 y límites en [SEO.md](SEO.md).
 
 Son pruebas de navegador y laboratorio; no equivalen a una certificación de accesibilidad ni a validación en todos los dispositivos físicos.
 
