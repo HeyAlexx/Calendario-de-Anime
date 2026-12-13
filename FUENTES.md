@@ -1,6 +1,6 @@
 # Fuentes de las sinopsis
 
-Revisión: 2026-12-12. 68 registros; 11 textos nuevos del informe y 57 descripciones ampliadas. Las sinopsis se guardan una sola vez en data.js.
+Revisión: 2026-12-12. 68 registros; 11 textos nuevos del informe y 57 descripciones ampliadas. La fuente editable de las sinopsis es `data/seasons/2027-invierno.json`; el generador incorpora esos mismos textos al HTML.
 
 Los resúmenes son redacciones en español de las premisas consultadas, sin desenlaces. Serie = premisa general, no argumento confirmado de una secuela; entrega = material específico de la entrega; avance = información promocional limitada. Las fechas y etiquetas originales se conservan, incluso si las fuentes complementarias discrepan.
 

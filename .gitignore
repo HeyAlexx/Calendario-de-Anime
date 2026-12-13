@@ -17,3 +17,6 @@
 .env.*
 .DS_Store
 Thumbs.db
+/dist/
+/dist.pages.json
+*.tmp

@@ -29,6 +29,7 @@ class SeasonalBackground {
   constructor(container, { season = 'winter', config = SEASONAL_CONFIG } = {}) {
     if (!(container instanceof HTMLElement)) throw new TypeError('Se requiere un contenedor para el fondo');
     this.container = container; this.config = config;
+    this.assetBase = document.body.dataset.assetsBase || '';
     this.storageKey = 'anime-seasonal-settings-v1'; this.settingsBySeason = this.readSettings();
     this.particles = []; this.timer = null; this.userPaused = false; this.destroyed = false;
     this.reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -119,7 +120,7 @@ class SeasonalBackground {
     while (this.particles.length < count) {
       const image = document.createElement('img');
       image.className = 'seasonal-particle'; image.alt = ''; image.draggable = false;
-      image.src = cfg.svg[Math.floor(Math.random() * cfg.svg.length)];
+      image.src = `${this.assetBase}/${cfg.svg[Math.floor(Math.random() * cfg.svg.length)]}`;
       const p = { image, baseSize: this.random(...cfg.size), baseScale: this.random(...cfg.scale), baseSpeed: this.random(...cfg.fallSpeed), spin: this.random(...cfg.rotation), layerIndex: Math.floor(this.random(0, 3)), alpha: this.random(0.85, 1), phase: this.random(0, Math.PI * 2), frequency: this.random(0.35, 1.05), rotation: this.random(0, 360), flipAngle: this.random(0, Math.PI * 2) };
       this.styleParticle(p); this.spawn(p, true);
       this.particles.push(p); this.container.append(image);
