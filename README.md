@@ -142,7 +142,7 @@ Son pruebas de navegador y laboratorio; no equivalen a una certificación de acc
 
 Creado por **Code Alex** · [@HeyAlexx](https://github.com/HeyAlexx).
 
-Los derechos de las obras y sus materiales pertenecen a sus respectivos titulares y se utilizan únicamente con fines informativos. La organización del inventario toma como referencia el [chart de Grupo DINAMO / Yurika-Chan](https://www.grupodinamo.com.co/2008/03/chart-estrenos-temporada-de-invierno_41.html).
+Los derechos de las obras y sus materiales pertenecen a sus respectivos titulares y se utilizan únicamente con fines informativos.
 
 Anime.js se incluye bajo su [licencia MIT](assets/vendor/ANIME-LICENSE.md). Referencia de diseño: [Unslop, de Damir Sokolovsky](https://heydamir.design/unslop), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
