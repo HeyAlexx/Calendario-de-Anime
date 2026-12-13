@@ -1,0 +1,19 @@
+# Contexto privado e informes internos
+/CONTEXTO.md
+/DESIGN.md
+/VALIDACION.md
+/REVISION-AWWWARDS.md
+/FONDO-AMBIENTAL.md
+/auditoria.txt
+/reporte-*.json
+/work/
+/.shots/
+
+# Capturas de entrega; la vista previa pública vive en docs/images
+/*.png
+*.zip
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
