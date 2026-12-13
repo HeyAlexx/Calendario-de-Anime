@@ -21,8 +21,8 @@ No requiere instalación de paquetes, compilación, backend, base de datos ni cl
 ## Ejecutar localmente
 
 ```bash
-git clone https://github.com/HeyAlexx/Calendario-de-anime.git
-cd Calendario-de-anime
+git clone https://github.com/HeyAlexx/Calendario-de-Anime.git
+cd Calendario-de-Anime
 python -m http.server 8000
 ```
 
@@ -105,3 +105,4 @@ Los derechos de las obras y sus materiales pertenecen a sus respectivos titulare
 Anime.js se incluye bajo su [licencia MIT](assets/vendor/ANIME-LICENSE.md). Referencia de diseño: [Unslop, de Damir Sokolovsky](https://heydamir.design/unslop), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Copyright © 2026 by Code Alex
+
