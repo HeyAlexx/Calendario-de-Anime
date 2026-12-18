@@ -12,6 +12,62 @@ themeToggle.addEventListener('click', () => {
   updateThemeButton();
 });
 
+const catalogSearch = document.querySelector('.catalog-search input');
+if (catalogSearch) {
+  const searchable = value => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const sections = [...document.querySelectorAll('.catalog-section')];
+  const searchStatus = document.querySelector('.catalog-search-status');
+  const catalogEntries = sections.map(section => ({
+    section,
+    entries: [...section.querySelectorAll('.anime')].map(card => ({
+      card,
+      title: searchable(card.querySelector('.card-heading').textContent)
+    }))
+  }));
+  const openSearch = new URLSearchParams(location.search).get('buscar') === '1';
+  catalogSearch.parentElement.hidden = false;
+  if (openSearch) {
+    catalogSearch.parentElement.classList.add('catalog-search-open');
+    catalogSearch.focus();
+  }
+  const filterCatalog = () => {
+    const query = searchable(catalogSearch.value.trim());
+    let matches = 0;
+    for (const { section, entries } of catalogEntries) {
+      for (const { card, title } of entries) card.hidden = !title.includes(query);
+      section.hidden = entries.every(({ card }) => card.hidden);
+      matches += entries.filter(({ card }) => !card.hidden).length;
+    }
+    searchStatus.hidden = !query;
+    searchStatus.textContent = matches === 0 ? 'Sin títulos que coincidan con la búsqueda.' : `${matches} ${matches === 1 ? 'título encontrado' : 'títulos encontrados'}`;
+    updateSynopsisControls();
+  };
+  catalogSearch.addEventListener('input', filterCatalog);
+  catalogSearch.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !catalogSearch.value) return;
+    event.preventDefault();
+    catalogSearch.value = '';
+    filterCatalog();
+  });
+  matchMedia('(max-width: 640px)').addEventListener('change', event => {
+    if (openSearch || event.matches || !catalogSearch.value) return;
+    catalogSearch.value = '';
+    filterCatalog();
+  });
+}
+
+const scheduleLinks = document.querySelectorAll('.schedule-nav:not(.catalog-week) a');
+if (scheduleLinks.length) {
+  const updateSelectedDay = () => {
+    for (const link of scheduleLinks) {
+      if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  };
+  updateSelectedDay();
+  window.addEventListener('hashchange', updateSelectedDay);
+}
+
 // El HTML contiene la sinopsis completa; solo se recorta al habilitar su control.
 for (const paragraph of document.querySelectorAll('.synopsis')) {
   const button = paragraph.nextElementSibling;
@@ -33,14 +89,34 @@ function updateSynopsisControls() {
 }
 updateSynopsisControls(); window.addEventListener('resize', updateSynopsisControls);
 
-for (const image of document.querySelectorAll('.poster')) {
+for (const image of document.querySelectorAll('img[data-fallback]')) {
   const fallback = () => {
     if (image.dataset.failed) return;
-    image.dataset.failed = 'true'; image.src = image.dataset.fallback;
+    image.dataset.failed = 'true';
+    if (!image.alt) { image.hidden = true; return; }
+    image.src = image.dataset.fallback;
     image.alt = `Portada no disponible: ${image.closest('article').querySelector('h3').textContent}`;
   };
   image.addEventListener('error', fallback, { once: true });
   if (image.complete && !image.naturalWidth) fallback();
+}
+
+if (document.documentElement.hasAttribute('data-page-loading')) {
+  const revealPage = () => {
+    delete document.documentElement.dataset.pageLoading;
+    document.removeEventListener('focusin', revealPage);
+    document.removeEventListener('pointerdown', revealPage);
+    document.removeEventListener('keydown', revealPage);
+  };
+  document.addEventListener('focusin', revealPage, { once: true });
+  document.addEventListener('pointerdown', revealPage, { once: true });
+  document.addEventListener('keydown', revealPage, { once: true });
+  const cover = document.querySelector('main img[loading="eager"]') || document.querySelector('.header-logo');
+  if (cover && !cover.complete && !location.hash) {
+    cover.decode().then(revealPage, revealPage);
+  } else {
+    revealPage();
+  }
 }
 
 const assetBase = document.body.dataset.assetsBase || '';

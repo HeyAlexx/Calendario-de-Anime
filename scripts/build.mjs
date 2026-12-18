@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { weeklyNavigation, winterSchedule } from './winter-schedule.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const SEASONS = {
@@ -21,7 +22,7 @@ const PUBLIC_FILES = [
   'assets/portada-no-disponible.svg', 'assets/vendor/anime-4.2.2.umd.min.js', 'assets/vendor/ANIME-LICENSE.md',
   ...['snow', 'sakura', 'leaf-red', 'leaf-orange', 'leaf-green', 'leaf-gold'].map(name => `assets/seasonal/${name}.svg`),
   ...['apple-touch-icon.png', 'favicon.ico', 'icon-16.png', 'icon-32.png', 'icon-48.png', 'icon-192.png',
-    'logo-header-480.webp', 'logo-header-960.webp', 'logo-header.png', 'logo-icon-512.png', 'logo-icon-512.webp', 'social-preview.jpg'].map(name => `assets/brand/${name}`)
+    'anime-404.webp', 'anime-404-840.webp', 'logo-header-480.webp', 'logo-header-960.webp', 'logo-header.png', 'logo-icon-512.png', 'logo-icon-512.webp', 'social-preview.jpg'].map(name => `assets/brand/${name}`)
 ];
 export const isPreviewEnvironment = (env = process.env) => env.CF_PAGES === '1' && env.CF_PAGES_BRANCH !== 'main';
 const readJSON = file => JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
@@ -89,7 +90,7 @@ export function animeSchema(anime, canonical) {
   return entity;
 }
 
-function seasonContent(data, href, asset) {
+function seasonContent(data, href, asset, scheduleLink) {
   const season = SEASONS[data.season];
   const nav = CATEGORIES.map(c => `<a href="#${c.id}">${icon(c.id)}${c.name} <span>${data.entries.filter(a => a.format === c.format).length}</span></a>`).join('\n');
   const sections = CATEGORIES.map(c => {
@@ -98,13 +99,21 @@ function seasonContent(data, href, asset) {
   }).join('\n');
   return `<nav class="breadcrumbs wrap" aria-label="Ruta de navegación"><a href="${href('')}">Temporadas</a><span aria-hidden="true">/</span><span>${data.year}</span><span aria-hidden="true">/</span><span aria-current="page">${season.name}</span></nav>
   <div class="intro wrap"><div><h1><span class="intro-label">Estrenos de anime</span> ${season.name} ${data.year}</h1><p class="months">${season.months}</p></div><p class="intro-summary"><strong>${data.entries.length} estrenos</strong>Series, cortos, películas y especiales.</p></div>
-  <nav class="categories wrap" aria-label="Categorías de estrenos">${nav}</nav><main id="catalogo" class="wrap" tabindex="-1"><div id="sections">${sections}</div></main>`;
+  ${scheduleLink ? `<h2 class="wrap catalog-week-title"><a href="${scheduleLink}">Horario semanal</a></h2>${weeklyNavigation(data, scheduleLink, asset, escapeHTML)}` : ''}
+  <nav class="categories wrap catalog-categories" aria-label="Categorías de estrenos">${scheduleLink ? `<a href="${scheduleLink}">${icon('series')}Horarios</a>` : ''}${nav}</nav><main id="catalogo" class="wrap" tabindex="-1"><p class="catalog-search-status" role="status" hidden></p><div id="sections">${sections}</div></main>`;
 }
 
-function indexContent(seasons, href) {
+function indexContent(seasons, href, scheduleRoutes) {
   const years = [...new Set(seasons.map(s => s.year))];
-  const groups = years.map(year => `<section aria-labelledby="year-${year}"><h2 id="year-${year}">${year}</h2><ul class="season-list">${seasons.filter(s => s.year === year).map(s => `<li><a href="${href(`${s.year}/${SEASONS[s.season].slug}/`)}"><span>${SEASONS[s.season].name} ${s.year}</span><span>${s.entries.length} estrenos</span></a></li>`).join('')}</ul></section>`).join('');
+  const groups = years.map(year => `<section aria-labelledby="year-${year}"><h2 id="year-${year}">${year}</h2><ul class="season-list">${seasons.filter(s => s.year === year).map(s => `<li><a href="${href(`${s.year}/${SEASONS[s.season].slug}/`)}"><span>${SEASONS[s.season].name} ${s.year}</span><span>${s.entries.length} estrenos</span></a>${scheduleRoutes.has(s) ? `<a class="season-schedule-link" href="${href(scheduleRoutes.get(s))}">Horario semanal<span class="season-schedule-context"> de ${SEASONS[s.season].name} ${s.year}</span></a>` : ''}</li>`).join('')}</ul></section>`).join('');
   return `<div class="intro wrap"><div><p class="intro-label">Anime Calendar</p><h1>Temporadas de anime</h1><p class="months">Fechas, sinopsis y estudios por temporada.</p></div><p class="intro-summary"><strong>${seasons.length} ${seasons.length === 1 ? 'temporada disponible' : 'temporadas disponibles'}</strong>Consulta el calendario de cada estación.</p></div><main id="catalogo" class="wrap season-directory" tabindex="-1">${groups}</main>`;
+}
+
+function breadcrumbs(entries) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: entries.map(([name, item], index) => ({ '@type': 'ListItem', position: index + 1, name, item }))
+  };
 }
 
 function head({ title, description, canonical, schema, asset, siteOrigin, heroImage, noindex = false }) {
@@ -116,6 +125,7 @@ function head({ title, description, canonical, schema, asset, siteOrigin, heroIm
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escapeHTML(title)}"><meta name="twitter:description" content="${escapeHTML(description)}"><meta name="twitter:image" content="${escapeHTML(social)}"><meta name="twitter:image:alt" content="Anime Calendar by Code Alex">
   <script>let savedTheme;try{savedTheme=localStorage.getItem('anime-theme')}catch{}document.documentElement.dataset.theme=savedTheme==='dark'||savedTheme==='light'?savedTheme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');</script>
   ${heroImage ? `<link rel="preconnect" href="${escapeHTML(new URL(heroImage).origin)}"><link rel="preload" as="image" href="${escapeHTML(heroImage)}" fetchpriority="high" referrerpolicy="no-referrer">` : ''}
+  <script>document.documentElement.dataset.pageLoading="";setTimeout(()=>delete document.documentElement.dataset.pageLoading,750);</script>
   <link rel="stylesheet" href="${asset('styles.css')}">
   <link rel="icon" href="${asset('assets/brand/favicon.ico')}" sizes="any">
   ${[16, 32, 48, 192].map(size => `<link rel="icon" type="image/png" sizes="${size}x${size}" href="${asset(`assets/brand/icon-${size}.png`)}">`).join('\n  ')}
@@ -133,18 +143,44 @@ export function build({ root = ROOT, out = path.join(root, 'dist'), dataDir = pa
   const template = fs.readFileSync(path.join(root, 'templates/layout.html'), 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
   const website = { '@type': 'WebSite', name: SITE_NAME, inLanguage: 'es', creator: { '@type': 'Person', name: 'Code Alex' } };
   if (absolute('')) website.url = absolute('');
-  const pages = [];
-  const wrap = (content, metadata, season) => template.replace('{{HEAD}}', head({ ...metadata, noindex: preview || metadata.noindex, asset, siteOrigin: settings.SITE_URL })).replace('{{CONTENT}}', content).replace('{{SEASON}}', season).replaceAll('{{BASE_PATH}}', escapeHTML(settings.BASE_PATH)).replace(/[ \t]+$/gm, '');
+  const pages = [], scheduleRoutes = new Map();
+  const wrap = (content, metadata, season) => template.replace('{{HEAD}}', head({ ...metadata, noindex: preview || metadata.noindex, asset, siteOrigin: settings.SITE_URL })).replace('{{CONTENT}}', content).replace('{{SEASON}}', season).replace('{{CATALOG_SEARCH}}', metadata.catalogSearch ? '<label class="catalog-search" hidden><input type="search" aria-label="Buscar anime" placeholder="Buscar anime" aria-controls="sections"></label>' : '').replaceAll('{{BASE_PATH}}', escapeHTML(settings.BASE_PATH)).replace(/[ \t]+$/gm, '');
   for (const data of seasons) {
     const season = SEASONS[data.season], route = `${data.year}/${season.slug}/`, canonical = absolute(route);
     const schema = { '@context': 'https://schema.org', '@graph': [website, { '@type': 'CollectionPage', name: `Estrenos de Anime ${season.name} ${data.year}`, inLanguage: 'es', ...(canonical ? { url: canonical } : {}), mainEntity: { '@type': 'ItemList', numberOfItems: data.entries.length, itemListElement: data.entries.map((anime, index) => ({ '@type': 'ListItem', position: index + 1, item: animeSchema(anime, canonical) })) } }] };
-    if (canonical) schema['@graph'].push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Temporadas de anime', item: absolute('') }, { '@type': 'ListItem', position: 2, name: `${season.name} ${data.year}`, item: canonical }] });
-    pages.push({ file: `${route}index.html`, route, lastModified: data.lastModified, html: wrap(seasonContent(data, href, asset), { title: `Estrenos de Anime ${season.name} ${data.year} | Anime Calendar`, description: `Consulta los estrenos de anime de ${season.name.toLowerCase()} ${data.year}, fechas de lanzamiento, sinopsis, estudios, nuevas temporadas, películas y especiales.`, canonical, schema, heroImage: data.entries[0].imageUrl }, data.season) });
+    const seasonTrail = [['Temporadas', absolute('')], [`${season.name} ${data.year}`, canonical]];
+    if (canonical) schema['@graph'].push(breadcrumbs(seasonTrail));
+    const scheduleRoute = route === '2027/invierno/' ? `${route}horarios/` : null;
+    pages.push({ file: `${route}index.html`, route, lastModified: data.lastModified, html: wrap(seasonContent(data, href, asset, scheduleRoute && href(scheduleRoute)), { title: `Estrenos de Anime ${season.name} ${data.year} | Anime Calendar`, description: `Consulta los estrenos de anime de ${season.name.toLowerCase()} ${data.year}, fechas de lanzamiento, sinopsis, estudios, nuevas temporadas, películas y especiales.`, canonical, schema, heroImage: data.entries[0].imageUrl, catalogSearch: true }, data.season) });
+    if (scheduleRoute) {
+      scheduleRoutes.set(data, scheduleRoute);
+      const title = `Horario semanal de anime de ${season.name.toLowerCase()} ${data.year}`;
+      const description = `Consulta el horario semanal de ${season.name.toLowerCase()} ${data.year}: estrenos de anime de lunes a domingo, fechas y fichas de cada título.`;
+      const scheduleCanonical = absolute(scheduleRoute);
+      const schedulePage = { '@type': 'CollectionPage', name: title, inLanguage: 'es', description };
+      if (scheduleCanonical) schedulePage.url = scheduleCanonical;
+      const scheduleSchema = { '@context': 'https://schema.org', '@graph': [website, schedulePage] };
+      if (scheduleCanonical) scheduleSchema['@graph'].push(breadcrumbs([...seasonTrail, ['Horarios', scheduleCanonical]]));
+      pages.push({ file: `${scheduleRoute}index.html`, route: scheduleRoute, lastModified: data.lastModified, html: wrap(
+        winterSchedule(data, route, href, asset, escapeHTML),
+        { title: `${title} | Anime Calendar`, description, canonical: scheduleCanonical, schema: scheduleSchema },
+        data.season
+      ) });
+    }
   }
   const indexSchema = { '@context': 'https://schema.org', '@graph': [website, { '@type': 'CollectionPage', name: 'Temporadas de anime', ...(absolute('') ? { url: absolute('') } : {}), mainEntity: { '@type': 'ItemList', numberOfItems: seasons.length, itemListElement: seasons.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: `${SEASONS[s.season].name} ${s.year}`, ...(absolute('') ? { url: absolute(`${s.year}/${SEASONS[s.season].slug}/`) } : {}) })) } }] };
-  pages.unshift({ file: 'index.html', route: '', html: wrap(indexContent(seasons, href), { title: 'Calendario de Anime por Temporadas | Anime Calendar', description: 'Explora las temporadas disponibles de Anime Calendar: estrenos de anime, fechas, sinopsis en español, estudios, películas y especiales.', canonical: absolute(''), schema: indexSchema }, seasons[0].season) });
-  pages.push({ file: '404.html', html: wrap(`<div class="intro wrap"><div><p class="intro-label">Anime Calendar</p><h1>Página no encontrada</h1></div></div><main id="catalogo" class="wrap not-found" tabindex="-1"><p>Esta página no existe. Consulta las temporadas disponibles para continuar.</p><a href="${href('')}">Volver a las temporadas</a></main>`, { title: 'Página no encontrada | Anime Calendar', description: 'Vuelve al índice de temporadas de Anime Calendar.', noindex: true, schema: { '@context': 'https://schema.org', ...website } }, seasons[0].season) });
-  const validGeneratedPath = name => ['index.html', '404.html'].includes(name) || /^\d{4}\/(invierno|primavera|verano|otono)\/index\.html$/.test(name);
+  pages.unshift({ file: 'index.html', route: '', html: wrap(indexContent(seasons, href, scheduleRoutes), { title: 'Calendario de Anime por Temporadas | Anime Calendar', description: 'Explora las temporadas disponibles de Anime Calendar: estrenos de anime, fechas, sinopsis en español, estudios, películas y especiales.', canonical: absolute(''), schema: indexSchema }, seasons[0].season) });
+  pages.push({ file: '404.html', html: wrap(`<main id="catalogo" class="wrap not-found error-page" tabindex="-1">
+    <div class="error-scene">
+      <img class="error-art" src="${asset('assets/brand/anime-404.webp')}" srcset="${asset('assets/brand/anime-404-840.webp')} 840w, ${asset('assets/brand/anime-404.webp')} 1672w" sizes="(max-width: 720px) calc(100vw - 32px), min(1440px, calc(100vw - 80px))" width="1672" height="941" alt="" loading="eager" fetchpriority="high" data-fallback="${asset('assets/portada-no-disponible.svg')}">
+      <div class="error-copy"><h1>Página no encontrada</h1><p>Vuelve al inicio o busca un anime en el catálogo.</p></div>
+      <nav class="error-actions" aria-label="Opciones de la página no encontrada">
+        <a class="error-home" href="${href('')}"><span>Volver al inicio</span></a>
+        <a class="error-search" href="${href(`${seasons[0].year}/${SEASONS[seasons[0].season].slug}/?buscar=1`)}"><span>Buscar anime</span></a>
+      </nav>
+    </div>
+  </main>`, { title: 'Página no encontrada | Anime Calendar', description: 'Vuelve al índice de temporadas de Anime Calendar.', noindex: true, schema: { '@context': 'https://schema.org', ...website } }, seasons[0].season) });
+  const validGeneratedPath = name => ['index.html', '404.html'].includes(name) || /^\d{4}\/(invierno|primavera|verano|otono)\/(?:horarios\/)?index\.html$/.test(name);
   const manifestFile = `${out}.pages.json`;
   if (fs.existsSync(manifestFile) && fs.lstatSync(manifestFile).isSymbolicLink()) throw new Error('Manifest de páginas inválido.');
   const previous = fs.existsSync(manifestFile) ? readJSON(manifestFile) : [];

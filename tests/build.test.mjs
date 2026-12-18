@@ -21,7 +21,7 @@ function fixture(t) {
 
 test('Las 68 sinopsis completas y metadatos están en HTML, no dependen de JavaScript', t => {
   const f = fixture(t); const result = build({ dataDir: f.dataDir, out: f.out, config: {SITE_URL:'', BASE_PATH:''} });
-  assert.equal(result.entries, 68); assert.deepEqual(result.pages, ['index.html', '2027/invierno/index.html', '404.html']);
+  assert.equal(result.entries, 68); assert.deepEqual(result.pages, ['index.html', '2027/invierno/index.html', '2027/invierno/horarios/index.html', '404.html']);
   const html = fs.readFileSync(path.join(f.out, '2027/invierno/index.html'), 'utf8');
   assert.equal((html.match(/class="anime"/g) || []).length, 68);
   for (const a of winter.entries) { assert(html.includes(escapeHTML(a.title))); assert(html.includes(escapeHTML(a.synopsis))); }
@@ -46,8 +46,8 @@ test('BASE_PATH y SITE_URL generan recursos, canonicals y sitemap coherentes', t
   assert(notFound.includes('content="https://example.test/Calendario-de-Anime/assets/brand/social-preview.jpg"'));
   assert(!notFound.includes('rel="canonical"'));
   const sitemap = fs.readFileSync(path.join(f.out, 'sitemap.xml'), 'utf8');
-  assert.equal((sitemap.match(/<loc>/g) || []).length, 2); assert(!sitemap.includes('404'));
-  assert(sitemap.includes('<lastmod>2026-12-12</lastmod>'));
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 3); assert(!sitemap.includes('404'));
+  assert(sitemap.includes('<lastmod>2026-12-18</lastmod>'));
 });
 
 test('Añadir datos crea la temporada; retirar datos elimina solo su HTML generado', t => {
@@ -55,6 +55,7 @@ test('Añadir datos crea la temporada; retirar datos elimina solo su HTML genera
   const added = path.join(f.dataDir, 'next.json'); fs.writeFileSync(added, JSON.stringify(next));
   assert.equal(build({ dataDir: f.dataDir, out: f.out }).seasons, 2);
   assert(fs.existsSync(path.join(f.out, '2028/invierno/index.html')));
+  assert(fs.readFileSync(path.join(f.out, '2028/invierno/index.html'), 'utf8').includes('dataset.pageLoading'));
   fs.unlinkSync(added); build({ dataDir: f.dataDir, out: f.out });
   assert(!fs.existsSync(path.join(f.out, '2028/invierno/index.html')));
   assert.doesNotThrow(() => build({ dataDir: f.dataDir, out: f.out }));
@@ -108,7 +109,7 @@ test('La salida pública excluye fuentes y contextos; bloquea archivos ajenos', 
 
 test('Previews usan noindex sin publicar sitemap, conservando canonical de producción', t => {
   const f = fixture(t); build({dataDir:f.dataDir,out:f.out,preview:true});
-  for(const page of ['index.html','2027/invierno/index.html','404.html']) assert(fs.readFileSync(path.join(f.out,page),'utf8').includes('content="noindex, follow"'));
+  for(const page of ['index.html','2027/invierno/index.html','2027/invierno/horarios/index.html','404.html']) assert(fs.readFileSync(path.join(f.out,page),'utf8').includes('content="noindex, follow"'));
   const html=fs.readFileSync(path.join(f.out,'2027/invierno/index.html'),'utf8');
   assert(html.includes('href="https://anime.codealex.com/2027/invierno/"'));
   assert(!fs.readFileSync(path.join(f.out,'sitemap.xml'),'utf8').includes('<loc>'));
@@ -118,4 +119,20 @@ test('Previews usan noindex sin publicar sitemap, conservando canonical de produ
   assert.equal(isPreviewEnvironment({CF_PAGES:'1',CF_PAGES_BRANCH:'feature'}),true);
   assert.equal(isPreviewEnvironment({CF_PAGES:'1'}),true);
   assert.equal(isPreviewEnvironment({}),false);
+});
+
+test('Horarios agrupa los 68 títulos y enlaza cada ficha', t => {
+  const f = fixture(t); build({ dataDir: f.dataDir, out: f.out });
+  const catalog = fs.readFileSync(path.join(f.out, '2027/invierno/index.html'), 'utf8');
+  const schedule = fs.readFileSync(path.join(f.out, '2027/invierno/horarios/index.html'), 'utf8');
+  assert(catalog.includes('href="/2027/invierno/horarios/"'));
+  for (const entry of winter.entries) assert(schedule.includes(`href="/2027/invierno/#anime-${entry.sourceOrder}"`));
+  assert.equal((schedule.match(/id="dia-[1-7]"/g) || []).length, 7);
+  assert(schedule.includes('datetime="2026-12-27"'));
+  assert(!schedule.includes('datetime="2027-01-16"'));
+  const thursday = schedule.split('id="dia-4"')[1].split('</section>')[0];
+  assert.match(thursday, /#anime-128[\s\S]*?datetime="2026-12-31"/);
+  assert(!schedule.includes('Fuera de la ventana de invierno'));
+  assert(schedule.includes('Horario Semanal'));
+  assert.doesNotMatch(schedule, /Fechas estimadas|schedule-slot/);
 });

@@ -159,3 +159,7 @@ Lighthouse 13.8.0 sobre Cloudflare, Chrome headless, perfiles estándar, manteni
 | Escritorio | 95 | 100 | 100 | 100 | 1,041 s | 0,000150 | 151 ms |
 
 El LCP móvil supera todavía el objetivo de 2,5 s; queda como optimización pendiente. Son mediciones de laboratorio variables, sin datos de INP de usuarios reales ni CrUX. La repetición no invalida el resultado inicial. Estas comprobaciones no certifican accesibilidad universal ni rendimiento en todos los dispositivos.
+
+## Auditoría SEO 2026-12-18
+
+Se comprobó por HTTPS que el inicio y el catálogo públicos responden HTTP 200 y que Horario Semanal todavía responde 404. El sitemap público contiene dos URLs. El build local preparado para publicar ya incluye las tres URLs indexables, enlace directo al horario desde el índice y BreadcrumbList para este recorrido. La 404 ilustrada responde 404 a rutas inexistentes y está fuera del sitemap. Diez pruebas del generador y verificación HTTP local correctas. Verificar el sitemap y la inspección de URL en Search Console tras publicar.
