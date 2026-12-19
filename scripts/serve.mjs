@@ -25,7 +25,11 @@ http.createServer((request, response) => {
   if (!(file === root || file.startsWith(`${root}${path.sep}`)) || relative.split(/[\\/]/).some(part => part.startsWith('.')) || relative.includes('CONTEXTO')) status = 404;
   if (status === 200 && fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
   if (status === 200 && (!fs.existsSync(file) || !fs.statSync(file).isFile())) status = 404;
-  if (status === 404) file = path.join(root, '404.html');
+  if (status === 404) {
+    const locale = relative.split('/')[0];
+    const localizedError = ['en', 'pt-br'].includes(locale) && path.join(root, locale, '404.html');
+    file = localizedError && fs.existsSync(localizedError) ? localizedError : path.join(root, '404.html');
+  }
   let data = fs.existsSync(file) ? fs.readFileSync(file) : Buffer.from('Página no encontrada');
   const headers = { 'Content-Type': types[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache', 'Vary': 'Accept-Encoding' };
   if (!args.includes('--no-compress') && /gzip/.test(request.headers['accept-encoding'] || '') && /\.(html|css|js|json|xml|svg|txt)$/.test(file)) {

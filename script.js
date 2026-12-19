@@ -1,8 +1,42 @@
+const ui = JSON.parse(document.querySelector('#ui-language').textContent);
+const renderMessage = (pattern, values) => pattern.replace(/\{(\w+)\}/g, (_, key) => values[key]);
+const languagePicker = document.querySelector('[data-language-picker]');
+const languageLinks = [...languagePicker.querySelectorAll('[hreflang]')];
+if (languagePicker.hasAttribute('data-default-home')) {
+  try {
+    const preferred = localStorage.getItem('anime-language');
+    const selected = languageLinks.find(link => link.hreflang === preferred && preferred !== 'es');
+    if (selected) location.replace(selected.href + location.search + location.hash);
+  } catch {}
+}
+for (const link of languageLinks) {
+  link.addEventListener('click', event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    try { localStorage.setItem('anime-language', link.hreflang); } catch {}
+    if (location.search || location.hash) {
+      event.preventDefault();
+      location.assign(link.href + location.search + location.hash);
+    }
+  });
+}
+document.addEventListener('pointerdown', event => {
+  if (languagePicker.open && !languagePicker.contains(event.target)) languagePicker.open = false;
+});
+languagePicker.addEventListener('focusout', event => {
+  if (event.relatedTarget && !languagePicker.contains(event.relatedTarget)) languagePicker.open = false;
+});
+languagePicker.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && languagePicker.open) {
+    languagePicker.open = false;
+    languagePicker.querySelector('summary').focus();
+  }
+});
+
 const themeToggle = document.querySelector('.theme-toggle');
 function updateThemeButton() {
   const dark = document.documentElement.dataset.theme === 'dark';
   themeToggle.setAttribute('aria-pressed', String(dark));
-  themeToggle.title = dark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro';
+  themeToggle.title = dark ? ui.switchLight : ui.switchDark;
 }
 updateThemeButton(); themeToggle.hidden = false;
 themeToggle.addEventListener('click', () => {
@@ -21,7 +55,7 @@ if (catalogSearch) {
     section,
     entries: [...section.querySelectorAll('.anime')].map(card => ({
       card,
-      title: searchable(card.querySelector('.card-heading').textContent)
+      title: searchable(card.querySelector('.card-heading').textContent + ' ' + card.dataset.originalTitle)
     }))
   }));
   const openSearch = new URLSearchParams(location.search).get('buscar') === '1';
@@ -39,7 +73,7 @@ if (catalogSearch) {
       matches += entries.filter(({ card }) => !card.hidden).length;
     }
     searchStatus.hidden = !query;
-    searchStatus.textContent = matches === 0 ? 'Sin títulos que coincidan con la búsqueda.' : `${matches} ${matches === 1 ? 'título encontrado' : 'títulos encontrados'}`;
+    searchStatus.textContent = matches === 0 ? ui.noMatches : `${matches} ${matches === 1 ? ui.oneMatch : ui.manyMatches}`;
     updateSynopsisControls();
   };
   catalogSearch.addEventListener('input', filterCatalog);
@@ -76,9 +110,9 @@ for (const paragraph of document.querySelectorAll('.synopsis')) {
     const expanded = button.getAttribute('aria-expanded') !== 'true';
     paragraph.classList.toggle('is-collapsed', !expanded);
     button.setAttribute('aria-expanded', String(expanded));
-    button.textContent = expanded ? 'Leer menos' : 'Leer más';
+    button.textContent = expanded ? ui.readLess : ui.readMore;
     const title = paragraph.closest('article').querySelector('h3').textContent;
-    button.setAttribute('aria-label', `${button.textContent} sobre ${title}`);
+    button.setAttribute('aria-label', renderMessage(ui.readAbout, { action: button.textContent, title }));
   });
 }
 function updateSynopsisControls() {
@@ -95,29 +129,18 @@ for (const image of document.querySelectorAll('img[data-fallback]')) {
     image.dataset.failed = 'true';
     if (!image.alt) { image.hidden = true; return; }
     image.src = image.dataset.fallback;
-    image.alt = `Portada no disponible: ${image.closest('article').querySelector('h3').textContent}`;
+    image.alt = renderMessage(ui.coverMissing, { title: image.closest('article').querySelector('h3').textContent });
   };
+  if (image.classList.contains('poster') && !image.complete) {
+    image.dataset.coverPending = '';
+    image.addEventListener('load', () => delete image.dataset.coverPending, { once: true });
+    image.addEventListener('error', () => delete image.dataset.coverPending, { once: true });
+  }
   image.addEventListener('error', fallback, { once: true });
   if (image.complete && !image.naturalWidth) fallback();
 }
 
-if (document.documentElement.hasAttribute('data-page-loading')) {
-  const revealPage = () => {
-    delete document.documentElement.dataset.pageLoading;
-    document.removeEventListener('focusin', revealPage);
-    document.removeEventListener('pointerdown', revealPage);
-    document.removeEventListener('keydown', revealPage);
-  };
-  document.addEventListener('focusin', revealPage, { once: true });
-  document.addEventListener('pointerdown', revealPage, { once: true });
-  document.addEventListener('keydown', revealPage, { once: true });
-  const cover = document.querySelector('main img[loading="eager"]') || document.querySelector('.header-logo');
-  if (cover && !cover.complete && !location.hash) {
-    cover.decode().then(revealPage, revealPage);
-  } else {
-    revealPage();
-  }
-}
+delete document.documentElement.dataset.pageLoading;
 
 const assetBase = document.body.dataset.assetsBase || '';
 function loadAmbientScript(file) {
@@ -139,12 +162,12 @@ async function startAmbient() {
     const updateControl = () => {
       control.hidden = background.reducedMotion.matches;
       control.disabled = !background.settings.enabled || background.settings.density === 0;
-      control.textContent = background.userPaused ? 'Reanudar fondo' : 'Pausar fondo';
+      control.textContent = background.userPaused ? ui.resume : ui.pause;
       control.setAttribute('aria-pressed', String(background.userPaused));
     };
     control.addEventListener('click', () => { if (background.userPaused) background.resume(); else background.pause(); });
     background.container.addEventListener('seasonalchange', updateControl);
-    window.seasonalControls = new SeasonalControls(background, document.querySelector('.ambient-tools'));
+    window.seasonalControls = new SeasonalControls(background, document.querySelector('.ambient-tools'), ui);
     updateControl();
     window.addEventListener('pagehide', () => background.timer?.pause());
     window.addEventListener('pageshow', event => { if (event.persisted) background.syncPlayback(); });

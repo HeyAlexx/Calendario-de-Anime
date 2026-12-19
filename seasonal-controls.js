@@ -1,5 +1,6 @@
 class SeasonalControls {
-  constructor(background, root) {
+  constructor(background, root, ui) {
+    this.ui = ui;
     this.background = background; this.root = root;
     this.trigger = root.querySelector('.ambient-settings');
     this.inputs = {}; this.outputs = {};
@@ -13,18 +14,18 @@ class SeasonalControls {
     this.panel.id = 'ambient-panel'; this.panel.hidden = true;
     this.panel.setAttribute('aria-labelledby', 'ambient-panel-title');
     const heading = make('div', 'ambient-panel-heading');
-    const title = make('strong', '', 'Fondo ambiental'); title.id = 'ambient-panel-title';
-    const close = make('button', 'ambient-close', '×'); close.type = 'button'; close.setAttribute('aria-label', 'Cerrar ajustes del fondo');
+    const title = make('strong', '', ui.ambientTitle); title.id = 'ambient-panel-title';
+    const close = make('button', 'ambient-close', '×'); close.type = 'button'; close.setAttribute('aria-label', ui.ambientClose);
     heading.append(title, close); this.panel.append(heading);
-    const seasonLabel = make('label', 'ambient-season', 'Estación de prueba');
+    const seasonLabel = make('label', 'ambient-season', ui.ambientSeason);
     this.select = make('select'); this.select.id = 'ambient-season'; seasonLabel.htmlFor = this.select.id;
-    for (const [value, label] of Object.entries({ spring: 'Primavera', summer: 'Verano', autumn: 'Otoño', winter: 'Invierno' })) {
+    for (const [value, label] of Object.entries({ spring: ui.spring, summer: ui.summer, autumn: ui.autumn, winter: ui.winter })) {
       const option = make('option', '', label); option.value = value; this.select.append(option);
     }
     seasonLabel.append(this.select); this.panel.append(seasonLabel);
     for (const [key, field] of Object.entries(SEASONAL_FIELDS)) {
       const row = make('div', 'ambient-range');
-      const label = make('label', '', field.label); label.htmlFor = `ambient-${key}`;
+      const label = make('label', '', ui[key]); label.htmlFor = `ambient-${key}`;
       const output = make('output'); output.htmlFor = label.htmlFor;
       const input = make('input'); input.id = label.htmlFor; input.type = 'range';
       input.min = field.min; input.max = field.max; input.step = field.step;
@@ -33,20 +34,20 @@ class SeasonalControls {
       listen(input, 'input', () => background.updateSettings({ [key]: input.valueAsNumber }));
     }
     const switches = make('div', 'ambient-switches');
-    for (const [key, text] of Object.entries({ dynamicWind: 'Viento dinámico', depth: 'Profundidad ambiental', enabled: 'Partículas activadas' })) {
+    for (const [key, text] of Object.entries({ dynamicWind: ui.dynamicWind, depth: ui.depth, enabled: ui.enabled })) {
       const label = make('label', 'ambient-switch'); const input = make('input');
       input.type = 'checkbox'; input.id = `ambient-${key}`; input.setAttribute('role', 'switch');
       this.inputs[key] = input; label.append(input, document.createTextNode(text)); switches.append(label);
       listen(input, 'change', () => background.updateSettings({ [key]: input.checked }));
     }
     this.panel.append(switches);
-    this.motionNote = make('p', 'ambient-note', 'Tu sistema solicita movimiento reducido. El fondo permanece detenido.');
+    this.motionNote = make('p', 'ambient-note', ui.reduced);
     this.panel.append(this.motionNote);
     const actions = make('div', 'ambient-actions');
-    const reset = make('button', '', 'Restaurar'); const save = make('button', '', 'Guardar'); const copy = make('button', '', 'Copiar JSON');
+    const reset = make('button', '', ui.reset); const save = make('button', '', ui.save); const copy = make('button', '', ui.copy);
     for (const button of [reset, save, copy]) button.type = 'button';
-    reset.setAttribute('aria-label', 'Restaurar valores predeterminados de esta estación');
-    save.setAttribute('aria-label', 'Guardar configuración de las estaciones');
+    reset.setAttribute('aria-label', ui.resetLabel);
+    save.setAttribute('aria-label', ui.saveLabel);
     actions.append(reset, save, copy); this.panel.append(actions);
     this.status = make('p', 'ambient-status'); this.status.setAttribute('role', 'status'); this.panel.append(this.status);
     this.root.append(this.panel); this.trigger.hidden = false;
@@ -55,8 +56,8 @@ class SeasonalControls {
     listen(document, 'pointerdown', event => { if (!this.panel.hidden && !root.contains(event.target)) this.setOpen(false); });
     listen(document, 'keydown', event => { if (event.key === 'Escape' && !this.panel.hidden) { event.preventDefault(); this.setOpen(false, true); } });
     listen(this.select, 'change', () => { background.setSeason(this.select.value); this.status.textContent = ''; });
-    listen(reset, 'click', () => { background.resetSettings(); this.status.textContent = 'Valores restaurados. Guarda para conservarlos.'; });
-    listen(save, 'click', () => { this.status.textContent = background.saveSettings() ? 'Configuración guardada.' : 'No se pudo guardar. El almacenamiento está bloqueado o lleno.'; });
+    listen(reset, 'click', () => { background.resetSettings(); this.status.textContent = ui.restored; });
+    listen(save, 'click', () => { this.status.textContent = background.saveSettings() ? ui.saved : ui.saveError; });
     listen(copy, 'click', () => this.copy(copy));
     listen(background.container, 'seasonalchange', () => this.refresh());
     this.refresh();
@@ -83,16 +84,16 @@ class SeasonalControls {
     const json = JSON.stringify(this.background.exportSettings(), null, 2);
     this.panel.querySelector('.ambient-copy')?.remove();
     try {
-      await navigator.clipboard.writeText(json); this.status.textContent = 'JSON copiado.';
+      await navigator.clipboard.writeText(json); this.status.textContent = this.ui.copied;
     } catch {
       // El fallback mantiene la copia disponible cuando Clipboard no tiene permiso.
       const area = document.createElement('textarea'); area.value = json; area.className = 'ambient-copy';
-      area.setAttribute('aria-label', 'Configuración JSON para copiar'); area.readOnly = true;
+      area.setAttribute('aria-label', this.ui.copyLabel); area.readOnly = true;
       this.panel.append(area); area.focus(); area.select();
       let copied = false;
       try { copied = document.execCommand('copy'); } catch {}
-      if (copied) { area.remove(); button.focus(); this.status.textContent = 'JSON copiado.'; }
-      else this.status.textContent = 'Copia el JSON seleccionado con Ctrl+C o el menú del dispositivo.';
+      if (copied) { area.remove(); button.focus(); this.status.textContent = this.ui.copied; }
+      else this.status.textContent = this.ui.copyHint;
     }
   }
   destroy() { this.abort.abort(); this.panel.remove(); this.trigger.hidden = true; this.trigger.setAttribute('aria-expanded', 'false'); }

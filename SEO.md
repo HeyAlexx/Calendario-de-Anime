@@ -163,3 +163,37 @@ El LCP móvil supera todavía el objetivo de 2,5 s; queda como optimización pen
 ## Auditoría SEO 2026-12-18
 
 Se comprobó por HTTPS que el inicio y el catálogo públicos responden HTTP 200 y que Horario Semanal todavía responde 404. El sitemap público contiene dos URLs. El build local preparado para publicar ya incluye las tres URLs indexables, enlace directo al horario desde el índice y BreadcrumbList para este recorrido. La 404 ilustrada responde 404 a rutas inexistentes y está fuera del sitemap. Diez pruebas del generador y verificación HTTP local correctas. Verificar el sitemap y la inspección de URL en Search Console tras publicar.
+
+## Revisión local del 18 de diciembre de 2026
+
+| Ruta | Resultado de la revisión | Sitemap |
+|---|---|---|
+| Inicio | HTTP 200, 4 enlaces de temporada y acceso al horario semanal | Sí |
+| Invierno 2027 | HTTP 200, 68 fichas | Sí |
+| Horario Semanal | HTTP 200, acceso desde inicio e Invierno | Sí |
+| Primavera 2027 | HTTP 200, 43 fichas | Sí |
+| Verano 2027 | HTTP 200, 13 fichas | Sí |
+| Otoño 2027 | HTTP 200, 3 fichas | Sí |
+| Ruta inexistente | HTTP 404, noindex y sin canonical | Fuera |
+
+Se verificaron enlaces y anclas internos, títulos y descripciones únicos, canonical, Open Graph, Twitter Card, JSON-LD, robots y sitemap con seis URLs canónicas. El sitemap se regenera con los archivos de temporada y omite temporadas vacías y páginas no indexables. La fecha de los catálogos nuevos corresponde al cambio editorial comprobado del 18 de diciembre. [Guía de Google sobre sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
+
+El texto deja de esperar la descarga de imágenes externas. La primera ficha en el orden visual coincide con la portada priorizada en HTML, y las posteriores cargan de forma diferida. Se recomprimieron cinco WebP propios de 440.214 a 305.272 bytes en conjunto. La portada de respaldo pasó de 62.400 a 7.652 bytes y las dos variantes de la 404 conservan su selección adaptable. Se verificaron 101 URL de portadas externas distintas. Cien respondieron con una imagen en la comprobación inicial. La restante se sustituyó por el visual equivalente del comunicado oficial tras un error TLS en el entorno de auditoría. Otras siete portadas pasaron a variantes de 720 px de ancho máximo del mismo CDN, con un peso agregado medido de 1.598.357 a 747.658 bytes. Se verificó la decodificación de las ocho variantes. El respaldo local sigue disponible para errores de carga. [Guía de web.dev sobre prioridad de la imagen LCP](https://web.dev/articles/optimize-lcp).
+
+Once pruebas Node. Se revisaron los siete recorridos en Edge a 390 y 1360 px, con movimiento reducido, navegación inicial por teclado, sin desbordes ni infracciones axe en el subconjunto WCAG evaluado. A 320 px se verificaron los documentos y enlaces también con JavaScript desactivado. En una ejecución de laboratorio móvil por ruta, con red y CPU limitadas y peticiones de imágenes externas bloqueadas, se midió un LCP de 0,60 a 1,32 s y CLS 0. La prueba mide el sitio local y la portada de respaldo. Pendiente la validación tras publicar con producción, métricas de campo y Search Console. La versión queda en local para revisión del propietario.
+
+## Cuadrícula y horarios por temporada
+
+La portada enlaza los cuatro catálogos y los cuatro horarios. En 2027, Invierno y Primavera tienen estrenos con día confirmado y sus horarios aparecen en el sitemap. Los horarios de Verano y Otoño están disponibles para consulta, marcados con noindex hasta registrar el primer día confirmado. El sitemap local contiene siete URLs indexables.
+
+## Versiones en español, inglés y portugués de Brasil
+
+Se generan 30 páginas de revisión entre el inicio, catálogos, horarios y 404 de los tres idiomas. El sitemap local incluye 21 URLs indexables. Cada versión indexable declara su canonical y enlaza sus equivalentes con `hreflang` recíproco y `x-default` en español. Los horarios que todavía carecen de días confirmados y las 404 conservan noindex. Se mantienen `BASE_PATH`, `robots.txt` y las protecciones para vistas previas. [Guía de Google sobre versiones localizadas](https://developers.google.com/search/docs/specialty/international/localized-versions).
+
+## Control previo a publicación
+
+Segunda auditoría del build multilingüe. Se recorrieron las 30 páginas a 390 y 1360 px, con tema oscuro y claro respectivamente y movimiento reducido. Se comprobaron estados HTTP, encabezados, metadatos, datos estructurados legibles, enlaces y anclas, acceso inicial con teclado y axe. No hubo incidencias en los 60 recorridos. Pasaron las 13 pruebas de Node.
+
+Se regeneró y analizó el sitemap XML. Contiene 21 URLs únicas, siete por idioma, todas con canonical propio y alternativas recíprocas en HTML. Quedan fuera las 404 y los horarios de Verano y Otoño sin fecha exacta. `robots.txt` anuncia el sitemap del dominio público. Open Graph declara los idiomas alternativos y la vista previa queda fuera del sitemap. [Guía de Google sobre versiones localizadas](https://developers.google.com/search/docs/specialty/international/localized-versions). [Protocolo Open Graph](https://ogp.me/).
+
+La 404 incluye un WebP de 420 px y 29.458 bytes que se seleccionó a 390 px con DPR 1. En siete rutas representativas, el laboratorio móvil local dio LCP de 0,75 a 1,32 segundos y CLS 0. Red y CPU se limitaron y las portadas externas se bloquearon deliberadamente. La validación del sitio público y Search Console queda pendiente de aprobación y despliegue.

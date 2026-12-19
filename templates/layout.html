@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="{{LANG}}">
 <head>
 {{HEAD}}
   <meta name="google-site-verification" content="IDeo4TLFFkhySHX1cr9I6ssMHgBmtCgUYpfWF0QVu7k">
@@ -13,9 +13,9 @@
     <symbol id="calendar-mark" viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="23" rx="4"/><path class="icon-detail" d="M10 3v6m12-6v6M4 13h24"/><path class="icon-detail" d="m13 18 7 4-7 4Z"/></symbol>
   </defs></svg>
   <div id="seasonal-background" aria-hidden="true"></div>
-  <a class="skip" href="#catalogo">Ir al catálogo</a>
+  <a class="skip" href="#catalogo">{{TEXT:skip}}</a>
   <header class="masthead wrap">
-    <a class="site-identity" href="{{BASE_PATH}}/" aria-label="Anime Calendar by Code Alex, inicio">
+    <a class="site-identity" href="{{HOME}}" aria-label="Anime Calendar by Code Alex, {{TEXT:home}}">
       <picture>
         <source media="(max-width: 720px)" type="image/png" srcset="{{BASE_PATH}}/assets/brand/icon-48.png 48w, {{BASE_PATH}}/assets/brand/icon-192.png 192w" sizes="40px">
         <source type="image/webp" srcset="{{BASE_PATH}}/assets/brand/logo-header-480.webp 480w, {{BASE_PATH}}/assets/brand/logo-header-960.webp 960w" sizes="240px">
@@ -24,13 +24,14 @@
       <span class="compact-brand" aria-hidden="true"><span class="site-name">Anime Calendar</span><span class="site-byline">by <span>Code Alex</span></span></span>
     </a>
     {{CATALOG_SEARCH}}
-    <button class="theme-toggle" type="button" aria-label="Tema oscuro" aria-pressed="false" hidden>
+    {{LANGUAGE_PICKER}}
+    <button class="theme-toggle" type="button" aria-label="{{TEXT:darkTheme}}" aria-pressed="false" hidden>
       <svg class="theme-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
       <svg class="theme-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
     </button>
     <div class="ambient-tools">
-      <button class="background-toggle" type="button" aria-pressed="false" hidden>Pausar fondo</button>
-      <button class="ambient-settings" type="button" aria-label="Ajustes del fondo" aria-expanded="false" aria-controls="ambient-panel" hidden>
+      <button class="background-toggle" type="button" aria-pressed="false" hidden>{{TEXT:pause}}</button>
+      <button class="ambient-settings" type="button" aria-label="{{TEXT:ambientSettings}}" aria-expanded="false" aria-controls="ambient-panel" hidden>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m9 3-1 3-3 1-2 4 2 2v4l4 2 3-1 3 1 4-2v-4l2-2-2-4-3-1-1-3Z"/><circle cx="12" cy="12" r="3"/></svg>
       </button>
     </div>
@@ -42,7 +43,7 @@
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#calendar-mark"/></svg>
         <div><p class="brand-name">Anime Calendar</p><p class="brand-byline">by Code Alex</p></div>
       </div>
-      <p class="footer-legal">Los derechos de las obras y sus materiales pertenecen a sus respectivos titulares y se utilizan únicamente con fines informativos.</p>
+      <p class="footer-legal">{{TEXT:legal}}</p>
       <p class="footer-copyright">Copyright © 2026 by Code Alex</p>
     </div>
   </footer>

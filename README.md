@@ -148,3 +148,14 @@ Anime.js se incluye bajo su [licencia MIT](assets/vendor/ANIME-LICENSE.md). Refe
 
 Copyright © 2026 by Code Alex
 
+## Idiomas del catálogo
+
+El selector del encabezado ofrece español, inglés y portugués de Brasil. Las páginas en español conservan sus rutas. Las versiones en inglés y portugués usan los prefijos `/en/` y `/pt-br/`. Los enlaces del selector apuntan a la misma página en cada idioma. El navegador recuerda la elección y la vuelve a aplicar al abrir el inicio.
+
+- `data/seasons/` mantiene los datos originales de cada temporada y los nombres propios de los estudios.
+- `data/localization.json` guarda las traducciones editoriales de las sinopsis y los títulos localizados, con enlaces de verificación cuando se añade un título. La primera clave combina el año y la estación en inglés, por ejemplo `2027-winter`. La segunda es el `sourceOrder` de la ficha.
+- `scripts/locales.mjs` contiene los textos de navegación, fechas, categorías, controles y metadatos. El generador escribe cada idioma en HTML estático.
+- En portugués se muestra el título brasileño documentado cuando está disponible, con el inglés debajo si es distinto. En inglés se prioriza el título en inglés documentado. Cuando no se conoce un título localizado, se usa el inglés disponible o el nombre original del catálogo. Las sinopsis todavía sin traducción se identifican como texto en español.
+
+Se tradujeron las 69 sinopsis existentes al inglés y al portugués de Brasil. Los títulos que todavía carecen de sinopsis siguen mostrando sus datos de estreno y el anuncio oficial cuando está disponible.
+Las banderas de España, Reino Unido y Brasil del selector se sirven localmente como PNG. Se rasterizaron a partir de [flag-icons 7.5.0](https://github.com/lipis/flag-icons/tree/v7.5.0/flags/4x3). La licencia MIT acompaña a los recursos en `assets/flags/LICENSE.txt`.

@@ -21,7 +21,9 @@ function fixture(t) {
 
 test('Las 68 sinopsis completas y metadatos están en HTML, no dependen de JavaScript', t => {
   const f = fixture(t); const result = build({ dataDir: f.dataDir, out: f.out, config: {SITE_URL:'', BASE_PATH:''} });
-  assert.equal(result.entries, 68); assert.deepEqual(result.pages, ['index.html', '2027/invierno/index.html', '2027/invierno/horarios/index.html', '404.html']);
+  assert.equal(result.entries, 68);
+  const expected = ['', 'en/', 'pt-br/'].flatMap(prefix => ['index.html', '2027/invierno/index.html', '2027/invierno/horarios/index.html', '404.html'].map(file => prefix + file));
+  assert.deepEqual(result.pages.toSorted(), expected.toSorted());
   const html = fs.readFileSync(path.join(f.out, '2027/invierno/index.html'), 'utf8');
   assert.equal((html.match(/class="anime"/g) || []).length, 68);
   for (const a of winter.entries) { assert(html.includes(escapeHTML(a.title))); assert(html.includes(escapeHTML(a.synopsis))); }
@@ -38,7 +40,7 @@ test('BASE_PATH y SITE_URL generan recursos, canonicals y sitemap coherentes', t
   assert(html.includes('src="/Calendario-de-Anime/script.js"'));
   assert(html.includes('href="https://example.test/Calendario-de-Anime/2027/invierno/"'));
   assert(html.includes('content="https://example.test/Calendario-de-Anime/assets/brand/social-preview.jpg"'));
-  assert(html.includes('href="/Calendario-de-Anime/" aria-label="Anime Calendar by Code Alex, inicio"'));
+  assert(html.includes('href="/Calendario-de-Anime/" aria-label="Anime Calendar by Code Alex, Inicio"'));
   assert(html.includes('/Calendario-de-Anime/assets/brand/logo-header-960.webp 960w'));
   assert(html.includes('/Calendario-de-Anime/assets/brand/apple-touch-icon.png'));
   assert(!html.includes('{{BASE_PATH}}'));
@@ -46,7 +48,7 @@ test('BASE_PATH y SITE_URL generan recursos, canonicals y sitemap coherentes', t
   assert(notFound.includes('content="https://example.test/Calendario-de-Anime/assets/brand/social-preview.jpg"'));
   assert(!notFound.includes('rel="canonical"'));
   const sitemap = fs.readFileSync(path.join(f.out, 'sitemap.xml'), 'utf8');
-  assert.equal((sitemap.match(/<loc>/g) || []).length, 3); assert(!sitemap.includes('404'));
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 9); assert(!sitemap.includes('404'));
   assert(sitemap.includes('<lastmod>2026-12-18</lastmod>'));
 });
 
@@ -135,4 +137,87 @@ test('Horarios agrupa los 68 títulos y enlaza cada ficha', t => {
   assert(!schedule.includes('Fuera de la ventana de invierno'));
   assert(schedule.includes('Horario Semanal'));
   assert.doesNotMatch(schedule, /Fechas estimadas|schedule-slot/);
+});
+
+test('Temporada en preparación muestra su estado y rechaza meses ajenos', t => {
+  const f = fixture(t);
+  const file = path.join(f.dataDir, 'summer.json');
+  const summer = { year: 2027, season: 'summer', collecting: true, entries: [] };
+  fs.writeFileSync(file, JSON.stringify(summer));
+  build({ dataDir: f.dataDir, out: f.out });
+  const output = path.join(f.out, '2027/verano/index.html');
+  const empty = fs.readFileSync(output, 'utf8');
+  assert(empty.includes('Recopilando Datos'));
+  assert(empty.includes('noindex, follow'));
+  assert(!fs.readFileSync(path.join(f.out, 'sitemap.xml'), 'utf8').includes('/2027/verano/'));
+  summer.entries.push({ title: 'Anime de prueba', format: 'TV', sourceOrder: 1, releaseMonth: 7, releaseDate: 'Julio de 2027', releaseSource: 'https://example.test/announcement' });
+  fs.writeFileSync(file, JSON.stringify(summer));
+  build({ dataDir: f.dataDir, out: f.out });
+  assert(fs.readFileSync(output, 'utf8').includes('Anuncio oficial'));
+  assert(fs.readFileSync(path.join(f.out, 'sitemap.xml'), 'utf8').includes('/2027/verano/'));
+  summer.entries[0].releaseMonth = 10;
+  fs.writeFileSync(file, JSON.stringify(summer));
+  assert.throws(() => build({ dataDir: f.dataDir, out: f.out }), /Mes fuera de la temporada/);
+});
+
+test('Cada tarjeta enlaza a su horario y solo se indexan horarios con fecha exacta', t => {
+  const f = fixture(t);
+  const releaseSource = 'https://example.test/announcement';
+  const spring = { year: 2027, season: 'spring', entries: [
+    { title: 'Estreno de viernes', format: 'TV', sourceOrder: 1, releaseMonth: 4, releaseDate: '2 de abril de 2027', releaseSource },
+    { title: 'Estreno sin día', format: 'TV', sourceOrder: 2, releaseMonth: 5, releaseDate: 'Mayo de 2027', releaseSource }
+  ] };
+  const summer = { year: 2027, season: 'summer', entries: [
+    { title: 'Estreno de verano sin día', format: 'TV', sourceOrder: 1, releaseMonth: 7, releaseDate: 'Julio de 2027', releaseSource }
+  ] };
+  for (const data of [spring, summer]) fs.writeFileSync(path.join(f.dataDir, `${data.season}.json`), JSON.stringify(data));
+  build({ dataDir: f.dataDir, out: f.out, config: {SITE_URL: 'https://example.test', BASE_PATH: ''} });
+  const html = file => fs.readFileSync(path.join(f.out, file), 'utf8');
+  const home = html('index.html');
+  assert.match(home, /Horario semanal de Invierno 2027[\s\S]*Horario semanal de Primavera 2027[\s\S]*Horario semanal de Verano 2027/);
+  const springSchedule = html('2027/primavera/horarios/index.html');
+  assert.match(springSchedule.split('id="dia-5"')[1].split('</section>')[0], /#anime-1[\s\S]*datetime="2027-04-02"/);
+  assert.match(springSchedule, /id="sin-fecha"[\s\S]*#anime-2/);
+  const summerSchedule = html('2027/verano/horarios/index.html');
+  assert.match(summerSchedule, /noindex, follow/);
+  assert.match(summerSchedule, /Recopilando datos/);
+  assert.match(summerSchedule, /#anime-1/);
+  assert.doesNotMatch(summerSchedule, /id="dia-1"/);
+  const sitemap = html('sitemap.xml');
+  assert.match(sitemap, /\/2027\/primavera\/horarios\//);
+  assert.doesNotMatch(sitemap, /\/2027\/verano\/horarios\//);
+});
+
+test('Las variantes lingüísticas enlazan la misma página y conservan los estudios', t => {
+  const f = fixture(t);
+  build({ dataDir: f.dataDir, out: f.out, config: { SITE_URL: 'https://example.test', BASE_PATH: '/catalogo' } });
+  const html = file => fs.readFileSync(path.join(f.out, file), 'utf8');
+  const english = html('en/2027/invierno/index.html');
+  const portuguese = html('pt-br/2027/invierno/index.html');
+  assert.match(english, /<html lang="en">/);
+  assert.match(portuguese, /<html lang="pt-BR">/);
+  assert.match(english, /Winter 2027/);
+  assert.match(portuguese, /Inverno 2027/);
+  assert.match(english, /Fuuta Okeya can see ghosts/);
+  assert.match(portuguese, /Fuuta Okeya consegue ver fantasmas/);
+  assert.match(portuguese, /<p class="studio">NAGOMI x EOTA<\/p>/);
+  assert.match(english, /href="\/catalogo\/pt-br\/2027\/invierno\/" lang="pt-BR"/);
+  assert.match(english, /hreflang="x-default" href="https:\/\/example.test\/catalogo\/2027\/invierno\/"/);
+  assert.match(portuguese, /rel="canonical" href="https:\/\/example.test\/catalogo\/pt-br\/2027\/invierno\/"/);
+  assert.match(portuguese, /property="og:locale:alternate" content="en_US"/);
+  assert.doesNotMatch(portuguese, /property="og:locale:alternate" content="pt_BR"/);
+  assert.match(html('pt-br/2027/invierno/horarios/index.html'), /Calendário semanal[\s\S]*Segunda-feira/);
+  assert.match(html('sitemap.xml'), /\/catalogo\/pt-br\/2027\/invierno\/horarios\//);
+  const siteBase = 'https://example.test/catalogo/';
+  const routes = [...html('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
+  assert.equal(new Set(routes).size, routes.length);
+  for (const url of routes) {
+    const page = html(url.slice(siteBase.length) + 'index.html');
+    assert(page.includes(`rel="canonical" href="${url}"`));
+    assert.doesNotMatch(page, /name="robots" content="noindex/);
+    const equivalents = [...page.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)];
+    assert.deepEqual(equivalents.map(match => match[1]), ['es', 'en', 'pt-BR', 'x-default']);
+    assert(equivalents.some(match => match[2] === url));
+    assert(equivalents.every(match => routes.includes(match[2])));
+  }
 });

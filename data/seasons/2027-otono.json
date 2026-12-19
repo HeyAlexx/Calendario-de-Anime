@@ -1,0 +1,42 @@
+{
+  "year": 2027,
+  "season": "autumn",
+  "collecting": true,
+  "lastModified": "2026-12-18",
+  "entries": [
+    {
+      "title": "Sōsō no Furīren Dai 3-ki: Ōgonkyō-hen",
+      "format": "TV",
+      "studio": "Madhouse",
+      "releaseDate": "Octubre de 2027 · día por confirmar",
+      "releaseSource": "https://frieren-anime.jp/news/5417/",
+      "sourceOrder": 1,
+      "titleAlt": "Frieren: Beyond Journey’s End Season 3",
+      "titleJa": "葬送のフリーレン 第3期 黄金郷編",
+      "releaseMonth": 10,
+      "imageUrl": "https://frieren-anime.jp/wp-content/uploads/2026/03/n-2.jpg"
+    },
+    {
+      "title": "Danjon Meshi Dai 2-ki",
+      "format": "TV",
+      "studio": "TRIGGER",
+      "releaseDate": "Octubre de 2027 · día por confirmar",
+      "releaseSource": "https://delicious-in-dungeon.com/news.html",
+      "sourceOrder": 2,
+      "titleAlt": "Delicious in Dungeon Season 2",
+      "titleJa": "ダンジョン飯 第2期",
+      "releaseMonth": 10,
+      "imageUrl": "https://delicious-in-dungeon.com/assets/news/207.webp"
+    },
+    {
+      "title": "Kaette Kita Gegege no Kitarō: Hyaku Ichi Monogatari",
+      "format": "SHORT",
+      "studio": "Toei Animation",
+      "releaseDate": "Otoño de 2027 · mes por confirmar",
+      "releaseSource": "https://www.toei-anim.co.jp/kitaro-akumakun/news/detail/?id=p2026113001",
+      "sourceOrder": 3,
+      "titleJa": "帰ってきたゲゲゲの鬼太郎 百壱物語",
+      "imageUrl": "https://www.toei-anim.co.jp/kitaro-akumakun/assets/img/in/news/2026112801.webp"
+    }
+  ]
+}
