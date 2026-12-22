@@ -2,7 +2,7 @@
   "year": 2027,
   "season": "spring",
   "collecting": true,
-  "lastModified": "2026-12-18",
+  "lastModified": "2026-12-21",
   "entries": [
     {
       "title": "Kōdo Giasu: Hoshi Oi no Asuparu II",
@@ -88,12 +88,16 @@
       "title": "Kusuriya no Hitorigoto Dai 3-ki Dai 2 Cours",
       "format": "TV",
       "studio": "OLM",
-      "releaseDate": "Abril de 2027 · día por confirmar",
-      "releaseSource": "https://kusuriyanohitorigoto.jp/season3//onair/",
+      "releaseDate": "2 de abril de 2027",
+      "releaseSource": "https://kusuriyanohitorigoto.jp/season3/",
       "sourceOrder": 9,
       "titleAlt": "The Apothecary Diaries Season 3 Part 2",
       "titleJa": "薬屋のひとりごと 第3期 第2クール",
-      "releaseMonth": 4
+      "releaseMonth": 4,
+      "imageUrl": "https://kusuriyanohitorigoto.jp/kh/wp-content/uploads/2025/10/%E3%80%90%E8%96%AC%E5%B1%8B%E3%81%AE%E3%81%B2%E3%81%A8%E3%82%8A%E3%81%94%E3%81%A8%E3%80%91%E7%AC%AC3%E6%9C%9F%EF%BC%86%E5%8A%87%E5%A0%B4KV_s-1440x2038.jpg",
+      "synopsis": "La tercera temporada continúa las investigaciones de Maomao. En la corte imperial, sus conocimientos de medicina y venenos le permiten seguir pistas que los demás pasan por alto.",
+      "synopsisScope": "serie",
+      "synopsisSource": "https://kusuriyanohitorigoto.jp/season3/introduction/"
     },
     {
       "title": "Sukippu to Rōfā 2nd Season",

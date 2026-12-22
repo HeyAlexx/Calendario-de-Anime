@@ -2,7 +2,7 @@
   "year": 2027,
   "season": "summer",
   "collecting": true,
-  "lastModified": "2026-12-18",
+  "lastModified": "2026-12-21",
   "entries": [
     {
       "title": "Chiyu Mahō no Machigatta Tsukaikata Season 2",
@@ -144,6 +144,20 @@
       "releaseSource": "https://shinchan-movie.com/2027/",
       "sourceOrder": 13,
       "titleJa": "映画クレヨンしんちゃん ちちんおプイプイ！魔法のアホーニューワールド"
+    },
+    {
+      "title": "Dark Gathering Season 2",
+      "format": "TV",
+      "studio": "OLM",
+      "releaseDate": "Julio de 2027 · día por confirmar",
+      "releaseSource": "https://darkgathering.jp/onair/",
+      "sourceOrder": 14,
+      "titleJa": "ダークギャザリング Season2 京都・弑逆桔梗編",
+      "releaseMonth": 7,
+      "imageUrl": "https://darkgathering.jp/news/wp/wp-content/uploads/2026/12/c9d06dcbbd607d4392e4308bb595a696-724x1024.jpg",
+      "synopsis": "La segunda temporada traslada la historia de Yayoi y sus compañeros a Kioto. La adaptación retoma el manga desde la llegada a la antigua capital.",
+      "synopsisScope": "entrega",
+      "synopsisSource": "https://darkgathering.jp/news/archives/543"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "year": 2027,
   "season": "autumn",
   "collecting": true,
-  "lastModified": "2026-12-18",
+  "lastModified": "2026-12-21",
   "entries": [
     {
       "title": "Sōsō no Furīren Dai 3-ki: Ōgonkyō-hen",
@@ -37,6 +37,20 @@
       "sourceOrder": 3,
       "titleJa": "帰ってきたゲゲゲの鬼太郎 百壱物語",
       "imageUrl": "https://www.toei-anim.co.jp/kitaro-akumakun/assets/img/in/news/2026112801.webp"
+    },
+    {
+      "title": "World Trigger 1st Season (Reboot)",
+      "format": "TV",
+      "studio": "Toei Animation",
+      "releaseDate": "Octubre de 2027 · día por confirmar",
+      "releaseSource": "https://corp.toei-anim.co.jp/ja/press/press815000909226104924857.html",
+      "sourceOrder": 4,
+      "titleJa": "ワールドトリガー 1stシーズン",
+      "releaseMonth": 10,
+      "imageUrl": "https://prcdn.freetls.fastly.net/release_image/59287/372/59287-372-e4ba795adba8680469387ba494a78551-3840x2160.jpg?format=jpeg&auto=webp&fit=bounds&width=960&height=600",
+      "synopsis": "En Mikado, la organización Border protege a la ciudad de invasores de otra dimensión. Osamu Mikumo conoce a Yūma Kuga, un estudiante recién llegado que lleva un arma reservada a los miembros de Border. El reinicio adapta el manga desde el primer capítulo.",
+      "synopsisScope": "entrega",
+      "synopsisSource": "https://prtimes.com/main/html/rd/p/000000372.000059287.html"
     }
   ]
 }

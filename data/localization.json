@@ -451,6 +451,12 @@
         "en": "After the battle against the Demon King’s army, Usato and his companions leave the kingdom of Llinger to deliver letters in other countries and help Amako save her mother.",
         "pt-BR": "Após a batalha contra o exército do Rei Demônio, Usato e seus companheiros deixam o reino de Llinger para entregar cartas em outros países e ajudar Amako a salvar a mãe."
       }
+    },
+    "14": {
+      "synopsis": {
+        "en": "The second season moves Yayoi and her companions’ story to Kyoto. The anime picks up the manga at their arrival in the former capital.",
+        "pt-BR": "A segunda temporada leva a história de Yayoi e seus companheiros a Quioto. A adaptação retoma o mangá a partir da chegada à antiga capital."
+      }
     }
   },
   "2027-spring": {
@@ -461,7 +467,11 @@
       },
       "titleSource": {
         "es": "https://www.crunchyroll.com/es/news/latest/2026/12/18/the-apothecary-diaries-3-parte-2-abril",
-        "pt-BR": "https://www.crunchyroll.com/pt-br/series/G3KHEVDJ7/the-apothecary-diaries"
+        "pt-BR": "https://www.crunchyroll.com/pt-br/news/latest/2026/12/18/the-apothecary-diaries-temporada-3-cour-2-anime-data-lancamento"
+      },
+      "synopsis": {
+        "en": "The third season continues Maomao’s investigations. At the imperial court, her knowledge of medicine and poisons helps her follow clues others overlook.",
+        "pt-BR": "A terceira temporada dá continuidade às investigações de Maomao. Na corte imperial, seu conhecimento de medicina e venenos permite seguir pistas que passam despercebidas pelos demais."
       }
     }
   },
@@ -480,6 +490,28 @@
       },
       "titleSource": {
         "pt-BR": "https://www.netflix.com/br/title/81564899"
+      }
+    },
+    "4": {
+      "synopsis": {
+        "en": "In Mikado City, the Border organization protects residents from invaders from another dimension. Osamu Mikumo meets Yūma Kuga, a new student carrying a weapon reserved for Border members. The reboot adapts the manga from the first chapter.",
+        "pt-BR": "Na cidade de Mikado, a organização Border protege os moradores de invasores de outra dimensão. Osamu Mikumo conhece Yūma Kuga, um aluno recém-chegado que carrega uma arma reservada aos membros da Border. A nova adaptação começa no primeiro capítulo do mangá."
+      }
+    }
+  },
+  "2026-autumn": {
+    "1": {
+      "title": {
+        "es": "Los diarios de la boticaria: El tesoro de la dama fallecida",
+        "pt-BR": "Diários de uma Apotecária: O Tesouro da Falecida Dama"
+      },
+      "titleSource": {
+        "es": "https://www.crunchyroll.com/es-es/news/latest/2026/12/14/kenshi-yonezu-video-musical-the-apothecary-diaries-the-late-lady-s-treasure",
+        "pt-BR": "https://www.crunchyroll.com/pt-br/news/announcements/2026/12/9/filme-diarios-de-uma-apotecaria-tesouro-da-falecida-dama-data-lancamento-brasil"
+      },
+      "synopsis": {
+        "en": "Maomao and Jinshi travel to a southern city to return a consort’s remains to her homeland. There, a mystery surrounding the body puts them on the trail of a hidden treasure.",
+        "pt-BR": "Maomao e Jinshi viajam até uma cidade no sul para devolver os restos mortais de uma consorte à sua terra natal. Lá, um mistério envolvendo o corpo os coloca na pista de um tesouro escondido."
       }
     }
   }

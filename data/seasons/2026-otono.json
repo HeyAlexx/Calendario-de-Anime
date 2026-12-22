@@ -1,0 +1,30 @@
+{
+  "year": 2026,
+  "season": "autumn",
+  "collecting": true,
+  "lastModified": "2026-12-21",
+  "entries": [
+    {
+      "title": "Gekijōban Kusuriya no Hitorigoto: Bōhi no Hihō",
+      "format": "MOVIE",
+      "studio": "TOHO animation STUDIO",
+      "releaseDate": "11 de diciembre de 2026",
+      "releaseSource": "https://kusuriyanohitorigoto.jp/news/2520/",
+      "sourceOrder": 1,
+      "titleAlt": "The Apothecary Diaries: The Late Lady’s Treasure",
+      "titleJa": "劇場版 薬屋のひとりごと 亡妃の秘宝",
+      "releaseMonth": 12,
+      "imageUrl": "https://kusuriyanohitorigoto.jp/kh/wp-content/uploads/2026/07/news01.jpg",
+      "synopsis": "Maomao y Jinshi viajan a una ciudad del sur para devolver a su tierra natal los restos de una consorte. Allí, un misterio relacionado con el cuerpo los lleva tras la pista de un tesoro oculto.",
+      "synopsisScope": "entrega",
+      "synopsisSource": "https://kusuriyanohitorigoto.jp/movie/introduction/",
+      "regionalReleases": [
+        {
+          "country": "CR",
+          "date": "2027-03-25",
+          "source": "https://www.crunchyroll.com/news/announcements/2026/12/9/the-apothecary-diaries-the-late-ladys-treasure-anime-movie-worldwide-release-dates"
+        }
+      ]
+    }
+  ]
+}

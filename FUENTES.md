@@ -76,3 +76,14 @@ Los resúmenes son redacciones en español de las premisas consultadas, sin dese
 | 128 | Monogatari: Off & Monster Season - Wazamonogatari: Karen Ogre | avance | [Consultar fuente](https://www.crunchyroll.com/es-es/news/latest/2026/11/27/monogatari-series-off-monster-season-karen-ogre-anime-31-de-diciembre-trailer-imagen) |
 
 Las 11 sinopsis incorporadas del informe corresponden a 71, 74, 82, 97, 110, 112, 115, 116, 123, 127 y 128. Fuente del informe: https://docs.google.com/document/d/1_O_K8XnUd_ZAP88VVej_D4vv2RLkdE8q0O_l_2v6Pfg/edit . No se ha convertido la investigación en un mecanismo de actualización automática.
+
+## Estrenos contrastados el 21 de diciembre de 2026
+
+| Temporada | Ficha | Estreno en Japón | Fuentes |
+|---|---|---|---|
+| Otoño 2026 | Gekijōban Kusuriya no Hitorigoto: Bōhi no Hihō | 11 de diciembre de 2026 | [Anuncio y arte oficial](https://kusuriyanohitorigoto.jp/news/2520/), [créditos de la película](https://kusuriyanohitorigoto.jp/movie/staffcast/), [distribución en Costa Rica](https://www.crunchyroll.com/news/announcements/2026/12/9/the-apothecary-diaries-the-late-ladys-treasure-anime-movie-worldwide-release-dates) |
+| Primavera 2027 | Kusuriya no Hitorigoto, temporada 3, parte 2 | 2 de abril de 2027 | [Sitio oficial](https://kusuriyanohitorigoto.jp/season3/), [avance de TOHO animation](https://www.youtube.com/watch?v=xz4oxoJD0JQ), [arte compartido de temporada 3 y película](https://kusuriyanohitorigoto.jp/news/1998/) |
+| Verano 2027 | Dark Gathering Season 2 | Julio, día pendiente | [Emisión](https://darkgathering.jp/onair/), [créditos](https://darkgathering.jp/staff/), [visual promocional de la segunda temporada](https://darkgathering.jp/news/archives/567) |
+| Otoño 2027 | World Trigger 1st Season (Reboot) | Octubre, día pendiente | [Anuncio de Toei Animation](https://corp.toei-anim.co.jp/ja/press/press815000909226104924857.html), [comunicado de Toei con el arte horizontal](https://prtimes.com/main/html/rd/p/000000372.000059287.html) |
+
+El estreno de Costa Rica de la película, el 25 de marzo de 2027, se conserva en los datos regionales. El catálogo y el horario se ordenan por el estreno japonés. El visual de la tercera temporada de La boticaria es el compartido con el anuncio de la película. El visual de World Trigger es la imagen promocional del comunicado de Toei.

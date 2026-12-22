@@ -221,3 +221,26 @@ test('Las variantes lingüísticas enlazan la misma página y conservan los estu
     assert(equivalents.every(match => routes.includes(match[2])));
   }
 });
+
+test('Los estrenos del 21 de diciembre aparecen una vez en su temporada y en el horario correcto', t => {
+  const f = fixture(t);
+  for (const file of ['2026-otono.json', '2027-primavera.json', '2027-verano.json', '2027-otono.json']) {
+    fs.copyFileSync(path.join(ROOT, 'data/seasons', file), path.join(f.dataDir, file));
+  }
+  const result = build({ dataDir: f.dataDir, out: f.out, preview: true });
+  const html = file => fs.readFileSync(path.join(f.out, file), 'utf8');
+  const friday = (file, id, date) => {
+    const section = html(file).split('id="dia-5"')[1].split('</section>')[0];
+    assert(section.includes('#anime-' + id) && section.includes('datetime="' + date + '"'));
+  };
+  assert.equal(result.entries, 130);
+  assert.equal(result.seasons, 5);
+  assert.equal([...html('2027/primavera/index.html').matchAll(/id="anime-9"/g)].length, 1);
+  assert.match(html('en/2026/otono/index.html'), /The Apothecary Diaries: The Late Lady’s Treasure/);
+  assert.match(html('pt-br/2026/otono/index.html'), /O Tesouro da Falecida Dama/);
+  friday('2026/otono/horarios/index.html', 1, '2026-12-11');
+  friday('2027/primavera/horarios/index.html', 9, '2027-04-02');
+  assert.match(html('2027/verano/horarios/index.html'), /id="sin-fecha"[\s\S]*#anime-14/);
+  assert.match(html('2027/otono/horarios/index.html'), /id="sin-fecha"[\s\S]*#anime-4/);
+  assert.doesNotMatch(html('sitemap.xml'), /<loc>/);
+});
