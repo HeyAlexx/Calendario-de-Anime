@@ -1,0 +1,194 @@
+[
+  {
+    "week": "2026-12-27",
+    "range": "range",
+    "slides": [
+      {
+        "id": 61,
+        "title": "Spirit Circle",
+        "date": "2026-12-27",
+        "time": "18:00 JST · TOKYO MX",
+        "picture": "spirit-circle",
+        "width": 724,
+        "focus": 39,
+        "synopsis": "spirit",
+        "label": "episodes"
+      },
+      {
+        "id": 62,
+        "title": "Tensei Elf",
+        "date": "2026-12-30",
+        "time": "24:00 JST",
+        "picture": "tensei-elf",
+        "width": 1050,
+        "focus": 32,
+        "synopsis": "elf",
+        "label": "early"
+      },
+      {
+        "id": 128,
+        "title": "Wazamonogatari: Karen Ogre",
+        "date": "2026-12-31",
+        "time": "21:00 JST · TOKYO MX",
+        "picture": "wazamonogatari",
+        "width": 530,
+        "focus": 40,
+        "synopsis": "karen",
+        "label": "special"
+      },
+      {
+        "id": 64,
+        "title": "Odebu Akujo ni Tensei shitara",
+        "date": "2027-01-01",
+        "time": "22:30 JST · AT-X",
+        "picture": "odebu-akujo",
+        "width": 1050,
+        "focus": 31,
+        "synopsis": "odebu"
+      },
+      {
+        "id": 63,
+        "title": "Zombie no Afureta Sekai de Ore dake ga Osowarenai",
+        "date": "2027-01-01",
+        "time": "25:00 JST · AT-X",
+        "picture": "zombie",
+        "width": 932,
+        "focus": 37,
+        "synopsis": "zombie"
+      }
+    ]
+  },
+  {
+    "week": "2027-01-03",
+    "activatesAt": "2027-01-02T00:00:00-06:00",
+    "range": "nextRange",
+    "slides": [
+      {
+        "id": 65,
+        "title": "Himekishi-sama no Himo",
+        "date": "2027-01-03",
+        "time": "23:30 JST · AT-X",
+        "picture": "himehimo",
+        "width": 1050,
+        "focus": 36,
+        "synopsis": "hime",
+        "source": "https://himehimo.jp/onair/"
+      },
+      {
+        "id": 111,
+        "title": "Matsurika Kanriden",
+        "date": "2027-01-05",
+        "time": "23:00 JST · TOKYO MX",
+        "picture": "matsurika",
+        "width": 1050,
+        "focus": 36,
+        "synopsis": "matsurika",
+        "source": "https://matsurika-anime.com/"
+      },
+      {
+        "id": 78,
+        "title": "Jirai nan desu ka? Chihara-san",
+        "date": "2027-01-07",
+        "time": "24:26 JST · MBS / TBS",
+        "picture": "chihara",
+        "width": 1050,
+        "focus": 31,
+        "synopsis": "chihara",
+        "source": "https://chiharasan-anime.com/"
+      },
+      {
+        "id": 89,
+        "title": "YAIBA",
+        "date": "2027-01-09",
+        "time": "17:30 JST · YTV / NTV",
+        "picture": "yaiba",
+        "width": 800,
+        "focus": 40,
+        "synopsis": "yaiba",
+        "label": "seasonTwo",
+        "source": "https://yaiba-pr.com/onair/index.html"
+      }
+    ]
+  },
+  {
+    "week": "2027-01-10",
+    "activatesAt": "2027-01-09T00:00:00-06:00",
+    "range": "jan10",
+    "slides": [
+      {
+        "id": 117,
+        "title": "Futsutsuka na Akujo dewa Gozaimasu ga",
+        "date": "2027-01-10",
+        "time": "",
+        "picture": "futsutsuka",
+        "width": 1024,
+        "focus": 34,
+        "synopsis": "futsutsuka",
+        "label": "secondPart",
+        "source": "https://futsutsuka.net/en/"
+      },
+      {
+        "id": 124,
+        "title": "Mobile Suit Gundam SEED FREEDOM ZERO",
+        "date": "2027-01-15",
+        "time": "",
+        "picture": "gundam-zero-visual",
+        "width": 1050,
+        "focus": 34,
+        "synopsis": "gundam",
+        "label": "cinema",
+        "source": "https://gundam-official.com/seed/freedom/news/item.php?id=jj9nzqnw5973m5w1yypl6hn6"
+      }
+    ]
+  },
+  {
+    "week": "2027-01-17",
+    "activatesAt": "2027-01-16T00:00:00-06:00",
+    "range": "jan17",
+    "slides": [
+      {
+        "id": 109,
+        "title": "SAKAMOTO DAYS",
+        "date": "2027-01-18",
+        "time": "24:00 JST · TV Tokyo",
+        "picture": "sakamoto",
+        "width": 1050,
+        "focus": 34,
+        "synopsis": "sakamoto",
+        "label": "seasonTwo",
+        "source": "https://www.sakamotodays.jp/news/article/?id=1067"
+      },
+      {
+        "id": 145,
+        "title": "Aikatsu Stars!: Hoshiboshi no Progress",
+        "date": "2027-01-22",
+        "time": "",
+        "picture": "aikatsu",
+        "width": 1000,
+        "focus": 34,
+        "synopsis": "aikatsu",
+        "label": "cinema",
+        "source": "https://www.bn-pictures.co.jp/news/news_detail.html?id=26584"
+      }
+    ]
+  },
+  {
+    "week": "2027-01-24",
+    "activatesAt": "2027-01-23T00:00:00-06:00",
+    "range": "jan24",
+    "slides": [
+      {
+        "id": 133,
+        "title": "Pole Princess!!: Croix du Nord",
+        "date": "2027-01-29",
+        "time": "",
+        "picture": "croix-du-nord",
+        "width": 800,
+        "focus": 34,
+        "synopsis": "pole",
+        "label": "cinema",
+        "source": "https://poleprincess.jp/news/detail.php?id=1137690"
+      }
+    ]
+  }
+]

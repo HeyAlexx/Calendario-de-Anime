@@ -44,12 +44,28 @@ test('BASE_PATH y SITE_URL generan recursos, canonicals y sitemap coherentes', t
   assert(html.includes('href="/Calendario-de-Anime/" aria-label="Anime Calendar by Code Alex, Inicio"'));
   assert(html.includes('/Calendario-de-Anime/assets/brand/logo-header-960.webp 960w'));
   assert(html.includes('/Calendario-de-Anime/assets/brand/apple-touch-icon.png'));
-  assert.equal((html.match(/class="week-hero-slide/g) || []).length, 6);
+  assert.equal((html.split("<template data-week=")[0].match(/class="week-hero-slide/g) || []).length, 6);
   assert(html.includes('href="/Calendario-de-Anime/2027/invierno/horarios/">Ver Horario Semanal'));
   assert(html.includes('data-src="/Calendario-de-Anime/assets/weekly/spirit-circle-724.webp"'));
-  assert(html.includes('src="/Calendario-de-Anime/assets/weekly/winter-2027-carousel.js" defer'));
+  assert(html.includes('src="/Calendario-de-Anime/assets/weekly/winter-2027-carousel.js?v=3" defer'));
   const englishWinter = fs.readFileSync(path.join(f.out, 'en/2027/invierno/index.html'), 'utf8');
-  assert(!englishWinter.includes('week-hero-panel'));
+  const portugueseWinter = fs.readFileSync(path.join(f.out, 'pt-br/2027/invierno/index.html'), 'utf8');
+  for (const version of [html, englishWinter, portugueseWinter]) {
+    assert.equal((version.match(/class="week-hero-slide/g) || []).length, 19);
+    assert.equal((version.match(/<template data-week=/g) || []).length, 4);
+    assert(version.includes('data-week="2027-01-03" data-activates-at="2027-01-02T00:00:00-06:00"'));
+    assert(version.includes('data-week="2027-01-24" data-activates-at="2027-01-23T00:00:00-06:00"'));
+    assert(!version.includes('data-week-preview'));
+    assert(!version.includes('{{WEEKLY_'));
+  }
+  assert.match(englishWinter, /<h1>Premieres This Week<\/h1>/);
+  assert.match(englishWinter, /Sunday, December 27/);
+  assert.match(englishWinter, /Fuuta can see ghosts/);
+  assert(englishWinter.includes('href="/Calendario-de-Anime/en/2027/invierno/horarios/">View Weekly Schedule'));
+  assert.match(portugueseWinter, /<h1>Estreias da semana<\/h1>/);
+  assert.match(portugueseWinter, /Domingo, 27 de dezembro/);
+  assert.match(portugueseWinter, /Fuuta consegue ver fantasmas/);
+  assert(portugueseWinter.includes('href="/Calendario-de-Anime/pt-br/2027/invierno/horarios/">Ver calendário semanal'));
   assert(!html.includes('{{BASE_PATH}}'));
   const notFound = fs.readFileSync(path.join(f.out, '404.html'), 'utf8');
   assert(notFound.includes('content="https://example.test/Calendario-de-Anime/assets/brand/social-preview.jpg"'));
