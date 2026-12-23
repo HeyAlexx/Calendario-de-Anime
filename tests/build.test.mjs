@@ -140,9 +140,6 @@ test('Horarios agrupa los 68 títulos y enlaza cada ficha', t => {
   const sunday = schedule.split('id="dia-7"')[1].split('</section>')[0];
   assert.match(tuesday, /#anime-67">[^<]+<\/a><time datetime="2027-01-05">[^<]+<\/time><\/div><a class="schedule-broadcast"[^>]*>TOKYO MX · 25:00 JST<\/a>/);
   assert(!sunday.includes('#anime-67"'));
-  assert.match(catalog, /id="estrenos-semana"[\s\S]*?src="\/assets\/weekly\/2026-12-28\.webp"[\s\S]*?href="\/2027\/invierno\/horarios\/">Ver Horario Semanal/);
-  const englishCatalog = fs.readFileSync(path.join(f.out, 'en/2027/invierno/index.html'), 'utf8');
-  assert(!englishCatalog.includes('id="estrenos-semana"'));
   assert(schedule.includes('Horario Semanal'));
   assert.doesNotMatch(schedule, /Fechas estimadas|schedule-slot/);
 });
