@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LOCALES, language, format, localizeEntry, releaseLabel, editionLabel } from './locales.mjs';
@@ -19,6 +20,7 @@ export const CATEGORIES = [
   { format: 'MOVIE', id: 'peliculas', name: 'Películas', note: 'Fechas de estreno en Japón, según la fuente.' },
   { format: 'SPECIAL', id: 'especiales', name: 'OVAs, ONAs y especiales' }
 ];
+const STYLES_VERSION = createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'styles.css'))).digest('hex').slice(0, 12);
 const SITE_NAME = 'Anime Calendar by Code Alex';
 const POSTER_SIZES = '(max-width: 640px) calc((100vw - 42px) / 2), (max-width: 720px) calc((100vw - 32px) * .4), (max-width: 1100px) calc((100vw - 80px) * .46), min(326px, calc((100vw - 104px) * .23))';
 const PUBLIC_FILES = [
@@ -181,7 +183,7 @@ function head({ title, description, canonical, schema, asset, siteOrigin, heroIm
   <script>let savedTheme;try{savedTheme=localStorage.getItem('anime-theme')}catch{}document.documentElement.dataset.theme=savedTheme==='dark'||savedTheme==='light'?savedTheme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');</script>
   ${heroImage ? `<link rel="preload" as="image" ${image(heroImage, POSTER_SIZES, true)} fetchpriority="high" referrerpolicy="no-referrer">` : ''}
   <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.dataset.pageLoading="";setTimeout(()=>delete document.documentElement.dataset.pageLoading,750)}</script>
-  <link rel="stylesheet" href="${asset('styles.css')}">
+  <link rel="stylesheet" href="${asset('styles.css')}?v=${STYLES_VERSION}">
   <link rel="icon" href="${asset('assets/brand/favicon.ico')}" sizes="any">
   ${[16, 32, 48, 192].map(size => `<link rel="icon" type="image/png" sizes="${size}x${size}" href="${asset(`assets/brand/icon-${size}.png`)}">`).join('\n  ')}
   <link rel="apple-touch-icon" sizes="180x180" href="${asset('assets/brand/apple-touch-icon.png')}"><script src="${asset('script.js')}" defer></script>
