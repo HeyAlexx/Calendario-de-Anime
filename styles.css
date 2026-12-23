@@ -100,6 +100,20 @@ h2 { margin: 0; font-size: 28px; font-weight: 500; line-height: 1.3; }
 .anime { min-width: 0; display: grid; grid-template-columns: 46% minmax(0, 1fr); min-height: 360px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; font-family: Arial, sans-serif; }
 .cover { position: relative; min-width: 0; background: var(--raised); }
 .poster { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: center top; }
+.cover-soon {
+  position: absolute;
+  inset-block-end: 8px;
+  inset-inline-end: 8px;
+  max-width: calc(100% - 16px);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #1b1224;
+  color: #fff;
+  font-size: .8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.cover:not(.cover-missing) .cover-soon { display: none; }
 .source-label { position: absolute; top: 8px; left: 8px; max-width: calc(100% - 16px); padding: 4px 8px; background: #d80b2c; color: #fff; border-radius: 0 0 12px 0; font-size: 13px; font-weight: 600; line-height: 1.2; text-transform: uppercase; overflow-wrap: anywhere; }
 .card-content { min-width: 0; display: flex; flex-direction: column; padding: 16px 12px; }
 .card-heading { text-align: center; }

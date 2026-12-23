@@ -133,6 +133,7 @@ for (const image of document.querySelectorAll('img[data-fallback]')) {
     image.removeAttribute('sizes');
     image.src = image.dataset.fallback;
     image.alt = renderMessage(ui.coverMissing, { title: image.closest('article').querySelector('h3').textContent });
+    image.closest('.cover').classList.add('cover-missing');
   };
   if (image.classList.contains('poster') && !image.complete) {
     image.dataset.coverPending = '';
