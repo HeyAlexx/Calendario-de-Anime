@@ -1,7 +1,7 @@
 {
   "year": 2027,
   "season": "winter",
-  "lastModified": "2026-12-22",
+  "lastModified": "2026-12-23",
   "entries": [
     {
       "title": "Spirit Circle",
@@ -101,6 +101,12 @@
       "studio": "Raiose",
       "edition": null,
       "releaseDate": "3 de enero",
+      "releaseSource": "https://prtimes.jp/main/html/rd/p/000000472.000015126.html",
+      "scheduleBroadcast": {
+        "date": "5 de enero",
+        "label": "TOKYO MX · 25:00 JST",
+        "source": "https://s.mxtv.jp/anime/hagureidol/episode.html"
+      },
       "synopsis": "Misora Haebaru, una karateca de dieciocho años, llega a Tokio con la intención de convertirse en cantante. Sus representantes la engañan y la introducen en el entretenimiento para adultos. Para escapar de esa explotación tendrá que recurrir a sus habilidades marciales en un torneo contra un centenar de adversarios, dentro de una historia de acción y humor para adultos.",
       "imageUrl": "https://lh3.googleusercontent.com/d/1n67XAENirDxE-MytwYE2mkX-Z2pzIcOT%3Dw1000-rw?authuser=0",
       "sourceOrder": 67,

@@ -23,6 +23,7 @@ const SITE_NAME = 'Anime Calendar by Code Alex';
 const POSTER_SIZES = '(max-width: 640px) calc((100vw - 42px) / 2), (max-width: 720px) calc((100vw - 32px) * .4), (max-width: 1100px) calc((100vw - 80px) * .46), min(326px, calc((100vw - 104px) * .23))';
 const PUBLIC_FILES = [
   'styles.css', 'script.js', 'seasonal-background.js', 'seasonal-controls.js',
+  'assets/weekly/2026-12-28.webp',
   'assets/portada-no-disponible.svg', 'assets/portada-no-disponible.webp',
   'assets/vendor/anime-4.2.2.umd.min.js', 'assets/vendor/ANIME-LICENSE.md',
   ...LOCALES.map(locale => `assets/flags/${locale.flag}.png`), 'assets/flags/LICENSE.txt',
@@ -122,9 +123,18 @@ function seasonContent(data, href, asset, image, scheduleLink, firstEntry, premi
     const entries = data.entries.filter(a => a.format === c.format);
     return `<section class="catalog-section" id="${c.id}" aria-labelledby="${c.id}-title"><div class="section-heading"><h2 id="${c.id}-title">${icon(c.id)}${t[c.format]}</h2><span class="section-count">${entries.length}</span></div>${c.note ? `<p class="section-note">${t.filmNote}</p>` : ''}<div class="grid">${entries.map(anime => card(anime, anime === firstEntry, asset, image, t, locale, data)).join('\n')}</div></section>`;
   }).join('\n');
+  const weeklyCard = data.year === 2027 && data.season === 'winter' && locale === 'es'
+    ? `<section class="wrap weekly-card" id="estrenos-semana" aria-labelledby="estrenos-semana-titulo">
+      <img src="${asset('assets/weekly/2026-12-28.webp')}" width="1080" height="1350" loading="lazy" decoding="async" alt="Estrenos en Japón. Miércoles 30 de diciembre, Tensei Elf a las 24:00, estreno anticipado. Jueves 31, Wazamonogatari: Karen Ogre a las 21:00. Viernes 1 de enero, Odebu Akujo a las 22:30 y Zombie no Afureta Sekai a las 25:00. Domingo 3, Himekishi-sama no Himo a las 23:30. 24:00 y 25:00 equivalen a las 00:00 y 01:00 del día siguiente.">
+      <div><h2 id="estrenos-semana-titulo">Estrenos de la semana</h2>
+      <p>Del 28 de diciembre de 2026 al 3 de enero de 2027</p>
+      <a href="${scheduleLink}">Ver Horario Semanal</a></div>
+    </section>`
+    : '';
   return `<nav class="breadcrumbs wrap" aria-label="${t.breadcrumbs}"><a href="${href('')}">${t.seasons}</a><span aria-hidden="true">/</span><span>${data.year}</span><span aria-hidden="true">/</span><span aria-current="page">${name}</span></nav>
   <div class="intro wrap"><div><h1><span class="intro-label">${t.releaseTitle}</span> ${name} ${data.year}</h1><p class="months">${months}</p></div><p class="intro-summary"><strong>${data.entries.length} ${data.entries.length === 1 ? t.premiere : t.premieres}</strong>${data.season === 'unclassified' ? '' : t.catalogIntro}</p></div>
   ${scheduleLink && premieres.hasDates ? `<h2 class="wrap catalog-week-title"><a href="${scheduleLink}">${t.schedule}</a></h2>${weeklyNavigation(premieres.groups, scheduleLink, asset, image, t)}` : ''}
+  ${weeklyCard}
   <nav class="categories wrap catalog-categories" aria-label="${t.categories}">${scheduleLink ? `<a class="catalog-schedule-link" href="${scheduleLink}">${icon('series')}${t.scheduleNav}</a>` : ''}${nav}</nav><main id="catalogo" class="wrap" tabindex="-1"><p class="catalog-search-status" role="status" hidden></p><div id="sections">${sections}</div></main>`;
 }
 

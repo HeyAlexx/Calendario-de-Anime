@@ -268,6 +268,10 @@ html:not([data-page-loading]) .schedule-cover-frame:not(:has(> img:not([hidden])
 .schedule-entry a { line-height: 1.45; overflow-wrap: anywhere; }
 .schedule-entry > time { white-space: nowrap; color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
 .schedule-edition { color: var(--secondary); }
+.schedule-broadcast { display: inline-block; margin-block-start: 4px; font-size: .875em; color: var(--secondary); }
+.weekly-card { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 24px; margin-block: 24px; }
+.weekly-card img { display: block; width: min(100%, 360px); height: auto; border: 1px solid var(--line); border-radius: 8px; }
+.weekly-card h2, .weekly-card p { margin: 0 0 8px; }
 
 /* Esqueleto sin alterar las dimensiones del contenido estático. */
 html[data-page-loading] {

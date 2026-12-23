@@ -3,7 +3,7 @@ import { editionLabel, format } from './locales.mjs';
 const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
 function premiere(anime, year, firstMonth) {
-  const parts = anime.releaseDate?.match(/^(\d{1,2}) d(?:e)? (\p{L}+)(?: (?:de )?(\d{4}))?$/u);
+  const parts = (anime.scheduleBroadcast?.date ?? anime.releaseDate)?.match(/^(\d{1,2}) d(?:e)? (\p{L}+)(?: (?:de )?(\d{4}))?$/u);
   if (!parts) return null;
   const month = MONTHS.indexOf(parts[2]);
   const day = Number(parts[1]);
@@ -49,7 +49,9 @@ export function seasonSchedule({ groups, pending, outside, hasDates }, seasonNam
   const dateLabel = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', timeZone: 'UTC' });
   const formatDate = date => `<time datetime="${date.toISOString().slice(0, 10)}">${dateLabel.format(date)}</time>`;
   const rowHTML = ({ anime, date }) => {
-    return `<li><div class="schedule-entry"><a href="${href(route)}#anime-${anime.sourceOrder}">${escapeHTML(anime.displayTitle)}${anime.edition ? ` <span class="schedule-edition">· ${escapeHTML(editionLabel(anime.edition, locale, true))}</span>` : ''}</a>${date ? formatDate(date) : ''}</div></li>`;
+    const broadcast = anime.scheduleBroadcast;
+    const details = broadcast ? `<a class="schedule-broadcast" href="${escapeHTML(broadcast.source)}">${escapeHTML(broadcast.label)}</a>` : '';
+    return `<li><div class="schedule-entry"><a href="${href(route)}#anime-${anime.sourceOrder}">${escapeHTML(anime.displayTitle)}${anime.edition ? ` <span class="schedule-edition">· ${escapeHTML(editionLabel(anime.edition, locale, true))}</span>` : ''}</a>${date ? formatDate(date) : ''}</div>${details}</li>`;
   };
   const sections = groups.map((items, index) => {
     const cover = dayCover(items);
