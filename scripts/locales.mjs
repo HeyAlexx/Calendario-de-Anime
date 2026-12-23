@@ -7,6 +7,10 @@ export const LOCALES = [
 const labels = {
   winter: ['Invierno', 'Winter', 'Inverno'], spring: ['Primavera', 'Spring', 'Primavera'],
   summer: ['Verano', 'Summer', 'Verão'], autumn: ['Otoño', 'Fall', 'Outono'],
+  unclassified: ['Por clasificar', 'To be classified', 'A classificar'],
+  unclassifiedDescription: ['Estrenos confirmados para el año, sin mes o temporada definida.', 'Confirmed premieres for the year, without a specific month or season.', 'Estreias confirmadas para o ano, sem mês ou temporada definida.'],
+  unclassifiedMeta: ['Series, películas y especiales de anime anunciados para {year} que todavía esperan mes o temporada de estreno.', 'Browse anime series, films, and specials announced for {year} that are still awaiting a premiere month or season.', 'Veja séries, filmes e especiais de anime anunciados para {year} que ainda aguardam mês ou temporada de estreia.'],
+  unclassifiedView: ['Ver estrenos', 'View premieres', 'Ver estreias'],
   months: ['Enero|Febrero|Marzo|Abril|Mayo|Junio|Julio|Agosto|Septiembre|Octubre|Noviembre|Diciembre',
     'January|February|March|April|May|June|July|August|September|October|November|December',
     'Janeiro|Fevereiro|Março|Abril|Maio|Junho|Julho|Agosto|Setembro|Outubro|Novembro|Dezembro'],
@@ -116,6 +120,7 @@ export function localizeEntry(anime, translations, locale) {
 export function releaseLabel(anime, data, locale, t) {
   const input = anime.releaseDate;
   if (!input) return t.pending;
+  if (data.season === 'unclassified') return `${data.year} · ${t.pendingSeason}`;
   if (locale === 'es') return input;
   const match = input.match(/^(\d{1,2}) d(?:e)? (\p{L}+)(?: (?:de )?(\d{4}))?$/u);
   const months = language(0).months.toLowerCase().split('|');

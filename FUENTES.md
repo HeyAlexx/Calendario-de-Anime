@@ -87,3 +87,92 @@ Las 11 sinopsis incorporadas del informe corresponden a 71, 74, 82, 97, 110, 112
 | Otoño 2027 | World Trigger 1st Season (Reboot) | Octubre, día pendiente | [Anuncio de Toei Animation](https://corp.toei-anim.co.jp/ja/press/press815000909226104924857.html), [comunicado de Toei con el arte horizontal](https://prtimes.com/main/html/rd/p/000000372.000059287.html) |
 
 El estreno de Costa Rica de la película, el 25 de marzo de 2027, se conserva en los datos regionales. El catálogo y el horario se ordenan por el estreno japonés. El visual de la tercera temporada de La boticaria es el compartido con el anuncio de la película. El visual de World Trigger es la imagen promocional del comunicado de Toei.
+
+## Portadas de las fichas nuevas de 2027
+
+Pósteres, ilustraciones promocionales y algunos fotogramas de avances de la entrega anunciada. Las fuentes enlazan a los anuncios o a las publicaciones que reproducen el arte. Se comprobó la carga HTTPS en Edge.
+
+| Ficha | Imagen comprobada | Procedencia |
+|---|---:|---|
+| Wanpaku! Touken Ranbu | 849 × 1200 | [Ver fuente](https://nijimen.kusuguru.co.jp/topics/678572) |
+| Mobgao Reijō | 530 × 750 | [Ver fuente](https://news.aniplex.co.jp/detail.html?id=71787) |
+| Aoharu Once More | 894 × 1260 | [Ver fuente](https://prtimes.jp/main/html/rd/p/000001831.000007785.html) |
+| Love Live! Hasunosora Girls’ High School Idol Club | 1200 × 1696 | [Ver fuente](https://www.bnfw.co.jp/eye/articles/n26813/) |
+| Pole Princess!!: Croix du Nord | 768 × 1086 | [Ver fuente](https://somoskudasai.org/noticias/anime/pole-princess-vuelve-al-cine-en-enero-con-cinco-nuevas-canciones-y-una-misteriosa-bailarina/) |
+| Love Live! Nijigasaki High School Idol Club Final Chapter, parte 3 | 970 × 1372 | [Ver fuente](https://go-for-launch.net/nijigasaki/movie/Chapter3/) |
+| Doraemon: Nobita’s Steam-Powered Time Machine | 1040 × 1472 | [Ver fuente](https://dora-world.com/contents/4399) |
+| Patlabor EZY: File 3 | 350 × 496 | [Ver fuente](https://www.bnfw.co.jp/eye/articles/n25641/) |
+| Cherry and Virgin | 848 × 1200 | [Ver fuente](https://www.anime.com/news/cherry-and-virgin-japan-release-march-19-2027) |
+| Atashinchi NEXT 3 | 955 × 1350 | [Ver fuente](https://prtimes.com/main/html/rd/p/000000010.000186018.html) |
+| Cardfight!! Vanguard Veil Lift | 849 × 1200 | [Ver fuente](https://animecorner.me/cardfight-vanguard-veillift-anime-reveals-key-visual-trailer-cast-theme-songs/) |
+| Komadori Mofmof Parade | 1200 × 675 | [Ver fuente](https://www.bnfw.co.jp/eye/articles/n30177/) |
+| Yamishibai Season 18 | 980 × 1386 | [Ver fuente](https://www.tv-tokyo.co.jp/anime/yamishibai18/) |
+| Peropero Sparkles | 889 × 1260 | [Ver fuente](https://prtimes.jp/main/html/rd/p/000002405.000002734.html) |
+| Josemaru | 780 × 1103 | [Ver fuente](https://collabo-cafe.com/en/events/collabo/josemaru-anime-main-pv-theme-2027/) |
+| Aikatsu Stars!: Hoshiboshi no Progress | 1351 × 1910 | [Ver fuente](https://www.bn-pictures.co.jp/news/news_detail.html?id=23830&page=news) |
+| The Apothecary Diaries: The Late Lady’s Treasure | 1000 × 1415 | [Ver fuente](https://kusuriyanohitorigoto.jp/news/2520/) |
+| Lord of Mysteries Season 2: Faceless Arc | 1284 × 1800 | [Ver fuente](https://anihk.com/en/news/lord-of-mysteries-faceless-crunchyroll-january-2027) |
+| Neko Neko Sangokushi | 750 × 529 | [Ver fuente](https://www.aniplex.co.jp/lineup/neconecosangokushi/news/detail/?id=71810) |
+| Future GPX Cyber Formula ASURADA | 938 × 1326 | [Ver fuente](https://www.cyber-formula.net/event/35th_Movie/) |
+| Future GPX Cyber Formula EARLYDAYS RENEWAL MOVIE EDITION | 500 × 705 | [Ver fuente](https://www.sunrise-inc.co.jp/work/news.php?id=25781) |
+| CODE GEASS Star Chaser Aspal I | 1500 × 844 | [Ver fuente](https://geass.jp/aspal/news/detail.php?id=26863) |
+| SPY x FAMILY Season 4 | 560 × 792 | [Ver fuente](https://en.cloverworks.co.jp/works/spy-family4/) |
+| Witch Watch Season 2 | 1200 × 1696 | [Ver fuente](https://witchwatch-anime.com/) |
+| Alya Sometimes Hides Her Feelings in Russian Season 2 | 848 × 1200 | [Ver fuente](https://animecorner.me/alya-sometimes-hides-her-feelings-in-russian-roshidere-season-2-reveals-main-visual-ultra-teaser-video/) |
+| KonoSuba Season 4 | 1200 × 1698 | [Ver fuente](https://konosuba.com/news/?id=20260726&mode=detail) |
+| Bocchi the Rock! Hoshi no Ashiato | 530 × 750 | [Ver fuente](https://news.aniplex.co.jp/detail.html?id=71600) |
+| The Rising of the Shield Hero Season 5 | 1280 × 720 | [Ver fuente](https://www.youtube.com/watch?v=S-lj8aA6kFc) |
+| Gushing over Magical Girls Season 2 | 724 × 1024 | [Ver fuente](https://animetv-jp.net/gushing-over-magical-girls-season-2-set-to-premiere-in-2027/) |
+| GATE 2: Tides of Conflict | 768 × 1047 | [Ver fuente](https://animenewswire.com/anime-series/gate-2/) |
+| Window between us (Makoto Shinkai) | 1811 × 2560 | [Ver fuente](https://en.shinkaiworks.com/news) |
+| The Moon on a Rainy Night (Amayo no Tsuki) | 500 × 707 | [Ver fuente](https://www.anime.com/news/the-moon-on-a-rainy-night-anime-first-trailer-cast) |
+| HAIKYU!! Where Monsters Go | 2000 × 2840 | [Ver fuente](https://haikyu.jp/news/4778/) |
+| The Fake Alchemist | 2082 × 2938 | [Ver fuente](https://animecorner.me/the-fake-alchemist-anime-unveils-main-visual-2027-premiere/) |
+| Mistress Kanan Is Devilishly Easy Season 2 | 1675 × 2370 | [Ver fuente](https://animecorner.me/mistress-kanan-is-devilishly-easy-season-2-anime-reveals-visual-trailer-additional-cast/) |
+| The Person in a Villainess | 1360 × 1880 | [Ver fuente](https://nakanohito-pr.com/) |
+| BEAT & MOTION | 1500 × 2120 | [Ver fuente](https://caanime.cyberagent.co.jp/news/p-cj6u-daxu/) |
+| Fate/kaleid liner Prisma Illya FINALE | 891 × 1260 | [Ver fuente](https://group.kadokawa.co.jp/information/promotional_topics/article-15272.html) |
+| The Bugle Call: Song of War | 768 × 1024 | [Ver fuente](https://thebuglecall-anime.com/en/news/news01/) |
+| Blade & Bastard | 367 × 550 | [Ver fuente](https://www.amcglobalmedia.com/2026/06/30/new-dark-fantasy-blade-bastard-brings-action-and-adventure-to-hidive-for-its-2027-line-up/) |
+| Noa-senpai wa Tomodachi | 424 × 600 | [Ver fuente](https://www.anime.com/news/noa-senpai-wa-tomodachi-anime-teaser-pv-first-footage) |
+| Just Like Mona Lisa | 848 × 1200 | [Ver fuente](https://animecorner.me/just-like-mona-lisa-anime-reveals-main-visual-trailer-additional-cast-ending-theme-song-artist/) |
+| Tsumiki Ogami’s Not-So-Ordinary Life | 729 × 1028 | [Ver fuente](https://animecorner.me/tsumiki-ogamis-not-so-ordinary-life-tv-anime-by-a-1-pictures-announced-for-2027/) |
+| Phantom Busters | 849 × 1200 | [Ver fuente](https://animecorner.me/phantom-busters-anime-reveals-character-trailer-visual/) |
+| Studio Cabana | 2246 × 3080 | [Ver fuente](https://studio-cabana.com/) |
+| The Skull Dragon’s Precious Daughter | 1810 × 2560 | [Ver fuente](https://namicomi.com/c/news/article/19946/skull-dragons-precious-daughter-anime-unveils-1st-promo-video-main-cast-2027-debut) |
+| Death Stranding Isolations | 1500 × 2119 | [Ver fuente](https://www.kojimaproductions.jp/en/node/306) |
+| Soara and the House of Monsters | 660 × 466 | [Ver fuente](https://www.oricon-group.com/news/9512/3/) |
+| Go With the Clouds, North-by-Northwest | 350 × 490 | [Ver fuente](https://www.anitrendz.com/news/2026/10/08/go-with-the-clouds-north-by-northwest-reveals-visual-trailer-2027-debut) |
+| Destiny Unchain Online | 424 × 600 | [Ver fuente](https://www.anime.com/news/destiny-unchain-online-anime-2027-teaser-pv) |
+| Fist of the North Star: Hokuto no Ken Part 2 | 1120 × 630 | [Ver fuente](https://www.warnerbros.co.jp/news/dje94nq3x/) |
+| A Reincarnated Witch Spells Doom | 1200 × 630 | [Ver fuente](https://www.anime.com/news/a-reincarnated-witch-spells-doom-tv-anime-2027) |
+| Tank Chair Season 2 | 478 × 675 | [Ver fuente](https://www.bnfw.co.jp/eye/articles/n30297/) |
+| Umi ga Hashiru End Roll | 2560 × 1064 | [Ver fuente](https://www.shochiku.co.jp/cinema/lineup/%E3%82%A2%E3%83%8B%E3%83%A1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E6%98%A0%E7%94%BB%E3%80%8E%E6%B5%B7%E3%81%8C%E8%B5%B0%E3%82%8B%E3%82%A8%E3%83%B3%E3%83%89%E3%83%AD%E3%83%BC%E3%83%AB%E3%80%8F/) |
+| I Was Exiled as a Villainess! I Am Now a Sister Living the Good Life Through a Culinary Reform | 424 × 600 | [Ver fuente](https://www.anime.com/news/i-was-exiled-as-a-villainess-tv-anime-2027) |
+| Null Meta (Nurumeta) | 1200 × 630 | [Ver fuente](https://www.anime.com/news/null-meta-nurumeta-tv-anime-2027) |
+| The Strongest Man, Born From Misfortune | 696 × 984 | [Ver fuente](https://www.animetrending.com/news/2026/06/22/the-strongest-man-born-from-misfortune-reveals-teaser-visual-2027-start) |
+| How I Became King by Eating Monsters | 1000 × 1400 | [Ver fuente](https://mon-niku.com/) |
+| Daisy’s Life | 2048 × 858 | [Ver fuente](https://www.anime.com/news/daisys-life-anime-film-2027-first-visuals) |
+| Paradox Live THE MOVIE | 600 × 600 | [Ver fuente](https://www.anime.com/news/paradox-live-the-movie-2027-teaser-visual) |
+| Saijaku na Boku wa Kabenuke Bug de Nariagaru | 696 × 984 | [Ver fuente](https://www.anitrendz.com/news/2026/08/21/saijaku-na-boku-wa-kabenuke-bug-de-nariagaru-reveals-teaser-visual-2027-start) |
+| Jump+ SHORTS | 530 × 750 | [Ver fuente](https://www.aniplex.co.jp/lineup/jumpplus-shorts/news/detail/?id=71815) |
+| DOOM BREAKER | 477 × 675 | [Ver fuente](https://www.bnfw.co.jp/eye/articles/n29927/) |
+| Tune In to the Midnight Heart (Mayonaka Heart Tune) Season 2 | 707 × 1000 | [Ver fuente](https://www.mayochu-anime.com/news/index00440000.html) |
+| Fall in Love, You False Angels (Koiseyo Mayakashi Tenshi-domo) | 724 × 1024 | [Ver fuente](https://animetv-jp.net/fall-in-love-you-false-angels-tv-anime-unveils-two-new-character-visuals/) |
+| King’s Proposal (Ousama no Propose) | 1200 × 1696 | [Ver fuente](https://animeartmagazine.com/kings-proposal-anime-2027-rie-takahashi-saika-kuozaki/) |
+| The Demons Are Planning Something Good (Ma no Monotachi wa Kuwadateru) | 2250 × 4422 | [Ver fuente](https://manomono-anime.com/) |
+| The Record of a Fallen Vampire (Vampire Juuji Kai) | 350 × 473 | [Ver fuente](https://www.animetrending.com/news/2026/10/05/the-record-of-a-fallen-vampire-receives-2027-tv-anime-adaptation/) |
+| RE:BEL ROBOTICA | 7096 × 10031 | [Ver fuente](https://amuse-creative-studio.jp/news/22841/) |
+| The One. Later On… (Sono Mono. Nochi ni...) | 1600 × 2262 | [Ver fuente](https://acgch.com/en/news/sono-mono-nochi-ni-tv-anime-2027) |
+| The Bloodthirsty Bride Devours the King | 874 × 1249 | [Ver fuente](https://www.anime2you.de/news/1066776/the-bloodthirsty-bride-devours-the-king-erhaelt-anime/) |
+| Aoashi Season 2 Part 2 | 2898 × 4096 | [Ver fuente](https://animecorner.me/aoashi-season-2-part-2-reveals-trailer-ahead-of-april-2027-release/) |
+| Seven Sleeping Beauties (7-nin no Nemuri Hime) | 1058 × 1511 | [Ver fuente](https://animecorner.me/seven-sleeping-beauties-anime-announced-for-2027-reveals-main-cast-and-staff/) |
+| Shin KochiKame: Tokyo Beat Cops | 724 × 1024 | [Ver fuente](https://animetv-jp.net/kochikame-tokyo-beat-cops-new-anime-shares-character-pv-and-key-visual/) |
+| My Bias Is Obsessed with Me (OshiMada) | 696 × 984 | [Ver fuente](https://www.animetrending.com/news/2026/12/22/oshimada-anime-set-for-april-2027-debut) |
+| The Vermilion Mask, cour 2 | 800 × 1131 | [Ver fuente](https://the-vermilion-mask.com/en/news/contents/article_l8njwjhk7pkt85jr.html) |
+| Tougen Anki: Nikko Kegon Falls Arc Part 2 | 350 × 494 | [Ver fuente](https://www.animetrending.com/news/2026/12/19/tougen-anki-nikko-kegon-falls-arc-unveils-climax-visual-premieres-2nd-cour-in-april-2027) |
+| Haikyu!! The Movie: VS The Little Giant | 1000 × 1420 | [Ver fuente](https://haikyu.jp/movie/) |
+| STEEL BALL RUN: JoJo’s Bizarre Adventure 4th–6th STAGE | 480 × 360 | [Ver fuente](https://about.netflix.com/en/news/steel-ball-run-jojos-bizarre-adventure-4th-6th-stage-12-episodes-coming-2027-6-25) |
+| THE CROW (Chu Wu) | 849 × 1200 | [Ver fuente](https://animecorner.me/the-crow-donghua-reveals-spring-2027-global-premiere-new-trailer-and-japanese-voice-cast/) |
+| DAN DA DAN Season 3 | 857 × 1200 | [Ver fuente](https://animecorner.me/dan-da-dan-season-3-reveals-new-visual-july-2027-release-date/) |
+| Chainsaw Man: Assassins Arc | 1280 × 720 | [Ver fuente](https://www.youtube.com/watch?v=FN42T38Ok4k) |

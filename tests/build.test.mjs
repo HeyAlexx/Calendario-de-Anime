@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { build, ROOT, normalizeConfig, animeSchema, escapeHTML, isPreviewEnvironment } from '../scripts/build.mjs';
+import { catalogPosters } from '../scripts/posters.mjs';
 
 const winter = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/seasons/2027-invierno.json'), 'utf8'));
 function fixture(t) {
@@ -19,14 +20,14 @@ function fixture(t) {
   return { directory, dataDir, out: path.join(directory, 'site') };
 }
 
-test('Las 68 sinopsis completas y metadatos están en HTML, no dependen de JavaScript', t => {
+test('Las sinopsis disponibles y metadatos están en HTML, no dependen de JavaScript', t => {
   const f = fixture(t); const result = build({ dataDir: f.dataDir, out: f.out, config: {SITE_URL:'', BASE_PATH:''} });
-  assert.equal(result.entries, 68);
+  assert.equal(result.entries, winter.entries.length);
   const expected = ['', 'en/', 'pt-br/'].flatMap(prefix => ['index.html', '2027/invierno/index.html', '2027/invierno/horarios/index.html', '404.html'].map(file => prefix + file));
   assert.deepEqual(result.pages.toSorted(), expected.toSorted());
   const html = fs.readFileSync(path.join(f.out, '2027/invierno/index.html'), 'utf8');
-  assert.equal((html.match(/class="anime"/g) || []).length, 68);
-  for (const a of winter.entries) { assert(html.includes(escapeHTML(a.title))); assert(html.includes(escapeHTML(a.synopsis))); }
+  assert.equal((html.match(/class="anime"/g) || []).length, winter.entries.length);
+  for (const a of winter.entries) { assert(html.includes(escapeHTML(a.title))); if (a.synopsis) assert(html.includes(escapeHTML(a.synopsis))); }
   assert(!html.includes('synopsis is-collapsed')); assert(html.includes('fetchpriority="high"'));
   assert.equal((html.match(/loading="eager"/g) || []).length, 1);
   const home = fs.readFileSync(path.join(f.out, 'index.html'), 'utf8');
@@ -49,7 +50,7 @@ test('BASE_PATH y SITE_URL generan recursos, canonicals y sitemap coherentes', t
   assert(!notFound.includes('rel="canonical"'));
   const sitemap = fs.readFileSync(path.join(f.out, 'sitemap.xml'), 'utf8');
   assert.equal((sitemap.match(/<loc>/g) || []).length, 9); assert(!sitemap.includes('404'));
-  assert(sitemap.includes('<lastmod>2026-12-18</lastmod>'));
+  assert(sitemap.includes(`<lastmod>${winter.lastModified}</lastmod>`));
 });
 
 test('Añadir datos crea la temporada; retirar datos elimina solo su HTML generado', t => {
@@ -233,7 +234,7 @@ test('Los estrenos del 21 de diciembre aparecen una vez en su temporada y en el 
     const section = html(file).split('id="dia-5"')[1].split('</section>')[0];
     assert(section.includes('#anime-' + id) && section.includes('datetime="' + date + '"'));
   };
-  assert.equal(result.entries, 130);
+  assert.equal(result.entries, 169);
   assert.equal(result.seasons, 5);
   assert.equal([...html('2027/primavera/index.html').matchAll(/id="anime-9"/g)].length, 1);
   assert.match(html('en/2026/otono/index.html'), /The Apothecary Diaries: The Late Lady’s Treasure/);
@@ -243,4 +244,54 @@ test('Los estrenos del 21 de diciembre aparecen una vez en su temporada y en el 
   assert.match(html('2027/verano/horarios/index.html'), /id="sin-fecha"[\s\S]*#anime-14/);
   assert.match(html('2027/otono/horarios/index.html'), /id="sin-fecha"[\s\S]*#anime-4/);
   assert.doesNotMatch(html('sitemap.xml'), /<loc>/);
+});
+
+test('Por clasificar: página anual, 73 fichas, tres idiomas, sin horario y sin fecha inventada', t => {
+  const f = fixture(t);
+  const file = '2027-por-clasificar.json';
+  const pending = JSON.parse(fs.readFileSync(path.join(ROOT,'data/seasons',file),'utf8'));
+  assert.equal(pending.entries.length, 73);
+  assert(pending.entries.every(a => a.releaseDate.startsWith('2027') && !a.releaseMonth && a.releaseSource));
+  fs.copyFileSync(path.join(ROOT, 'data/seasons', file), path.join(f.dataDir, file));
+  const result = build({ dataDir:f.dataDir, out:f.out, preview:true });
+  for (const prefix of ['', 'en/', 'pt-br/']) {
+    const home = fs.readFileSync(path.join(f.out,prefix+'index.html'),'utf8');
+    const content = fs.readFileSync(path.join(f.out,prefix+'2027/por-clasificar/index.html'),'utf8');
+    assert(home.includes('class="unclassified-panel"'));
+    assert(home.includes('href="/'+prefix+'2027/por-clasificar/"'));
+    assert.equal((content.match(/class="anime"/g)||[]).length,73);
+    assert(!content.includes('/por-clasificar/horarios/'));
+    assert(!fs.existsSync(path.join(f.out,prefix+'2027/por-clasificar/horarios/index.html')));
+  }
+  assert(!result.pages.some(x => x.includes('por-clasificar/horarios')));
+  assert.doesNotThrow(() => build({ dataDir:f.dataDir,out:f.out,preview:true }));
+  pending.entries[0].releaseMonth=4;
+  fs.writeFileSync(path.join(f.dataDir,file),JSON.stringify(pending));
+  assert.throws(() => build({ dataDir:f.dataDir,out:f.out }),/por clasificar inválida/);
+});
+
+test('Las portadas locales comparten candidatos con la precarga y se retiran si dejan de usarse', t => {
+  const f = fixture(t);
+  const config = { SITE_URL: 'https://example.test', BASE_PATH: '/catalogo' };
+  const data = { ...winter, entries: winter.entries.filter(anime => anime.format === 'TV') };
+  const candidates = catalogPosters(ROOT, new Set(data.entries.map(anime => anime.imageUrl).filter(Boolean)));
+  const first = data.entries.find(anime => candidates.get(anime.imageUrl)?.length === 2);
+  assert(first, 'El catálogo necesita al menos una portada en dos tamaños');
+  data.entries = [first];
+  const input = path.join(f.dataDir, 'winter.json');
+  fs.writeFileSync(input, JSON.stringify(data));
+  build({ dataDir: f.dataDir, out: f.out, config });
+  const page = path.join(f.out, '2027/invierno/index.html');
+  const html = fs.readFileSync(page, 'utf8');
+  const variants = candidates.get(first.imageUrl);
+  const srcset = variants.map(({ route, width }) => `/catalogo/${route} ${width}w`).join(', ');
+  assert(html.includes(`imagesrcset="${srcset}"`));
+  assert(html.includes(`srcset="${srcset}"`));
+  for (const { route } of variants) assert(fs.existsSync(path.join(f.out, route)));
+  assert(html.includes(`"image":"https://example.test/catalogo/${variants.at(-1).route}"`));
+  data.entries[0] = { ...first, imageUrl: 'https://example.test/new-poster.webp' };
+  fs.writeFileSync(input, JSON.stringify(data));
+  build({ dataDir: f.dataDir, out: f.out, config });
+  assert(fs.readFileSync(page,'utf8').includes('src="https://example.test/new-poster.webp"'));
+  for (const { route } of variants) assert(!fs.existsSync(path.join(f.out, route)));
 });

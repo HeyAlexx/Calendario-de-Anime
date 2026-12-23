@@ -32,7 +32,9 @@ node scripts/serve.mjs --port 8000
 
 Abre [http://localhost:8000](http://localhost:8000). Cierra el servidor con `Ctrl+C`.
 
-Usa Node.js 22, indicado en `.node-version` (verificado con 22.22). El build genera **`dist/`** y el servidor local sirve esa carpeta. Como alternativa: `python -m http.server 8000 --directory dist`. El servidor Node es únicamente una herramienta de vista previa; no se despliega como backend. Las portadas remotas requieren conexión y cuentan con un reemplazo local.
+Usa Node.js 22, indicado en `.node-version` (verificado con 22.22). El build genera **`dist/`** y el servidor local sirve esa carpeta. Como alternativa: `python -m http.server 8000 --directory dist`. El servidor Node es únicamente una herramienta de vista previa.
+
+Al incorporar portadas, ejecuta `python scripts/prepare-posters.py` con Python y Pillow para generar las variantes WebP en `assets/posters/`. El catálogo conserva la URL de origen. El build usa las variantes disponibles y solo copia las de las fichas activas. La compilación usa Node y los archivos locales, sin descargar imágenes.
 
 ## Páginas y publicación
 

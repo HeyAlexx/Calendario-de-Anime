@@ -196,4 +196,10 @@ Segunda auditoría del build multilingüe. Se recorrieron las 30 páginas a 390 
 
 Se regeneró y analizó el sitemap XML. Contiene 21 URLs únicas, siete por idioma, todas con canonical propio y alternativas recíprocas en HTML. Quedan fuera las 404 y los horarios de Verano y Otoño sin fecha exacta. `robots.txt` anuncia el sitemap del dominio público. Open Graph declara los idiomas alternativos y la vista previa queda fuera del sitemap. [Guía de Google sobre versiones localizadas](https://developers.google.com/search/docs/specialty/international/localized-versions). [Protocolo Open Graph](https://ogp.me/).
 
+## Portadas WebP y revisión del catálogo 2027
+
+El build local de producción genera 33 URLs canónicas, 11 por idioma. Incluye «Por clasificar» en los tres idiomas y el horario de Verano 2027, que ya tiene fechas exactas. Las 404 y el horario de Otoño 2027 quedan fuera del XML. Las 33 respondieron HTTP 200 en el servidor de validación y tienen `hreflang` recíproco, títulos y descripciones únicos y JSON-LD válido. Las páginas del catálogo anual tienen descripciones propias y las portadas del JSON-LD apuntan a las variantes locales. [Documentación de Google sobre sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
+
+Se generaron 290 variantes WebP para 186 portadas. En Edge, a 390 px con CPU limitada y red móvil simulada, «Por clasificar» transfirió 236 KB en imágenes durante los primeros cinco segundos, frente a 3.484 KB antes. La auditoría Awwwards recorrió 36 páginas sin fallos. Su estimación con todas las portadas grandes sigue por encima de 3 MB en los catálogos más extensos. La vista previa mantiene `noindex` y un sitemap vacío. Los resultados son locales.
+
 La 404 incluye un WebP de 420 px y 29.458 bytes que se seleccionó a 390 px con DPR 1. En siete rutas representativas, el laboratorio móvil local dio LCP de 0,75 a 1,32 segundos y CLS 0. Red y CPU se limitaron y las portadas externas se bloquearon deliberadamente. La validación del sitio público y Search Console queda pendiente de aprobación y despliegue.

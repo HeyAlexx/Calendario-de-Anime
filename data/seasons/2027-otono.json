@@ -2,7 +2,7 @@
   "year": 2027,
   "season": "autumn",
   "collecting": true,
-  "lastModified": "2026-12-21",
+  "lastModified": "2026-12-22",
   "entries": [
     {
       "title": "Sōsō no Furīren Dai 3-ki: Ōgonkyō-hen",
@@ -51,6 +51,47 @@
       "synopsis": "En Mikado, la organización Border protege a la ciudad de invasores de otra dimensión. Osamu Mikumo conoce a Yūma Kuga, un estudiante recién llegado que lleva un arma reservada a los miembros de Border. El reinicio adapta el manga desde el primer capítulo.",
       "synopsisScope": "entrega",
       "synopsisSource": "https://prtimes.com/main/html/rd/p/000000372.000059287.html"
+    },
+    {
+      "proposalId": 32,
+      "title": "Jujutsu Kaisen Season 4: The Culling Game Part 2",
+      "format": "TV",
+      "releaseDate": "Octubre de 2027 · día por confirmar",
+      "releaseSource": "https://jujutsukaisen.jp/en/news/20261219_01.php",
+      "releaseMonth": 10,
+      "releaseNote": "Octubre 2027",
+      "sourceOrder": 5
+    },
+    {
+      "proposalId": 33,
+      "imageUrl": "https://en.cloverworks.co.jp/wp/wp-content/uploads/2026/11/spy-family4_teaserv.jpg",
+      "title": "SPY x FAMILY Season 4",
+      "format": "TV",
+      "releaseDate": "Octubre de 2027 · día por confirmar",
+      "releaseSource": "https://en.cloverworks.co.jp/works/spy-family4/",
+      "releaseMonth": 10,
+      "releaseNote": "Octubre 2027",
+      "sourceOrder": 6
+    },
+    {
+      "proposalId": 34,
+      "imageUrl": "https://witchwatch-anime.com/wp/wp-content/themes/witchwatch-main/_assets/images/top/fv/webp/kv_003.webp",
+      "title": "Witch Watch Season 2",
+      "format": "TV",
+      "releaseDate": "Octubre de 2027 · día por confirmar",
+      "releaseSource": "https://www.crunchyroll.com/news/latest/2026/12/20/witch-watch-season-2-anime-october-2027-premiere-teaser-trailer",
+      "releaseMonth": 10,
+      "releaseNote": "Octubre 2027",
+      "sourceOrder": 7
+    },
+    {
+      "proposalId": 35,
+      "title": "Esper Mami (nuevo anime)",
+      "format": "TV",
+      "releaseDate": "Otoño de 2027 · mes y día por confirmar",
+      "releaseSource": "https://japan-programcatalog.com/en/news/2107",
+      "releaseNote": "Otoño 2027",
+      "sourceOrder": 8
     }
   ]
 }

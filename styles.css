@@ -259,7 +259,7 @@ html:not([data-page-loading]) .schedule-cover-frame:not(:has(> img:not([hidden])
 html[data-page-loading] {
   --skeleton-ink: var(--line);
 }
-html[data-page-loading] :is(.site-identity, .masthead button, .schedule-cover-frame img, .anime .cover img, .footer-brand) {
+html[data-page-loading] :is(.site-identity, .masthead button, .footer-brand) {
   visibility: hidden;
 }
 html[data-page-loading] :is(.masthead, .site-footer .footer-brand, .schedule-cover-frame) {
@@ -736,3 +736,16 @@ html:not([lang="es"]) .error-actions { grid-column: 1 / -1; }
   .masthead:has(.language-picker) { flex-wrap: wrap; }
   .masthead:has(.language-picker) .catalog-search:not([hidden]) { order: 1; flex-basis: 100%; }
 }
+
+/* Sección anual independiente: no se muestra horario semanal sin temporada. */
+.year-layout.has-unclassified { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(16px, 4vw, 80px); align-items: stretch; }
+.year-layout.has-unclassified .season-list { max-width: none; }
+.unclassified-panel { min-width: 0; margin: 16px 0 32px; display: flex; }
+.unclassified-link { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: 1.25rem; padding: clamp(18px, 3vw, 30px); border: 1px solid var(--line); border-top: 3px solid var(--brand); border-radius: 12px; background: var(--paper); color: var(--ink); text-decoration: none; }
+.unclassified-link h3 { margin: 0; font-size: clamp(1.2rem, 2.6vw, 1.8rem); }
+.unclassified-link p { margin: .5rem 0 0; color: var(--secondary); }
+.unclassified-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; color: var(--secondary); font-size: .9rem; }
+.unclassified-bottom strong { color: var(--accent); }
+.unclassified-link:is(:hover, :focus-visible) { background: var(--raised); }
+.unclassified-link:active { background: var(--selection); }
+@media (max-width: 800px) { .year-layout.has-unclassified { grid-template-columns: 1fr; gap: 0; } .year-layout.has-unclassified .season-list { margin-bottom: 8px; } .unclassified-panel { margin-top: 8px; } }

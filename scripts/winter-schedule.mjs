@@ -32,19 +32,19 @@ function dayCover(items) {
   return items.find(({ anime }) => anime.imageUrl)?.anime.imageUrl;
 }
 
-export function weeklyNavigation(groups, target, asset, escapeHTML, t) {
+export function weeklyNavigation(groups, target, asset, image, t) {
   const shortDays = t.shortDays.split('|');
   const links = t.days.split('|').map((day, index) => {
     const cover = dayCover(groups[index]);
     return `<a href="${target}#dia-${index + 1}" aria-label="${day}">
       <span class="week-day-full">${day}</span><span class="week-day-short" aria-hidden="true">${shortDays[index]}</span>
-      <span class="week-preview" aria-hidden="true">${cover ? `<img src="${escapeHTML(cover)}" alt="" width="48" height="66" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback="${asset('assets/portada-no-disponible.svg')}">` : ''}</span>
+      <span class="week-preview" aria-hidden="true">${cover ? `<img ${image(cover)} alt="" width="48" height="66" loading="lazy" fetchpriority="low" decoding="async" referrerpolicy="no-referrer" data-fallback="${asset('assets/portada-no-disponible.svg')}">` : ''}</span>
     </a>`;
   }).join('');
   return `<nav class="categories wrap schedule-nav${target ? ' catalog-week' : ''}" aria-label="${t.daysNav}">${links}<a class="week-pending" href="${target}#sin-fecha">${t.pending}</a></nav>`;
 }
 
-export function seasonSchedule({ groups, pending, outside, hasDates }, seasonName, route, href, asset, escapeHTML, t, locale) {
+export function seasonSchedule({ groups, pending, outside, hasDates }, seasonName, route, href, asset, image, escapeHTML, t, locale) {
   const days = t.days.split('|');
   const dateLabel = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', timeZone: 'UTC' });
   const formatDate = date => `<time datetime="${date.toISOString().slice(0, 10)}">${dateLabel.format(date)}</time>`;
@@ -54,14 +54,14 @@ export function seasonSchedule({ groups, pending, outside, hasDates }, seasonNam
   const sections = groups.map((items, index) => {
     const cover = dayCover(items);
     return `<section class="schedule-day" id="dia-${index + 1}" tabindex="-1" aria-labelledby="titulo-dia-${index + 1}">
-      <div class="schedule-cover-frame" aria-hidden="true">${cover ? `<img class="schedule-cover" src="${escapeHTML(cover)}" alt="" width="480" height="200" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async" referrerpolicy="no-referrer" data-fallback="${asset('assets/portada-no-disponible.svg')}">` : ''}</div>
+      <div class="schedule-cover-frame" aria-hidden="true">${cover ? `<img class="schedule-cover" ${image(cover, '(max-width: 760px) calc(100vw - 32px), 350px')} alt="" width="480" height="200" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async" referrerpolicy="no-referrer" data-fallback="${asset('assets/portada-no-disponible.svg')}">` : ''}</div>
       <div class="schedule-heading"><h2 id="titulo-dia-${index + 1}">${days[index]}</h2><span class="schedule-count">${items.length} ${items.length === 1 ? t.premiere : t.premieres}</span></div>
       ${items.length ? `<ul>${items.map(rowHTML).join('')}</ul>` : `<p>${t.noPremieres}</p>`}
     </section>`;
   }).join('');
   return `<nav class="breadcrumbs wrap schedule-breadcrumbs" aria-label="${t.breadcrumbs}"><a href="${href('')}">${t.seasons}</a><span aria-hidden="true">/</span><a href="${href(route)}">${seasonName}</a><span aria-hidden="true">/</span><span aria-current="page">${t.scheduleNav}</span></nav>
   <div class="intro wrap schedule-intro"><div><p class="intro-label">${seasonName}</p><h1>${t.schedule}</h1></div></div>
-  ${hasDates ? weeklyNavigation(groups, '', asset, escapeHTML, t) : ''}
+  ${hasDates ? weeklyNavigation(groups, '', asset, image, t) : ''}
   <main id="catalogo" class="wrap schedule" tabindex="-1">
     ${hasDates ? `<p class="schedule-note">${format(t.scheduleNote, { season: seasonName })}</p>` : ''}
     ${hasDates ? `<div class="schedule-grid">${sections}</div>` : `<p class="schedule-note">${t.scheduleCollecting}</p>`}

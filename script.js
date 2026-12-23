@@ -1,4 +1,5 @@
 const ui = JSON.parse(document.querySelector('#ui-language').textContent);
+delete document.documentElement.dataset.pageLoading;
 const renderMessage = (pattern, values) => pattern.replace(/\{(\w+)\}/g, (_, key) => values[key]);
 const languagePicker = document.querySelector('[data-language-picker]');
 const languageLinks = [...languagePicker.querySelectorAll('[hreflang]')];
@@ -128,6 +129,8 @@ for (const image of document.querySelectorAll('img[data-fallback]')) {
     if (image.dataset.failed) return;
     image.dataset.failed = 'true';
     if (!image.alt) { image.hidden = true; return; }
+    image.removeAttribute('srcset');
+    image.removeAttribute('sizes');
     image.src = image.dataset.fallback;
     image.alt = renderMessage(ui.coverMissing, { title: image.closest('article').querySelector('h3').textContent });
   };
@@ -139,8 +142,6 @@ for (const image of document.querySelectorAll('img[data-fallback]')) {
   image.addEventListener('error', fallback, { once: true });
   if (image.complete && !image.naturalWidth) fallback();
 }
-
-delete document.documentElement.dataset.pageLoading;
 
 const assetBase = document.body.dataset.assetsBase || '';
 function loadAmbientScript(file) {

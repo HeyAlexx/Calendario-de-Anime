@@ -2,7 +2,7 @@
   "year": 2027,
   "season": "spring",
   "collecting": true,
-  "lastModified": "2026-12-21",
+  "lastModified": "2026-12-22",
   "entries": [
     {
       "title": "Kōdo Giasu: Hoshi Oi no Asuparu II",
@@ -78,8 +78,8 @@
       "title": "Kagurabachi",
       "format": "TV",
       "studio": "Cypic",
-      "releaseDate": "Abril de 2027 · día por confirmar",
-      "releaseSource": "https://anime.kagurabachi.jp/news/official-site-open/",
+      "releaseDate": "3 de abril de 2027",
+      "releaseSource": "https://anime.kagurabachi.jp/en/",
       "sourceOrder": 8,
       "titleJa": "カグラバチ",
       "releaseMonth": 4
@@ -151,8 +151,8 @@
       "title": "Yōchien Wars",
       "format": "TV",
       "studio": "Sunrise y FelixFilm",
-      "releaseDate": "Abril de 2027 · día por confirmar",
-      "releaseSource": "https://www.youchienwars.com/news/detail.php?id=29357",
+      "releaseDate": "10 de abril de 2027",
+      "releaseSource": "https://www.crunchyroll.com/es-es/news/latest/2026/12/18/kindergarten-wars-anime-estreno-abril-2027",
       "sourceOrder": 14,
       "titleAlt": "Kindergarten Wars",
       "titleJa": "幼稚園WARS",
@@ -491,6 +491,114 @@
       "titleJa": "陰の実力者になりたくて！ 残響編",
       "releaseMonth": 5,
       "imageUrl": "https://shadow-garden.jp/assets/img/common/visual/movie_visual_m1.jpg"
+    },
+    {
+      "proposalId": 20,
+      "imageUrl": "https://static.animecorner.me/2026/07/1783119127-066078bead99977356958d57aa7631f9.jpg",
+      "title": "Aoashi Season 2 Part 2",
+      "format": "TV",
+      "releaseDate": "Abril de 2027 · día por confirmar",
+      "releaseSource": "https://www.crunchyroll.com/news/latest/2026/12/20/aoashi-season-2-part-2-anime-april-2027",
+      "releaseMonth": 4,
+      "releaseNote": "Abril 2027",
+      "sourceOrder": 44
+    },
+    {
+      "proposalId": 21,
+      "imageUrl": "https://static.animecorner.me/2026/07/1783419194-915f46e23aced7b6201c985125d6b12f.jpg",
+      "title": "Seven Sleeping Beauties (7-nin no Nemuri Hime)",
+      "format": "TV",
+      "releaseDate": "Abril de 2027 · día por confirmar",
+      "releaseSource": "https://www.crunchyroll.com/news/latest/2026/12/18/seven-sleeping-beauties-anime-april-2027-release-date-teaser-trailer-visual",
+      "releaseMonth": 4,
+      "releaseNote": "Abril 2027",
+      "sourceOrder": 45
+    },
+    {
+      "proposalId": 22,
+      "imageUrl": "https://animetv-jp.net/wp-content/uploads/2026/09/HRbAxYQbMAAC07I-724x1024.jpeg",
+      "title": "Shin KochiKame: Tokyo Beat Cops",
+      "format": "TV",
+      "releaseDate": "Abril de 2027 · día por confirmar",
+      "releaseSource": "https://www.crunchyroll.com/news/latest/2026/12/19/new-kochikame-anime-april-2027-premiere-ali-opening-theme-song",
+      "releaseMonth": 4,
+      "releaseNote": "Abril 2027",
+      "sourceOrder": 46
+    },
+    {
+      "proposalId": 23,
+      "imageUrl": "https://i0.wp.com/anitrendz.net/news/wp-content/uploads/2026/12/Oshi-no-Ichizu-sugiru-Shuchaku-o-Watashi-wa-mada-Shiranai-key-visual.jpg?resize=696%2C984&ssl=1",
+      "title": "My Bias Is Obsessed with Me (OshiMada)",
+      "format": "TV",
+      "releaseDate": "Abril de 2027 · día por confirmar",
+      "releaseSource": "https://www.animetrending.com/news/2026/12/22/oshimada-anime-set-for-april-2027-debut",
+      "releaseMonth": 4,
+      "releaseNote": "Abril 2027",
+      "sourceOrder": 47
+    },
+    {
+      "proposalId": 24,
+      "imageUrl": "https://the-vermilion-mask.com/en/data/images/news/lgngepllg0jvap1mtf0levah80qpwg.jpg",
+      "title": "The Vermilion Mask, cour 2",
+      "format": "TV",
+      "releaseDate": "Abril de 2027 · día por confirmar",
+      "releaseSource": "https://www.crunchyroll.com/id/news/latest/2026/10/8/the-vermilion-mask-anime-confirms-cour-2-broadcast-in-april-2027",
+      "releaseMonth": 4,
+      "releaseNote": "Abril 2027",
+      "sourceOrder": 48
+    },
+    {
+      "proposalId": 25,
+      "imageUrl": "https://i0.wp.com/anitrendz.net/news/wp-content/uploads/2026/12/tougen-anki-nikko-kegon-falls-arc-climax-visual.jpeg?resize=350%2C494&ssl=1",
+      "title": "Tougen Anki: Nikko Kegon Falls Arc Part 2",
+      "format": "TV",
+      "releaseDate": "Abril de 2027 · día por confirmar",
+      "releaseSource": "https://www.animetrending.com/news/2026/12/19/tougen-anki-nikko-kegon-falls-arc-unveils-climax-visual-premieres-2nd-cour-in-april-2027",
+      "releaseMonth": 4,
+      "releaseNote": "Abril 2027",
+      "sourceOrder": 49
+    },
+    {
+      "proposalId": 26,
+      "imageUrl": "https://haikyu.jp/c/themes/h/assets/img/common/visual_movie5_sp.jpg",
+      "title": "Haikyu!! The Movie: VS The Little Giant",
+      "format": "MOVIE",
+      "releaseDate": "4 de junio de 2027",
+      "releaseSource": "https://haikyu.jp/movie/",
+      "releaseMonth": 6,
+      "releaseNote": "2027-06-04 Japón",
+      "sourceOrder": 50
+    },
+    {
+      "proposalId": 27,
+      "imageUrl": "https://i.ytimg.com/vi/13wjnh_3gx8/hqdefault.jpg",
+      "title": "STEEL BALL RUN: JoJo’s Bizarre Adventure 4th–6th STAGE",
+      "format": "SPECIAL",
+      "releaseDate": "25 de junio de 2027 · Netflix",
+      "releaseSource": "https://about.netflix.com/en/news/steel-ball-run-jojos-bizarre-adventure-4th-6th-stage-12-episodes-coming-2027-6-25",
+      "releaseMonth": 6,
+      "releaseNote": "2027-06-25 Netflix (12 episodios semanales)",
+      "sourceOrder": 51
+    },
+    {
+      "proposalId": 28,
+      "title": "Kuruhi mo Neko Me~waku (Yuriko in Cat’s Planet)",
+      "format": "TV",
+      "releaseDate": "Primavera de 2027 · mes y día por confirmar",
+      "releaseSource": "https://www.anitrendz.com/news/2026/12/02/kuruhi-mo-neko-mewaku-manga-gets-anime-in-spring-2027",
+      "releaseNote": "Primavera 2027",
+      "sourceOrder": 52
+    },
+    {
+      "proposalId": 29,
+      "imageUrl": "https://static.animecorner.me/2026/12/1797936293-619d818d378986161cf073ad977252a2.jpeg",
+      "title": "THE CROW (Chu Wu)",
+      "format": "SPECIAL",
+      "releaseDate": "Primavera de 2027 (doblaje japonés simultáneo) · mes y día por confirmar",
+      "releaseSource": "https://www.crunchyroll.com/news/latest/2026/12/22/the-crow-donghua-japanese-dub-cast-spring-2027-release-date",
+      "releaseNote": "Primavera 2027 (doblaje japonés simultáneo)",
+      "origin": "donghua",
+      "sourceOrder": 53
     }
   ]
 }

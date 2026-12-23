@@ -3,13 +3,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LOCALES, language, format, localizeEntry, releaseLabel, editionLabel } from './locales.mjs';
 import { groupedPremieres, weeklyNavigation, seasonSchedule } from './winter-schedule.mjs';
+import { catalogPosters, posterPath } from './posters.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const SEASONS = {
   winter: { slug: 'invierno', name: 'Invierno', months: 'Enero · Febrero · Marzo' },
   spring: { slug: 'primavera', name: 'Primavera', months: 'Abril · Mayo · Junio' },
   summer: { slug: 'verano', name: 'Verano', months: 'Julio · Agosto · Septiembre' },
-  autumn: { slug: 'otono', name: 'Otoño', months: 'Octubre · Noviembre · Diciembre' }
+  autumn: { slug: 'otono', name: 'Otoño', months: 'Octubre · Noviembre · Diciembre' },
+  unclassified: { slug: 'por-clasificar', name: 'Por clasificar', months: '' }
 };
 export const CATEGORIES = [
   { format: 'TV', id: 'series', name: 'Series de televisión' },
@@ -18,6 +20,7 @@ export const CATEGORIES = [
   { format: 'SPECIAL', id: 'especiales', name: 'OVAs, ONAs y especiales' }
 ];
 const SITE_NAME = 'Anime Calendar by Code Alex';
+const POSTER_SIZES = '(max-width: 640px) calc((100vw - 42px) / 2), (max-width: 720px) calc((100vw - 32px) * .4), (max-width: 1100px) calc((100vw - 80px) * .46), min(326px, calc((100vw - 104px) * .23))';
 const PUBLIC_FILES = [
   'styles.css', 'script.js', 'seasonal-background.js', 'seasonal-controls.js',
   'assets/portada-no-disponible.svg', 'assets/portada-no-disponible.webp',
@@ -57,6 +60,7 @@ function validateSeason(data, file) {
     } else if (typeof anime.synopsis !== 'string' || !anime.synopsis.trim() || !['serie', 'entrega', 'avance'].includes(anime.synopsisScope)) {
       throw new Error(`Sinopsis o alcance inválido: ${anime.title}`);
     }
+    if (data.season === 'unclassified' && (anime.releaseMonth !== undefined || !anime.releaseSource || !anime.releaseDate || !anime.releaseDate.startsWith(String(data.year)))) throw new Error(`Ficha por clasificar inválida: ${anime.title}`);
     if (anime.releaseMonth !== undefined) {
       const firstMonth = Object.keys(SEASONS).indexOf(data.season) * 3 + 1;
       if (!Number.isInteger(anime.releaseMonth) || anime.releaseMonth < firstMonth || anime.releaseMonth > firstMonth + 2) throw new Error(`Mes fuera de la temporada: ${anime.title}`);
@@ -77,7 +81,7 @@ export function loadSeasons(directory) {
   return items.sort((a, b) => b.year - a.year || Object.keys(SEASONS).indexOf(b.season) - Object.keys(SEASONS).indexOf(a.season));
 }
 
-function card(anime, isFirst, asset, t, locale, data) {
+function card(anime, isFirst, asset, image, t, locale, data) {
   const edition = editionLabel(anime.edition, locale);
   const fallback = asset('assets/portada-no-disponible.webp');
   const coverAlt = format(anime.imageUrl ? t.cover : t.coverMissing, { title: anime.displayTitle });
@@ -86,7 +90,7 @@ function card(anime, isFirst, asset, t, locale, data) {
     return `<p class="alternate"${lang ? ` lang="${lang}"` : ''}>${escapeHTML(title)}</p>`;
   }).join('');
   return `<article class="anime" id="anime-${anime.sourceOrder}" data-source-order="${anime.sourceOrder}" data-original-title="${escapeHTML(anime.title)}">
-    <div class="cover"><img class="poster" alt="${escapeHTML(coverAlt)}" width="250" height="360" loading="${isFirst ? 'eager' : 'lazy'}"${isFirst ? ' fetchpriority="high"' : ''} decoding="async" referrerpolicy="no-referrer" src="${escapeHTML(anime.imageUrl || fallback)}" data-fallback="${fallback}">${anime.sourceType ? `<span class="source-label">${escapeHTML(Object.hasOwn(t, anime.sourceType) ? t[anime.sourceType] : anime.sourceType)}</span>` : ''}</div>
+    <div class="cover"><img class="poster" alt="${escapeHTML(coverAlt)}" width="250" height="360" loading="${isFirst ? 'eager' : 'lazy'}"${isFirst ? ' fetchpriority="high"' : ''} decoding="async" referrerpolicy="no-referrer" ${image(anime.imageUrl, POSTER_SIZES)} data-fallback="${fallback}">${anime.sourceType ? `<span class="source-label">${escapeHTML(Object.hasOwn(t, anime.sourceType) ? t[anime.sourceType] : anime.sourceType)}</span>` : ''}</div>
     <div class="card-content"><div class="card-heading"><h3>${escapeHTML(anime.displayTitle)}</h3>${alternateTitles}<p class="studio">${escapeHTML(anime.studio || t.studioUnknown)}</p></div>
     ${anime.displaySynopsis ? `<div class="synopsis-block"><p class="synopsis" id="synopsis-${anime.sourceOrder}"${anime.synopsisLanguage !== locale ? ' lang="es"' : ''}>${escapeHTML(anime.displaySynopsis)}</p><button class="read-more" type="button" hidden aria-expanded="false" aria-controls="synopsis-${anime.sourceOrder}" aria-label="${escapeHTML(format(t.readAbout, { action: t.readMore, title: anime.displayTitle }))}">${t.readMore}</button></div>` : ''}
     <div class="card-foot">${edition ? `<p class="edition">${escapeHTML(edition)}</p>` : ''}<p class="release">${escapeHTML(releaseLabel(anime, data, locale, t))}</p>${anime.releaseSource ? `<a class="release-source" href="${escapeHTML(anime.releaseSource)}">${t.official}</a>` : ''}</div></div>
@@ -107,27 +111,28 @@ export function animeSchema(anime, canonical) {
   return entity;
 }
 
-function seasonContent(data, href, asset, scheduleLink, firstEntry, premieres, t, locale) {
+function seasonContent(data, href, asset, image, scheduleLink, firstEntry, premieres, t, locale) {
   const name = t[data.season];
   const firstMonth = Object.keys(SEASONS).indexOf(data.season) * 3;
-  const months = t.months.split('|').slice(firstMonth, firstMonth + 3).join(' · ');
+  const months = data.season === 'unclassified' ? t.unclassifiedDescription : t.months.split('|').slice(firstMonth, firstMonth + 3).join(' · ');
   if (!data.entries.length) return `<main id="catalogo" class="wrap season-collecting" tabindex="-1"><h1>${name} ${data.year}</h1><div>${t.collecting}</div><a href="${href('')}">${t.viewSeasons}</a></main>`;
   const categories = data.collecting ? CATEGORIES.filter(c => data.entries.some(a => a.format === c.format)) : CATEGORIES;
   const nav = categories.map(c => `<a href="#${c.id}">${icon(c.id)}${t[c.format]} <span>${data.entries.filter(a => a.format === c.format).length}</span></a>`).join('\n');
   const sections = categories.map(c => {
     const entries = data.entries.filter(a => a.format === c.format);
-    return `<section class="catalog-section" id="${c.id}" aria-labelledby="${c.id}-title"><div class="section-heading"><h2 id="${c.id}-title">${icon(c.id)}${t[c.format]}</h2><span class="section-count">${entries.length}</span></div>${c.note ? `<p class="section-note">${t.filmNote}</p>` : ''}<div class="grid">${entries.map(anime => card(anime, anime === firstEntry, asset, t, locale, data)).join('\n')}</div></section>`;
+    return `<section class="catalog-section" id="${c.id}" aria-labelledby="${c.id}-title"><div class="section-heading"><h2 id="${c.id}-title">${icon(c.id)}${t[c.format]}</h2><span class="section-count">${entries.length}</span></div>${c.note ? `<p class="section-note">${t.filmNote}</p>` : ''}<div class="grid">${entries.map(anime => card(anime, anime === firstEntry, asset, image, t, locale, data)).join('\n')}</div></section>`;
   }).join('\n');
   return `<nav class="breadcrumbs wrap" aria-label="${t.breadcrumbs}"><a href="${href('')}">${t.seasons}</a><span aria-hidden="true">/</span><span>${data.year}</span><span aria-hidden="true">/</span><span aria-current="page">${name}</span></nav>
-  <div class="intro wrap"><div><h1><span class="intro-label">${t.releaseTitle}</span> ${name} ${data.year}</h1><p class="months">${months}</p></div><p class="intro-summary"><strong>${data.entries.length} ${data.entries.length === 1 ? t.premiere : t.premieres}</strong>${t.catalogIntro}</p></div>
-  ${scheduleLink && premieres.hasDates ? `<h2 class="wrap catalog-week-title"><a href="${scheduleLink}">${t.schedule}</a></h2>${weeklyNavigation(premieres.groups, scheduleLink, asset, escapeHTML, t)}` : ''}
+  <div class="intro wrap"><div><h1><span class="intro-label">${t.releaseTitle}</span> ${name} ${data.year}</h1><p class="months">${months}</p></div><p class="intro-summary"><strong>${data.entries.length} ${data.entries.length === 1 ? t.premiere : t.premieres}</strong>${data.season === 'unclassified' ? '' : t.catalogIntro}</p></div>
+  ${scheduleLink && premieres.hasDates ? `<h2 class="wrap catalog-week-title"><a href="${scheduleLink}">${t.schedule}</a></h2>${weeklyNavigation(premieres.groups, scheduleLink, asset, image, t)}` : ''}
   <nav class="categories wrap catalog-categories" aria-label="${t.categories}">${scheduleLink ? `<a class="catalog-schedule-link" href="${scheduleLink}">${icon('series')}${t.scheduleNav}</a>` : ''}${nav}</nav><main id="catalogo" class="wrap" tabindex="-1"><p class="catalog-search-status" role="status" hidden></p><div id="sections">${sections}</div></main>`;
 }
 
 function indexContent(seasons, href, t) {
   const years = [...new Set(seasons.map(s => s.year))];
   const groups = years.map(year => {
-    const cards = seasons.filter(data => data.year === year).map(data => {
+    const pending = seasons.find(data => data.year === year && data.season === 'unclassified');
+    const cards = seasons.filter(data => data.year === year && data.season !== 'unclassified').map(data => {
       const season = SEASONS[data.season];
       const name = `${t[data.season]} ${year}`;
       const firstMonth = Object.keys(SEASONS).indexOf(data.season) * 3;
@@ -140,7 +145,8 @@ function indexContent(seasons, href, t) {
         <a class="season-schedule-link" href="${href(`${route}horarios/`)}" aria-label="${format(t.scheduleFor, { season: name })}">${t.schedule}</a>
       </li>`;
     }).join('');
-    return `<section aria-labelledby="year-${year}"><h2 id="year-${year}">${year}</h2><ul class="season-list">${cards}</ul></section>`;
+    const aside = pending ? `<aside class="unclassified-panel" aria-labelledby="unclassified-${year}"><a class="unclassified-link" href="${href(`${year}/por-clasificar/`)}"><div><h3 id="unclassified-${year}">${t.unclassified}</h3><p>${t.unclassifiedDescription}</p></div><div class="unclassified-bottom"><span>${pending.entries.length} ${pending.entries.length === 1 ? t.premiere : t.premieres}</span><strong>${t.unclassifiedView} <span aria-hidden="true">→</span></strong></div></a></aside>` : '';
+    return `<section aria-labelledby="year-${year}"><h2 id="year-${year}">${year}</h2><div class="year-layout${pending ? ' has-unclassified' : ''}"><ul class="season-list">${cards}</ul>${aside}</div></section>`;
   }).join('');
   return `<div class="intro wrap"><div><h1>${t.directory}</h1><p class="months">${t.directoryIntro}</p></div></div><main id="catalogo" class="wrap season-directory" tabindex="-1">${groups}</main>`;
 }
@@ -152,7 +158,7 @@ function breadcrumbs(entries) {
   };
 }
 
-function head({ title, description, canonical, schema, asset, siteOrigin, heroImage, t, og, alternates, noindex = false }) {
+function head({ title, description, canonical, schema, asset, siteOrigin, heroImage, image, t, og, alternates, noindex = false }) {
   const social = `${siteOrigin || ''}${asset('assets/brand/social-preview.jpg')}`;
   const socialLocales = alternates ? LOCALES.filter(locale => locale.og !== og).map(locale => `<meta property="og:locale:alternate" content="${locale.og}">`).join('') : '';
   return `<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -163,7 +169,7 @@ function head({ title, description, canonical, schema, asset, siteOrigin, heroIm
   <meta property="og:type" content="website"><meta property="og:locale" content="${og}"><meta property="og:site_name" content="${SITE_NAME}"><meta property="og:title" content="${escapeHTML(title)}"><meta property="og:description" content="${escapeHTML(description)}"><meta property="og:image" content="${escapeHTML(social)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="${escapeHTML(t.socialAlt)}">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escapeHTML(title)}"><meta name="twitter:description" content="${escapeHTML(description)}"><meta name="twitter:image" content="${escapeHTML(social)}"><meta name="twitter:image:alt" content="Anime Calendar by Code Alex">
   <script>let savedTheme;try{savedTheme=localStorage.getItem('anime-theme')}catch{}document.documentElement.dataset.theme=savedTheme==='dark'||savedTheme==='light'?savedTheme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');</script>
-  ${heroImage ? `<link rel="preconnect" href="${escapeHTML(new URL(heroImage).origin)}"><link rel="preload" as="image" href="${escapeHTML(heroImage)}" fetchpriority="high" referrerpolicy="no-referrer">` : ''}
+  ${heroImage ? `<link rel="preload" as="image" ${image(heroImage, POSTER_SIZES, true)} fetchpriority="high" referrerpolicy="no-referrer">` : ''}
   <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.dataset.pageLoading="";setTimeout(()=>delete document.documentElement.dataset.pageLoading,750)}</script>
   <link rel="stylesheet" href="${asset('styles.css')}">
   <link rel="icon" href="${asset('assets/brand/favicon.ico')}" sizes="any">
@@ -180,11 +186,24 @@ export function build({ root = ROOT, out = path.join(root, 'dist'), dataDir = pa
   const rootURL = route => `${settings.BASE_PATH}/${route}`;
   const publicURL = route => settings.SITE_URL ? `${settings.SITE_URL}${rootURL(route)}` : '';
   const asset = route => escapeHTML(rootURL(route));
+  const posterUrls = new Set(seasons.flatMap(season => season.entries.map(anime => anime.imageUrl).filter(Boolean)));
+  const posters = catalogPosters(root, posterUrls);
+  const media = [...posters.values()].flat().map(variant => variant.route);
+  const publicFiles = [...PUBLIC_FILES, ...media];
+  const image = (url, sizes, preload = false) => {
+    const variants = posters.get(url) || [];
+    const source = variants.length ? asset(variants[0].route) : url ? escapeHTML(url) : asset('assets/portada-no-disponible.webp');
+    if (!sizes || variants.length < 2) return `${preload ? 'href' : 'src'}="${source}"`;
+    const srcset = variants.map(({ route, width }) => `${asset(route)} ${width}w`).join(', ');
+    // Responsive preload and img use the same selection to avoid a second transfer.
+    return preload ? `imagesrcset="${srcset}" imagesizes="${sizes}"` : `src="${source}" srcset="${srcset}" sizes="${sizes}"`;
+  };
   const template = fs.readFileSync(path.join(root, 'templates/layout.html'), 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
   const translationFile = path.join(root, 'data/localization.json');
   const translations = fs.existsSync(translationFile) ? readJSON(translationFile) : {};
   const pages = [];
   const seasonOrder = Object.keys(SEASONS);
+  const defaultSeason = seasons.find(s => s.season !== 'unclassified') || seasons[0];
   const indexSeasons = [...seasons].sort((a, b) => b.year - a.year || seasonOrder.indexOf(a.season) - seasonOrder.indexOf(b.season));
 
   for (const [index, locale] of LOCALES.entries()) {
@@ -204,7 +223,7 @@ export function build({ root = ROOT, out = path.join(root, 'dist'), dataDir = pa
         : '';
       return template
         .replace(/\{\{TEXT:(\w+)\}\}/g, (_, key) => escapeHTML(t[key]))
-        .replace('{{HEAD}}', () => head({ ...metadata, noindex: preview || metadata.noindex, asset, siteOrigin: settings.SITE_URL, t, og: locale.og, alternates }))
+        .replace('{{HEAD}}', () => head({ ...metadata, noindex: preview || metadata.noindex, asset, image, siteOrigin: settings.SITE_URL, t, og: locale.og, alternates }))
         .replace('{{CONTENT}}', () => content).replace('{{SEASON}}', season)
         .replace('{{LANG}}', locale.id).replace('{{HOME}}', escapeHTML(href('')))
         .replace('{{CATALOG_SEARCH}}', search).replace('{{LANGUAGE_PICKER}}', picker)
@@ -218,12 +237,19 @@ export function build({ root = ROOT, out = path.join(root, 'dist'), dataDir = pa
       const catalogTitle = format(t.catalogTitle, { season: seasonName });
       const catalogEntries = CATEGORIES.flatMap(category => data.entries.filter(anime => anime.format === category.format));
       const firstEntry = catalogEntries[0];
-      const schema = { '@context': 'https://schema.org', '@graph': [website, { '@type': 'CollectionPage', name: catalogTitle, inLanguage: locale.id, ...(canonical ? { url: canonical } : {}), mainEntity: { '@type': 'ItemList', numberOfItems: data.entries.length, itemListElement: catalogEntries.map((anime, index) => ({ '@type': 'ListItem', position: index + 1, item: animeSchema(anime, canonical) })) } }] };
+      const schema = { '@context': 'https://schema.org', '@graph': [website, { '@type': 'CollectionPage', name: catalogTitle, inLanguage: locale.id, ...(canonical ? { url: canonical } : {}), mainEntity: { '@type': 'ItemList', numberOfItems: data.entries.length, itemListElement: catalogEntries.map((anime, index) => {
+        const poster = posters.get(anime.imageUrl)?.at(-1);
+        const imageUrl = (poster && publicURL(poster.route)) || anime.imageUrl;
+        return { '@type': 'ListItem', position: index + 1, item: animeSchema({ ...anime, imageUrl }, canonical) };
+      }) } }] };
       const seasonTrail = [[t.seasons, absolute('')], [seasonName, canonical]];
       if (canonical) schema['@graph'].push(breadcrumbs(seasonTrail));
       const scheduleRoute = `${route}horarios/`;
-      const premieres = groupedPremieres(data, Object.keys(SEASONS).indexOf(data.season) * 3);
-      pages.push({ file: `${locale.path}${route}index.html`, route: data.entries.length ? locale.path + route : undefined, lastModified: data.lastModified, html: wrap(seasonContent(data, href, asset, href(scheduleRoute), firstEntry, premieres, t, locale.id), { title: `${catalogTitle} | Anime Calendar`, description: format(t.catalogDescription, { season: seasonName }), canonical, schema, heroImage: firstEntry?.imageUrl, catalogSearch: data.entries.length > 0, noindex: !data.entries.length }, data.season, route) });
+      const isUnclassified = data.season === 'unclassified';
+      const premieres = isUnclassified ? { hasDates: false, groups: [] } : groupedPremieres(data, Object.keys(SEASONS).indexOf(data.season) * 3);
+      const catalogDescription = format(isUnclassified ? t.unclassifiedMeta : t.catalogDescription, { season: seasonName, year: data.year });
+      pages.push({ file: `${locale.path}${route}index.html`, route: data.entries.length ? locale.path + route : undefined, lastModified: data.lastModified, html: wrap(seasonContent(data, href, asset, image, isUnclassified ? null : href(scheduleRoute), firstEntry, premieres, t, locale.id), { title: `${catalogTitle} | Anime Calendar`, description: catalogDescription, canonical, schema, heroImage: firstEntry?.imageUrl, catalogSearch: data.entries.length > 0, noindex: !data.entries.length }, (isUnclassified ? 'winter' : data.season), route) });
+      if (isUnclassified) continue;
       const title = format(t.scheduleTitle, { season: locale.id === 'es' ? seasonName.toLowerCase() : seasonName });
       const description = format(t.scheduleDescription, { season: seasonName });
       const scheduleCanonical = absolute(scheduleRoute);
@@ -232,13 +258,13 @@ export function build({ root = ROOT, out = path.join(root, 'dist'), dataDir = pa
       const scheduleSchema = { '@context': 'https://schema.org', '@graph': [website, schedulePage] };
       if (scheduleCanonical) scheduleSchema['@graph'].push(breadcrumbs([...seasonTrail, [t.scheduleNav, scheduleCanonical]]));
       pages.push({ file: `${locale.path}${scheduleRoute}index.html`, route: premieres.hasDates ? locale.path + scheduleRoute : undefined, lastModified: data.lastModified, html: wrap(
-        seasonSchedule(premieres, seasonName, route, href, asset, escapeHTML, t, locale.id),
+        seasonSchedule(premieres, seasonName, route, href, asset, image, escapeHTML, t, locale.id),
         { title: `${title} | Anime Calendar`, description, canonical: scheduleCanonical, schema: scheduleSchema, noindex: !premieres.hasDates },
         data.season, scheduleRoute
       ) });
     }
     const indexSchema = { '@context': 'https://schema.org', '@graph': [website, { '@type': 'CollectionPage', name: t.directory, inLanguage: locale.id, ...(absolute('') ? { url: absolute('') } : {}), mainEntity: { '@type': 'ItemList', numberOfItems: indexSeasons.length, itemListElement: indexSeasons.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: `${t[s.season]} ${s.year}`, ...(absolute('') ? { url: absolute(`${s.year}/${SEASONS[s.season].slug}/`) } : {}) })) } }] };
-    const homePage = { file: `${locale.path}index.html`, route: locale.path, html: wrap(indexContent(indexSeasons, href, t), { title: `${t.homeTitle} | Anime Calendar`, description: t.homeDescription, canonical: absolute(''), schema: indexSchema }, indexSeasons[0].season, '') };
+    const homePage = { file: `${locale.path}index.html`, route: locale.path, html: wrap(indexContent(indexSeasons, href, t), { title: `${t.homeTitle} | Anime Calendar`, description: t.homeDescription, canonical: absolute(''), schema: indexSchema }, (indexSeasons.find(s => s.season !== 'unclassified')?.season || 'winter'), '') };
     if (locale.path) pages.push(homePage); else pages.unshift(homePage);
     pages.push({ file: `${locale.path}404.html`, html: wrap(`<main id="catalogo" class="wrap not-found error-page" tabindex="-1">
     <div class="error-scene">
@@ -246,28 +272,29 @@ export function build({ root = ROOT, out = path.join(root, 'dist'), dataDir = pa
         <div class="error-copy"><h1>${t.errorTitle}</h1><p>${t.errorBody}</p></div>
         <nav class="error-actions" aria-label="${t.errorActions}">
           <a class="error-home" href="${href('')}"><span>${t.backHome}</span></a>
-          <a class="error-search" href="${href(`${seasons[0].year}/${SEASONS[seasons[0].season].slug}/?buscar=1`)}"><span>${t.search}</span></a>
+          <a class="error-search" href="${href(`${defaultSeason.year}/${SEASONS[defaultSeason.season].slug}/?buscar=1`)}"><span>${t.search}</span></a>
         </nav>
     </div>
-    </main>`, { title: `${t.errorTitle} | Anime Calendar`, description: t.errorDescription, noindex: true, schema: { '@context': 'https://schema.org', ...website } }, seasons[0].season, '404.html') });
+    </main>`, { title: `${t.errorTitle} | Anime Calendar`, description: t.errorDescription, noindex: true, schema: { '@context': 'https://schema.org', ...website } }, (defaultSeason.season === 'unclassified' ? 'winter' : defaultSeason.season), '404.html') });
   }
-  const validGeneratedPath = name => /^(?:(?:en|pt-br)\/)?(?:(?:\d{4}\/(?:invierno|primavera|verano|otono)\/(?:horarios\/)?)?index\.html|404\.html)$/.test(name);
+  const validGeneratedPath = name => posterPath.test(name) || /^(?:(?:en|pt-br)\/)?(?:(?:\d{4}\/(?:invierno|primavera|verano|otono|por-clasificar)\/(?:horarios\/)?)?index\.html|404\.html)$/.test(name);
   const manifestFile = `${out}.pages.json`;
   if (fs.existsSync(manifestFile) && fs.lstatSync(manifestFile).isSymbolicLink()) throw new Error('Manifest de páginas inválido.');
   const previous = fs.existsSync(manifestFile) ? readJSON(manifestFile) : [];
   if (!Array.isArray(previous) || previous.some(name => typeof name !== 'string' || !validGeneratedPath(name))) throw new Error('Manifest de páginas inválido; no se ha eliminado ningún archivo.');
-  const allowed = new Set([...PUBLIC_FILES, ...pages.map(page => page.file), ...previous, 'sitemap.xml', 'robots.txt', '_headers']);
+  const generated = new Set([...pages.map(page => page.file), ...media]);
+  const allowed = new Set([...publicFiles, ...generated, ...previous, 'sitemap.xml', 'robots.txt', '_headers']);
   // Bloquear una salida contaminada evita publicar documentos privados por accidente.
   if (fs.existsSync(out)) for (const relative of fs.readdirSync(out, { recursive: true })) {
     const name = relative.replaceAll(path.sep, '/'), stat = fs.lstatSync(path.join(out, relative));
     if (stat.isSymbolicLink() || (stat.isFile() ? !allowed.has(name) : ![...allowed].some(file => file.startsWith(`${name}/`)))) throw new Error(`Archivo o directorio ajeno en la salida pública: ${name}`);
   }
-  for (const file of PUBLIC_FILES) if (!fs.lstatSync(path.join(root, file)).isFile()) throw new Error(`Recurso público inválido: ${file}`);
+  for (const file of publicFiles) if (!fs.lstatSync(path.join(root, file)).isFile()) throw new Error(`Recurso público inválido: ${file}`);
   fs.mkdirSync(out, { recursive: true });
   const write = (name, content) => { const file = path.join(out, name); fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(`${file}.tmp`, content); fs.renameSync(`${file}.tmp`, file); };
-  for (const file of PUBLIC_FILES) write(file, fs.readFileSync(path.join(root, file)));
+  for (const file of publicFiles) write(file, fs.readFileSync(path.join(root, file)));
   for (const page of pages) write(page.file, page.html);
-  for (const old of previous) if (!pages.some(p => p.file === old)) {
+  for (const old of previous) if (!generated.has(old)) {
     const file = path.join(out, old);
     if (fs.existsSync(file)) fs.unlinkSync(file);
     let directory = path.dirname(file);
@@ -275,11 +302,11 @@ export function build({ root = ROOT, out = path.join(root, 'dist'), dataDir = pa
       fs.rmdirSync(directory); directory = path.dirname(directory);
     }
   }
-  fs.writeFileSync(`${manifestFile}.tmp`, JSON.stringify(pages.map(p => p.file), null, 2) + '\n'); fs.renameSync(`${manifestFile}.tmp`, manifestFile);
+  fs.writeFileSync(`${manifestFile}.tmp`, JSON.stringify([...generated], null, 2) + '\n'); fs.renameSync(`${manifestFile}.tmp`, manifestFile);
   const urls = settings.SITE_URL && !preview ? pages.filter(p => p.route !== undefined).map(p => `<url><loc>${escapeHTML(publicURL(p.route))}</loc>${p.lastModified ? `<lastmod>${p.lastModified}</lastmod>` : ''}</url>`).join('\n') : '<!-- Sin URLs para enviar: previsualización o SITE_URL sin configurar. -->';
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>\n`);
   write('robots.txt', `User-agent: *\nAllow: /\n${settings.SITE_URL && !preview ? `Sitemap: ${publicURL('sitemap.xml')}\n` : '# Sin sitemap indexable en esta configuración.\n'}`);
-  write('_headers', `${preview ? '/*\n  X-Robots-Tag: noindex, nofollow\n\n' : ''}https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n\nhttps://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n`);
+  write('_headers', `${preview ? '/*\n  X-Robots-Tag: noindex, nofollow\n\n' : ''}${rootURL('assets/posters/*')}\n  Cache-Control: public, max-age=604800\n\nhttps://:project.pages.dev/*\n  X-Robots-Tag: noindex\n\nhttps://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n`);
   return { pages: pages.map(p => p.file), seasons: seasons.length, entries: seasons.reduce((n, s) => n + s.entries.length, 0), out, preview, ...settings };
 }
 

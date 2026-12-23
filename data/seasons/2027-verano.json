@@ -2,7 +2,7 @@
   "year": 2027,
   "season": "summer",
   "collecting": true,
-  "lastModified": "2026-12-21",
+  "lastModified": "2026-12-22",
   "entries": [
     {
       "title": "Chiyu Mahō no Machigatta Tsukaikata Season 2",
@@ -123,9 +123,10 @@
       "title": "ONE PIECE FILM GOD VALLEY",
       "format": "MOVIE",
       "studio": "Toei Animation",
-      "releaseDate": "Verano de 2027 · mes por confirmar",
-      "releaseSource": "https://one-piece.com/news/81811/",
-      "sourceOrder": 5
+      "releaseDate": "6 de agosto de 2027",
+      "releaseSource": "https://www.onepiece-film.jp/news/25/",
+      "sourceOrder": 5,
+      "releaseMonth": 8
     },
     {
       "title": "Pokémon: Wild Card",
@@ -158,6 +159,27 @@
       "synopsis": "La segunda temporada traslada la historia de Yayoi y sus compañeros a Kioto. La adaptación retoma el manga desde la llegada a la antigua capital.",
       "synopsisScope": "entrega",
       "synopsisSource": "https://darkgathering.jp/news/archives/543"
+    },
+    {
+      "proposalId": 30,
+      "imageUrl": "https://static.animecorner.me/2026/12/1797741639-b1253f2c790012e40a20450a080f85bf.png",
+      "title": "DAN DA DAN Season 3",
+      "format": "TV",
+      "releaseDate": "Julio de 2027 · día por confirmar",
+      "releaseSource": "https://anime-dandadan.com/news/3022/",
+      "releaseMonth": 7,
+      "releaseNote": "Julio 2027",
+      "sourceOrder": 15
+    },
+    {
+      "proposalId": 31,
+      "imageUrl": "https://i.ytimg.com/vi/FN42T38Ok4k/maxresdefault.jpg",
+      "title": "Chainsaw Man: Assassins Arc",
+      "format": "TV",
+      "releaseDate": "Verano de 2027 · mes y día por confirmar",
+      "releaseSource": "https://www.crunchyroll.com/news/latest/2026/12/20/chainsaw-man-assassins-arc-tv-anime-summer-2027-premiere-teaser-trailer",
+      "releaseNote": "Verano 2027",
+      "sourceOrder": 16
     }
   ]
 }
