@@ -25,6 +25,18 @@ const SITE_NAME = 'Anime Calendar by Code Alex';
 const POSTER_SIZES = '(max-width: 640px) calc((100vw - 42px) / 2), (max-width: 720px) calc((100vw - 32px) * .4), (max-width: 1100px) calc((100vw - 80px) * .46), min(326px, calc((100vw - 104px) * .23))';
 const PUBLIC_FILES = [
   'styles.css', 'script.js', 'seasonal-background.js', 'seasonal-controls.js',
+  'assets/weekly/ichman-invierno.webp',
+  'assets/weekly/odebu-akujo-1050.webp',
+  'assets/weekly/odebu-akujo-360.webp',
+  'assets/weekly/spirit-circle-360.webp',
+  'assets/weekly/spirit-circle-724.webp',
+  'assets/weekly/tensei-elf-1050.webp',
+  'assets/weekly/tensei-elf-360.webp',
+  'assets/weekly/wazamonogatari-360.webp',
+  'assets/weekly/wazamonogatari-530.webp',
+  'assets/weekly/zombie-360.webp',
+  'assets/weekly/zombie-932.webp',
+  'assets/weekly/winter-2027-carousel.js',
   'assets/portada-no-disponible.svg', 'assets/portada-no-disponible.webp',
   'assets/vendor/anime-4.2.2.umd.min.js', 'assets/vendor/ANIME-LICENSE.md',
   ...LOCALES.map(locale => `assets/flags/${locale.flag}.png`), 'assets/flags/LICENSE.txt',
@@ -113,7 +125,7 @@ export function animeSchema(anime, canonical) {
   return entity;
 }
 
-function seasonContent(data, href, asset, image, scheduleLink, firstEntry, premieres, t, locale) {
+function seasonContent(data, href, asset, image, scheduleLink, firstEntry, premieres, t, locale, weeklyHeader) {
   const name = t[data.season];
   const firstMonth = Object.keys(SEASONS).indexOf(data.season) * 3;
   const months = data.season === 'unclassified' ? t.unclassifiedDescription : t.months.split('|').slice(firstMonth, firstMonth + 3).join(' · ');
@@ -125,7 +137,7 @@ function seasonContent(data, href, asset, image, scheduleLink, firstEntry, premi
     return `<section class="catalog-section" id="${c.id}" aria-labelledby="${c.id}-title"><div class="section-heading"><h2 id="${c.id}-title">${icon(c.id)}${t[c.format]}</h2><span class="section-count">${entries.length}</span></div>${c.note ? `<p class="section-note">${t.filmNote}</p>` : ''}<div class="grid">${entries.map(anime => card(anime, anime === firstEntry, asset, image, t, locale, data)).join('\n')}</div></section>`;
   }).join('\n');
   return `<nav class="breadcrumbs wrap" aria-label="${t.breadcrumbs}"><a href="${href('')}">${t.seasons}</a><span aria-hidden="true">/</span><span>${data.year}</span><span aria-hidden="true">/</span><span aria-current="page">${name}</span></nav>
-  <div class="intro wrap"><div><h1><span class="intro-label">${t.releaseTitle}</span> ${name} ${data.year}</h1><p class="months">${months}</p></div><p class="intro-summary"><strong>${data.entries.length} ${data.entries.length === 1 ? t.premiere : t.premieres}</strong>${data.season === 'unclassified' ? '' : t.catalogIntro}</p></div>
+  ${weeklyHeader || `<div class="intro wrap"><div><h1><span class="intro-label">${t.releaseTitle}</span> ${name} ${data.year}</h1><p class="months">${months}</p></div><p class="intro-summary"><strong>${data.entries.length} ${data.entries.length === 1 ? t.premiere : t.premieres}</strong>${data.season === 'unclassified' ? '' : t.catalogIntro}</p></div>`}
   ${scheduleLink && premieres.hasDates ? `<h2 class="wrap catalog-week-title"><a href="${scheduleLink}">${t.schedule}</a></h2>${weeklyNavigation(premieres.groups, scheduleLink, asset, image, t)}` : ''}
   <nav class="categories wrap catalog-categories" aria-label="${t.categories}">${scheduleLink ? `<a class="catalog-schedule-link" href="${scheduleLink}">${icon('series')}${t.scheduleNav}</a>` : ''}${nav}</nav><main id="catalogo" class="wrap" tabindex="-1"><p class="catalog-search-status" role="status" hidden></p><div id="sections">${sections}</div></main>`;
 }
@@ -201,6 +213,7 @@ export function build({ root = ROOT, out = path.join(root, 'dist'), dataDir = pa
     return preload ? `imagesrcset="${srcset}" imagesizes="${sizes}"` : `src="${source}" srcset="${srcset}" sizes="${sizes}"`;
   };
   const template = fs.readFileSync(path.join(root, 'templates/layout.html'), 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
+  const weeklyTemplate = fs.readFileSync(path.join(root, 'templates/winter-2027-weekly.html'), 'utf8');
   const translationFile = path.join(root, 'data/localization.json');
   const translations = fs.existsSync(translationFile) ? readJSON(translationFile) : {};
   const pages = [];
@@ -249,8 +262,13 @@ export function build({ root = ROOT, out = path.join(root, 'dist'), dataDir = pa
       const scheduleRoute = `${route}horarios/`;
       const isUnclassified = data.season === 'unclassified';
       const premieres = isUnclassified ? { hasDates: false, groups: [] } : groupedPremieres(data, Object.keys(SEASONS).indexOf(data.season) * 3);
+      const weeklyHeader = locale.id === 'es' && data.year === 2027 && data.season === 'winter' &&
+        [61, 62, 63, 64, 128].every(id => data.entries.some(anime => anime.sourceOrder === id))
+        ? weeklyTemplate.replaceAll('{{WEEKLY_ASSETS}}', asset('assets/weekly/'))
+          .replace('{{WEEKLY_SCHEDULE}}', escapeHTML(href(scheduleRoute)))
+        : '';
       const catalogDescription = format(isUnclassified ? t.unclassifiedMeta : t.catalogDescription, { season: seasonName, year: data.year });
-      pages.push({ file: `${locale.path}${route}index.html`, route: data.entries.length ? locale.path + route : undefined, lastModified: data.lastModified, html: wrap(seasonContent(data, href, asset, image, isUnclassified ? null : href(scheduleRoute), firstEntry, premieres, t, locale.id), { title: `${catalogTitle} | Anime Calendar`, description: catalogDescription, canonical, schema, heroImage: firstEntry?.imageUrl, catalogSearch: data.entries.length > 0, noindex: !data.entries.length }, (isUnclassified ? 'winter' : data.season), route) });
+      pages.push({ file: `${locale.path}${route}index.html`, route: data.entries.length ? locale.path + route : undefined, lastModified: data.lastModified, html: wrap(seasonContent(data, href, asset, image, isUnclassified ? null : href(scheduleRoute), firstEntry, premieres, t, locale.id, weeklyHeader), { title: `${catalogTitle} | Anime Calendar`, description: catalogDescription, canonical, schema, heroImage: firstEntry?.imageUrl, catalogSearch: data.entries.length > 0, noindex: !data.entries.length }, (isUnclassified ? 'winter' : data.season), route) });
       if (isUnclassified) continue;
       const title = format(t.scheduleTitle, { season: locale.id === 'es' ? seasonName.toLowerCase() : seasonName });
       const description = format(t.scheduleDescription, { season: seasonName });

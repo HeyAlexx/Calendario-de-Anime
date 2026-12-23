@@ -44,6 +44,12 @@ test('BASE_PATH y SITE_URL generan recursos, canonicals y sitemap coherentes', t
   assert(html.includes('href="/Calendario-de-Anime/" aria-label="Anime Calendar by Code Alex, Inicio"'));
   assert(html.includes('/Calendario-de-Anime/assets/brand/logo-header-960.webp 960w'));
   assert(html.includes('/Calendario-de-Anime/assets/brand/apple-touch-icon.png'));
+  assert.equal((html.match(/class="week-hero-slide/g) || []).length, 6);
+  assert(html.includes('href="/Calendario-de-Anime/2027/invierno/horarios/">Ver Horario Semanal'));
+  assert(html.includes('data-src="/Calendario-de-Anime/assets/weekly/spirit-circle-724.webp"'));
+  assert(html.includes('src="/Calendario-de-Anime/assets/weekly/winter-2027-carousel.js" defer'));
+  const englishWinter = fs.readFileSync(path.join(f.out, 'en/2027/invierno/index.html'), 'utf8');
+  assert(!englishWinter.includes('week-hero-panel'));
   assert(!html.includes('{{BASE_PATH}}'));
   const notFound = fs.readFileSync(path.join(f.out, '404.html'), 'utf8');
   assert(notFound.includes('content="https://example.test/Calendario-de-Anime/assets/brand/social-preview.jpg"'));
