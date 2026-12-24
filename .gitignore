@@ -20,3 +20,10 @@ Thumbs.db
 /dist/
 /dist.pages.json
 *.tmp
+
+# D1 runtime build artifact and local seed
+/scripts/runtime-config.generated.mjs
+/db/seed.generated.sql
+
+/scripts/edge-config.generated.mjs
+/db/snapshot.generated.json
