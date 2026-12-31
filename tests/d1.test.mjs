@@ -58,7 +58,7 @@ test('D1 Pages route HTML is exactly equal to source static build; no JS-depende
   const psm=await handler({request:new Request('https://preview.pages.dev/sitemap.xml'),env:{ANIME_D1_ENABLED:'1',ANIME_DB:db}});
   assert.equal(await psm.text(),fs.readFileSync(path.join(previewOut,'sitemap.xml'),'utf8'));
 });
-test('Only the initial public homepages use the matching Pages build until D1 publishes again',async t=>{
+test('Only the initial public homepages and approved spring covers use Pages until D1 publishes again',async t=>{
   const {db,sqlite}=dbFixture();t.after(()=>sqlite.close());
   const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'anime-d1-test-'));
   t.after(()=>fs.rmSync(tmp,{recursive:true}));
@@ -71,10 +71,17 @@ test('Only the initial public homepages use the matching Pages build until D1 pu
   });
   await publishSnapshot(db,await prepareSnapshot(db,runtime,{generation:'prod-initial-320ea38-v1'}));
   for(const route of ['/','/en/','/pt-br/']) assert.equal(await (await call(route)).text(),'Pages');
+  for(const prefix of ['', '/en', '/pt-br']) {
+    for(const route of ['/2027/primavera/','/2027/primavera/horarios/']) {
+      assert.equal(await (await call(prefix+route)).text(),'Pages');
+      assert.equal((await call(prefix+route,'https://preview.pages.dev')).headers.get('X-Robots-Tag'),'noindex, nofollow');
+    }
+  }
   assert.match(await (await call('/2027/invierno/')).text(),/<!doctype html>/i);
   assert.equal((await call('/','https://preview.pages.dev')).headers.get('X-Robots-Tag'),'noindex, nofollow');
   await publishSnapshot(db,await prepareSnapshot(db,runtime));
   assert.match(await (await call('/')).text(),/home-splash/);
+  for(const prefix of ['', '/en', '/pt-br']) for(const route of ['/2027/primavera/','/2027/primavera/horarios/']) assert.match(await (await call(prefix+route)).text(),/<!doctype html>/i);
 });
 test('Route update, move, activation, preview, error and method controls',async t=>{
   const {db,sqlite}=dbFixture();t.after(()=>sqlite.close());

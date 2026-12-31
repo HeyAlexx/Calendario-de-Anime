@@ -29,9 +29,10 @@ export function createHandler(runtime){
       const result=await env.ANIME_DB.prepare(READ).bind(preview?'preview':'public',route,fallback,route).all();
       if(!result.success||result.results?.length!==1)return reply('Catálogo temporalmente no disponible / Catalog temporarily unavailable',503);
       const page=result.results[0],etag='"'+page.sha256+'"';
-      // La portada del build usa las mismas 242 fichas de la generación inicial.
-      // La siguiente publicación de D1 vuelve a servir su propia portada y sus conteos.
-      if(!preview && target.route==='' && page.status===200 && page.generation_id==='prod-initial-320ea38-v1') return context.next();
+      // El build usa las mismas 242 fichas de la generación inicial. Las 17 portadas
+      // aprobadas de primavera se sirven de Pages sin activar las revisiones D1 pendientes.
+      // Al publicar una generación D1 nueva, cesa este puente temporal automáticamente.
+      if(!preview && ['', '2027/primavera/', '2027/primavera/horarios/'].includes(target.route) && page.status===200 && page.generation_id==='prod-initial-320ea38-v1') return context.next();
       if(![200,404].includes(page.status)||!['text/html; charset=utf-8','application/xml; charset=utf-8'].includes(page.content_type)||!(/^[a-f0-9]{64}$/.test(page.sha256))||typeof page.gzip_base64!=='string')throw Error('Invalid rendered page');
       const caching=page.status===200&&!preview?{'Cache-Control':'no-cache, must-revalidate',ETag:etag}:{};
       if(page.status===200&&!preview&&request.headers.get('If-None-Match')===etag)return reply(null,304,page.content_type,caching);
