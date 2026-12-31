@@ -58,6 +58,24 @@ test('D1 Pages route HTML is exactly equal to source static build; no JS-depende
   const psm=await handler({request:new Request('https://preview.pages.dev/sitemap.xml'),env:{ANIME_D1_ENABLED:'1',ANIME_DB:db}});
   assert.equal(await psm.text(),fs.readFileSync(path.join(previewOut,'sitemap.xml'),'utf8'));
 });
+test('Only the initial public homepages use the matching Pages build until D1 publishes again',async t=>{
+  const {db,sqlite}=dbFixture();t.after(()=>sqlite.close());
+  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'anime-d1-test-'));
+  t.after(()=>fs.rmSync(tmp,{recursive:true}));
+  build({out:tmp});
+  const runtime=prepareEdge({out:tmp,preview:false});
+  const handler=createHandler(runtime);
+  const call=(route,host=runtime.config.SITE_URL)=>handler({
+    request:new Request(host+route),env:{ANIME_D1_ENABLED:'1',ANIME_DB:db},
+    next:()=>new Response('Pages')
+  });
+  await publishSnapshot(db,await prepareSnapshot(db,runtime,{generation:'prod-initial-320ea38-v1'}));
+  for(const route of ['/','/en/','/pt-br/']) assert.equal(await (await call(route)).text(),'Pages');
+  assert.match(await (await call('/2027/invierno/')).text(),/<!doctype html>/i);
+  assert.equal((await call('/','https://preview.pages.dev')).headers.get('X-Robots-Tag'),'noindex, nofollow');
+  await publishSnapshot(db,await prepareSnapshot(db,runtime));
+  assert.match(await (await call('/')).text(),/home-splash/);
+});
 test('Route update, move, activation, preview, error and method controls',async t=>{
   const {db,sqlite}=dbFixture();t.after(()=>sqlite.close());
   const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'anime-d1-test-'));

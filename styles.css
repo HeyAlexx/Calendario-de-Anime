@@ -17,6 +17,8 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 a:active { background: var(--raised); }
 .wrap { width: min(1440px, calc(100% - 80px)); margin-inline: auto; }
 .masthead { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 6px; border-bottom: 1px solid var(--line); font-size: 14px; }
+/* En la bienvenida se conserva el espacio del separador sin dibujar la línea. */
+.masthead:has(+ .season-directory) { border-bottom-color: transparent; }
 .site-name { margin: 0; font-size: 18px; font-weight: 600; }
 .masthead .site-identity { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-right: auto; color: var(--ink); text-decoration: none; }
 .site-identity:hover { background: var(--raised); }
@@ -506,7 +508,7 @@ h2 { letter-spacing: -.018em; }
 :is(.theme-toggle, .ambient-settings, .background-toggle, .read-more, .ambient-panel button,
     .season-list a, .not-found a, .categories a) { touch-action: manipulation; }
 :is(.theme-toggle, .ambient-settings, .background-toggle, .read-more, .ambient-panel button,
-    .not-found a, .season-list a):active { background: var(--selection); color: var(--ink); }
+    .not-found a, .season-schedule-link):active { background: var(--selection); color: var(--ink); }
 :is(.theme-toggle, .ambient-settings, .background-toggle, .read-more, .ambient-panel button,
     .not-found a, .season-list a):focus-visible {
   outline: 2px solid var(--accent);
@@ -537,28 +539,49 @@ h2 { letter-spacing: -.018em; }
   margin: 16px 0 32px;
   padding: 0;
 }
-.season-tile { display: grid; grid-template-rows: 1fr auto; gap: clamp(5px, 1vw, 8px); min-width: 0; }
-.season-tile[data-season="winter"] { --tile-accent: var(--accent); }
-.season-tile[data-season="spring"] { --tile-accent: var(--brand-secondary); }
-.season-tile[data-season="summer"] { --tile-accent: #b88b32; }
-.season-tile[data-season="autumn"] { --tile-accent: #b56b47; }
+.season-tile { display: grid; grid-template-rows: 1fr auto; gap: clamp(5px, 1vw, 8px); min-width: 0; container-type: inline-size; }
+.season-tile[data-season="winter"] { --scene: url('assets/home/invierno.webp'); }
+.season-tile[data-season="spring"] { --scene: url('assets/home/primavera.webp'); }
+.season-tile[data-season="summer"] { --scene: url('assets/home/verano.webp'); }
+.season-tile[data-season="autumn"] { --scene: url('assets/home/otono.webp'); }
 .season-list a { text-decoration: none; }
-.season-row {
+.season-list .season-row {
+  --inset: clamp(10px, 1.4vw, 18px);
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
-  min-height: 112px;
-  padding: clamp(10px, 2vw, 20px);
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--tile-accent);
+  min-height: clamp(176px, 13.5vw, 210px);
+  overflow: hidden;
   border-radius: 12px;
-  background: var(--paper);
+  color: white;
+  background: #191827 var(--scene) 70% 40% / cover no-repeat;
 }
-.season-row-name { font-size: clamp(1rem, 2.8vw, 1.5rem); font-weight: 650; line-height: 1.2; }
-.season-row-name small { display: block; margin-top: .35em; color: var(--secondary); font-size: .8125rem; font-weight: 400; line-height: 1.4; }
-.season-row-count { color: var(--secondary); font-size: .8125rem; font-variant-numeric: tabular-nums; }
+/* La sombra sigue al texto incluso si los meses ocupan varias líneas. */
+.season-row-name {
+  width: 100%;
+  padding: calc(var(--inset) + 32px) var(--inset) var(--inset);
+  background: linear-gradient(transparent, rgb(10 14 31 / 62%) 44px, rgb(10 14 31 / 90%));
+  font-size: clamp(1rem, 2.8vw, 1.5rem);
+  font-weight: 650;
+  line-height: 1.2;
+}
+.season-row-name small { display: block; margin-top: .35em; font-size: .8125rem; font-weight: 400; line-height: 1.4; text-wrap: balance; }
+/* Reserva dos líneas para que las estaciones queden alineadas en tarjetas estrechas. */
+@container (max-width: 240px) {
+  .season-row-name small { min-height: 2.8em; }
+}
+@media (max-width: 359px) {
+  .season-list { grid-template-columns: 1fr; }
+}
+.season-row-count {
+  margin: var(--inset);
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgb(10 14 31 / 80%);
+  font-size: .8125rem;
+  font-variant-numeric: tabular-nums;
+}
 .season-list .season-schedule-link {
   display: flex;
   align-items: center;
@@ -575,8 +598,10 @@ h2 { letter-spacing: -.018em; }
   font-weight: 600;
 }
 .season-schedule-link::after { content: ''; flex: none; width: .45rem; height: .45rem; border: solid currentColor; border-width: 1.5px 1.5px 0 0; rotate: 45deg; }
-.season-list a:is(:hover, :focus-visible) { background: var(--raised); }
-.season-list a:active { background: var(--selection); }
+.season-row:is(:hover, :focus-visible) .season-row-name { text-decoration: underline; }
+.season-row:active { box-shadow: inset 0 0 0 3px white; }
+.season-list .season-schedule-link:is(:hover, :focus-visible) { background: var(--raised); }
+.season-list .season-schedule-link:active { background: var(--selection); }
 @media (prefers-reduced-motion: no-preference) {
   .season-list a, .season-schedule-link::after { transition: background-color 120ms ease-out, translate 120ms ease-out; }
   .season-schedule-link:is(:hover, :focus-visible)::after { translate: 2px; }

@@ -12,7 +12,7 @@ export function routeFromPath(path) {
   const [,year,slug,schedule]=m,route=year+'/'+slug+'/'+(schedule?'horarios/':'');
   return {locale,year:Number(year),route,canonical:'/'+prefix+route,notFound:slug==='por-clasificar'&&Boolean(schedule)};
 }
-const READ="SELECT p.status,p.content_type,p.sha256,p.gzip_base64 FROM catalog_state s JOIN render_generations g ON g.generation_id=s.published_generation AND g.source_revision=s.published_revision AND g.status='ready' JOIN rendered_pages p ON p.generation_id=g.generation_id AND p.audience=? AND p.route IN (?,?) WHERE s.id=1 ORDER BY CASE WHEN p.route=? THEN 0 ELSE 1 END LIMIT 1";
+const READ="SELECT p.generation_id,p.status,p.content_type,p.sha256,p.gzip_base64 FROM catalog_state s JOIN render_generations g ON g.generation_id=s.published_generation AND g.source_revision=s.published_revision AND g.status='ready' JOIN rendered_pages p ON p.generation_id=g.generation_id AND p.audience=? AND p.route IN (?,?) WHERE s.id=1 ORDER BY CASE WHEN p.route=? THEN 0 ELSE 1 END LIMIT 1";
 const fallback404=locale=>locale==='en'?'/en/404.html':locale==='pt-BR'?'/pt-br/404.html':'/404.html';
 export function createHandler(runtime){
   return async function handle(context){
@@ -29,6 +29,9 @@ export function createHandler(runtime){
       const result=await env.ANIME_DB.prepare(READ).bind(preview?'preview':'public',route,fallback,route).all();
       if(!result.success||result.results?.length!==1)return reply('Catálogo temporalmente no disponible / Catalog temporarily unavailable',503);
       const page=result.results[0],etag='"'+page.sha256+'"';
+      // La portada del build usa las mismas 242 fichas de la generación inicial.
+      // La siguiente publicación de D1 vuelve a servir su propia portada y sus conteos.
+      if(!preview && target.route==='' && page.status===200 && page.generation_id==='prod-initial-320ea38-v1') return context.next();
       if(![200,404].includes(page.status)||!['text/html; charset=utf-8','application/xml; charset=utf-8'].includes(page.content_type)||!(/^[a-f0-9]{64}$/.test(page.sha256))||typeof page.gzip_base64!=='string')throw Error('Invalid rendered page');
       const caching=page.status===200&&!preview?{'Cache-Control':'no-cache, must-revalidate',ETag:etag}:{};
       if(page.status===200&&!preview&&request.headers.get('If-None-Match')===etag)return reply(null,304,page.content_type,caching);

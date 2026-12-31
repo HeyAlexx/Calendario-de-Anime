@@ -168,7 +168,7 @@ function indexContent(seasons, href, asset, image, t) {
       const route = `${year}/${season.slug}/`;
       return `<li class="season-tile" data-season="${data.season}">
         <a class="season-row" href="${href(route)}">
-          <span class="season-row-name">${name}<small>${t.months.split('|').slice(firstMonth, firstMonth + 3).join(' · ')}</small></span>
+          <span class="season-row-name">${name}<small>${t.months.split('|').slice(firstMonth, firstMonth + 3).join('\u00a0· ')}</small></span>
           <span class="season-row-count">${data.entries.length ? `${data.entries.length} ${data.entries.length === 1 ? t.premiere : t.premieres}` : t.collecting}</span>
         </a>
         <a class="season-schedule-link" href="${href(`${route}horarios/`)}" aria-label="${format(t.scheduleFor, { season: name })}">${t.schedule}</a>
