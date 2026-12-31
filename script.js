@@ -124,6 +124,18 @@ function updateSynopsisControls() {
 }
 updateSynopsisControls(); window.addEventListener('resize', updateSynopsisControls);
 
+const confirmingIndicators = document.querySelectorAll('.confirming-dots');
+if (confirmingIndicators.length && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    }
+  });
+  confirmingIndicators.forEach(indicator => observer.observe(indicator));
+}
+
 for (const image of document.querySelectorAll('img[data-fallback]')) {
   const fallback = () => {
     if (image.dataset.failed) return;

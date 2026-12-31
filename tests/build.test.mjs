@@ -280,9 +280,18 @@ test('Por clasificar: página anual, 73 fichas, tres idiomas, sin horario y sin 
   assert(pending.entries.every(a => a.releaseDate.startsWith('2027') && !a.releaseMonth && a.releaseSource));
   fs.copyFileSync(path.join(ROOT, 'data/seasons', file), path.join(f.dataDir, file));
   const result = build({ dataDir:f.dataDir, out:f.out, preview:true });
-  for (const prefix of ['', 'en/', 'pt-br/']) {
+  for (const [prefix, headline, panel, thirdTitle] of [
+    ['', 'Estrenos de Invierno 2027', 'Confirmando', 'Gachiakuta · T2'],
+    ['en/', 'Winter 2027 Anime Premieres', 'Confirming', 'Gachiakuta · S2'],
+    ['pt-br/', 'Estreias do Inverno 2027', 'Confirmando', 'Gachiakuta · T2']
+  ]) {
     const home = fs.readFileSync(path.join(f.out,prefix+'index.html'),'utf8');
     const content = fs.readFileSync(path.join(f.out,prefix+'2027/por-clasificar/index.html'),'utf8');
+    assert(home.includes(`<h1>${headline}</h1>`));
+    assert(home.includes(`id="unclassified-2027">${panel}<span class="confirming-dots"`));
+    assert(home.includes(`class="home-secondary" href="/${prefix}2027/invierno/horarios/"`));
+    assert.match(home, /class="confirming-preview"[\s\S]*Alya[\s\S]*mushoku-tensei-t3\.webp[\s\S]*gachiakuta-t2-anuncio\.webp/);
+    assert(home.includes(`<span>${thirdTitle}</span>`));
     assert(home.includes('class="unclassified-panel"'));
     assert(home.includes('href="/'+prefix+'2027/por-clasificar/"'));
     assert.equal((content.match(/class="anime"/g)||[]).length,73);

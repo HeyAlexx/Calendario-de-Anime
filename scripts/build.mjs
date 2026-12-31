@@ -13,6 +13,7 @@ const STYLES_VERSION = createHash('sha256').update(fs.readFileSync(path.join(ROO
 const PUBLIC_FILES = [
   'styles.css', 'script.js', 'seasonal-background.js', 'seasonal-controls.js',
   'assets/weekly/ichman-invierno.webp',
+  'assets/home/mushoku-tensei-t3.webp', 'assets/home/gachiakuta-t2-anuncio.webp',
   'assets/weekly/futsutsuka-360.webp',
   'assets/weekly/futsutsuka-1024.webp',
   'assets/weekly/gundam-zero-visual-360.webp',

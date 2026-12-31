@@ -138,7 +138,26 @@ function seasonContent(data, href, asset, image, scheduleLink, firstEntry, premi
   <nav class="categories wrap catalog-categories" aria-label="${t.categories}">${scheduleLink ? `<a class="catalog-schedule-link" href="${scheduleLink}">${icon('series')}${t.scheduleNav}</a>` : ''}${nav}</nav><main id="catalogo" class="wrap" tabindex="-1"><p class="catalog-search-status" role="status" hidden></p><div id="sections">${sections}</div></main>`;
 }
 
-function indexContent(seasons, href, t) {
+function indexContent(seasons, href, asset, image, t) {
+  const winter = seasons.find(data => data.year === 2027 && data.season === 'winter');
+  const winterRoute = '2027/invierno/';
+  const seasonName = `${t.winter} 2027`;
+  const hero = winter ? `<div class="home-splash">
+    <div class="home-splash-copy">
+      <p class="home-kicker">${t.homeEditorialLabel}</p>
+      <h1>${format(t.homeEditorialTitle, { season: seasonName })}</h1>
+      <p>${t.homeEditorialIntro}</p>
+      <div class="home-actions">
+        <a class="home-primary" href="${href(winterRoute)}">${format(t.homeEditorialAction, { season: seasonName })} <span aria-hidden="true">→</span></a>
+        <a class="home-secondary" href="${href(`${winterRoute}horarios/`)}">${t.schedule}</a>
+      </div>
+    </div>
+    <img class="home-splash-art" src="${asset('assets/weekly/ichman-invierno.webp')}" alt="" fetchpriority="high" width="1120" height="840">
+  </div>` : `<div class="intro"><div><h1>${t.directory}</h1><p class="months">${t.directoryIntro}</p></div></div>`;
+  const previewArt = {
+    37: { path: 'assets/home/mushoku-tensei-t3.webp', style: 'confirming-season-art', width: 360, height: 509 },
+    38: { path: 'assets/home/gachiakuta-t2-anuncio.webp', style: 'confirming-announcement-art', width: 360, height: 255, alt: t.gachiakutaArt }
+  };
   const years = [...new Set(seasons.map(s => s.year))];
   const groups = years.map(year => {
     const pending = seasons.find(data => data.year === year && data.season === 'unclassified');
@@ -155,10 +174,25 @@ function indexContent(seasons, href, t) {
         <a class="season-schedule-link" href="${href(`${route}horarios/`)}" aria-label="${format(t.scheduleFor, { season: name })}">${t.schedule}</a>
       </li>`;
     }).join('');
-    const aside = pending ? `<aside class="unclassified-panel" aria-labelledby="unclassified-${year}"><a class="unclassified-link" href="${href(`${year}/por-clasificar/`)}"><div><h3 id="unclassified-${year}">${t.unclassified}</h3><p>${t.unclassifiedDescription}</p></div><div class="unclassified-bottom"><span>${pending.entries.length} ${pending.entries.length === 1 ? t.premiere : t.premieres}</span><strong>${t.unclassifiedView} <span aria-hidden="true">→</span></strong></div></a></aside>` : '';
+    const previews = pending?.entries.toSorted((a, b) => a.sourceOrder - b.sourceOrder).slice(0, 3).map(anime => {
+      const art = year === 2027 ? previewArt[anime.proposalId] : undefined;
+      const title = (year === 2027 ? t[`confirmingAnime${anime.proposalId}`] : '') || anime.title;
+      const source = art ? `class="${art.style}" src="${asset(art.path)}"` : image(anime.imageUrl);
+      return `<li><img ${source} width="${art?.width ?? 72}" height="${art?.height ?? 104}" alt="${escapeHTML(art?.alt)}" loading="lazy" decoding="async"><span>${escapeHTML(title)}</span></li>`;
+    }).join('');
+    const aside = pending ? `<aside class="unclassified-panel" aria-labelledby="unclassified-${year}">
+      <a class="unclassified-link" href="${href(`${year}/por-clasificar/`)}">
+        <div><h3 id="unclassified-${year}">${t.confirming}<span class="confirming-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></h3>
+          <div class="confirming-content${previews ? ' has-previews' : ''}"><p>${t.unclassifiedDescription}</p>
+            ${previews ? `<ul class="confirming-preview" aria-label="${t.confirmingPreview}">${previews}</ul>` : ''}
+          </div>
+        </div>
+        <div class="unclassified-bottom"><span>${pending.entries.length} ${pending.entries.length === 1 ? t.premiere : t.premieres}</span><strong>${t.unclassifiedView} <span aria-hidden="true">→</span></strong></div>
+      </a>
+    </aside>` : '';
     return `<section aria-labelledby="year-${year}"><h2 id="year-${year}">${year}</h2><div class="year-layout${pending ? ' has-unclassified' : ''}"><ul class="season-list">${cards}</ul>${aside}</div></section>`;
   }).join('');
-  return `<div class="intro wrap"><div><h1>${t.directory}</h1><p class="months">${t.directoryIntro}</p></div></div><main id="catalogo" class="wrap season-directory" tabindex="-1">${groups}</main>`;
+  return `<main class="wrap season-directory">${hero}<div id="catalogo" tabindex="-1">${winter ? `<h2 class="home-section-title">${t.homeExploreSeasons}</h2>` : ''}${groups}</div></main>`;
 }
 
 function breadcrumbs(entries) {
@@ -274,7 +308,7 @@ export function renderPages({config, seasons, posters, template, weeklyTemplate,
     }
     if (!target || target.route === "") {
     const indexSchema = { '@context': 'https://schema.org', '@graph': [website, { '@type': 'CollectionPage', name: t.directory, inLanguage: locale.id, ...(absolute('') ? { url: absolute('') } : {}), mainEntity: { '@type': 'ItemList', numberOfItems: indexSeasons.length, itemListElement: indexSeasons.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: `${t[s.season]} ${s.year}`, ...(absolute('') ? { url: absolute(`${s.year}/${SEASONS[s.season].slug}/`) } : {}) })) } }] };
-    const homePage = { file: `${locale.path}index.html`, route: locale.path, html: wrap(indexContent(indexSeasons, href, t), { title: `${t.homeTitle} | Anime Calendar`, description: t.homeDescription, canonical: absolute(''), schema: indexSchema }, (indexSeasons.find(s => s.season !== 'unclassified')?.season || 'winter'), '') };
+    const homePage = { file: `${locale.path}index.html`, route: locale.path, html: wrap(indexContent(indexSeasons, href, asset, image, t), { title: `${t.homeTitle} | Anime Calendar`, description: t.homeDescription, canonical: absolute(''), schema: indexSchema }, (indexSeasons.find(s => s.season !== 'unclassified')?.season || 'winter'), '') };
     if (locale.path) pages.push(homePage); else pages.unshift(homePage);
     }
     if (!target || target.route === "404.html") pages.push({ file: `${locale.path}404.html`, html: wrap(`<main id="catalogo" class="wrap not-found error-page" tabindex="-1">
